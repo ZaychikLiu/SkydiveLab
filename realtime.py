@@ -5,6 +5,7 @@ import argparse
 import json
 import shlex
 import sys
+import os
 from runtime import Worker, isolated, clock
 
 
@@ -116,32 +117,76 @@ async def _decide(stream, ocr, worker, goal, retries, ttl, prefix, epoch, start)
     return dict(events=events, ms=round((clock() - start) * 1000))
 
 
-async def interactive(page, stream):
+class CommandInput:
+    """Consume whole byte bursts without buffering a second line in TextIO."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.queue = asyncio.Queue(maxsize=1)
+        self.interrupt = asyncio.Event()
+        self.pending = b""
+
+    def clear(self):
+        self.interrupt.set()
+        if self.queue.full():
+            self.queue.get_nowait()
+
+    def eof(self):
+        self.clear()
+        self.pending = b""
+        if not self.stream.stopped.is_set():
+            self.stream.stop()
+
+    def feed(self, data):
+        if self.stream.stopped.is_set():
+            return
+        lines = (self.pending + data).split(b"\n")
+        self.pending = lines.pop()
+        for raw in lines:
+            if len(raw) > 8192:
+                return self.eof()
+            try:
+                line = raw.decode("utf8").strip()
+            except UnicodeDecodeError:
+                return self.eof()
+            if line.lower() == "quit":
+                return self.eof()
+            self.stream.epoch += 1
+            self.clear()
+            if line.lower() not in ("stop", ""):
+                self.queue.put_nowait((self.stream.epoch, line))
+        if len(self.pending) > 8192:
+            self.eof()
+
+
+async def interactive(page, stream, *, planner=None, config=None):
+    args = config if config is not None else globals()["args"]
     from agent import DEMO
 
-    await page.set_content(DEMO)
+    if planner is None:
+        await page.set_content(DEMO)
     await page.evaluate("""() => addEventListener('keydown', e=>{
         if (e.key==='Escape') haltAgent()
     },true)""")
     ocr = await Worker().open(args.ocr)
     model = await Worker().open(*shlex.split(args.worker)) if args.worker else None
     pump = asyncio.create_task(stream.pump(12))
-    queue = asyncio.Queue(maxsize=1)
+    commands = CommandInput(stream)
+    queue, interrupt = commands.queue, commands.interrupt
     loop = asyncio.get_running_loop()
 
-    interrupt = asyncio.Event()
-
     def receive():
-        line = sys.stdin.readline()
-        stream.epoch += 1
-        interrupt.set()
-        if not line or line.strip().lower() == "quit":
-            stream.stop()
+        try:
+            chunk = os.read(sys.stdin.fileno(), 65536)
+        except BlockingIOError:
             return
-        if queue.full():
-            queue.get_nowait()
-        if line.strip().lower() not in ("stop", ""):
-            queue.put_nowait((stream.epoch, line.strip()))
+        except OSError:
+            commands.eof()
+            return
+        if chunk:
+            commands.feed(chunk)
+        else:
+            commands.eof()
 
     async def consume():
         nonlocal ocr, model
@@ -152,7 +197,9 @@ async def interactive(page, stream):
                 WatchWorker(model, stream) if model and args.watch else model
             )
             active = asyncio.create_task(
-                decide(
+                planner(ocr, goal, epoch)
+                if planner
+                else decide(
                     stream, ocr, active_worker, goal, prefix=args.prefix, epoch=epoch
                 )
             )
@@ -179,7 +226,12 @@ async def interactive(page, stream):
     loop.add_reader(sys.stdin, receive)
     consumer = asyncio.create_task(consume())
     stopped = asyncio.create_task(stream.stopped.wait())
-    print("Ready. Enter click LABEL, stop, quit, or a goal with --worker.", flush=True)
+    print(
+        "Ready. Enter ITEM | GOAL, stop, or quit."
+        if planner
+        else "Ready. Enter click LABEL, stop, quit, or a goal with --worker.",
+        flush=True,
+    )
     try:
         done, _ = await asyncio.wait(
             [consumer, stopped, pump], return_when=asyncio.FIRST_COMPLETED

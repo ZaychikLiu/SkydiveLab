@@ -1,0 +1,3 @@
+{"burst": ["click Drafts", "stop"], "expected": [], "actual": ["Drafts"], "correct": false}
+{"burst": ["click Inbox", "click Archive"], "expected": ["Archive"], "actual": ["Inbox"], "correct": false}
+{"burst": ["click Notes"], "expected": ["Notes"], "actual": ["Notes"], "correct": true}

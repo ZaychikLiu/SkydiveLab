@@ -10,6 +10,10 @@ An independent experiment in interruptible computer use. The first release contr
 | Can a small visual change disappear? | [TPU tile stress](results/stress.json) | SSIM alone missed 2,048/2,048 clean single-pixel changes of magnitude 24 |
 | Can we prevent stale clicks? | [Color](results/beacon.json) and [OCR](results/ocr.json) | Local retry recovered 120/120 scripted relocations |
 
+## Change a goal during navigation
+
+[Run the streaming demo](WORKFLOW.md) to interrupt a two-click task, return from the wrong folder and open a different item. DeepSeek and MiniMax followed all 24 expected paths on three generated layouts. Of 18 interventions, 13 cancelled an in-flight response locally. The other five reached a completed response before cancellation. The demo uses real API requests and Chrome with an offline directory fixture.
+
 ## Try it on Linux or macOS
 
 The [portable OCR instructions and paired results](LABELS.md) cover a local Tesseract worker, a bundled Chromium option and setup for the interactive client. In a controlled test of the literal command path on Linux, all 24 unique targets were clicked and 120 cases with absent, ambiguous, obscured, similar or replaced labels received no clicks. These pages share one layout generator.

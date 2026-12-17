@@ -135,3 +135,7 @@ The optional [visibility experiment](moss/READ.md#visibility-experiment) raised 
 [Contact manipulation with TPU-RTX](robot/PUSH.md) uses a real MuJoCo simulation of Meta-World push-v3 and three rendered RGB cameras plus measured hand position. In a custom lateral disturbance test, the centered controller completed 43/50 with fresh images and 0/50 with only the first image. Without the disturbance it completed 49/50 and 50/50 respectively. All 600 evaluation trajectories replayed on the original Linux hosts. Rendering was slower than the simulated control interval in that configuration.
 
 [Timing the whole observation cycle](robot/CYCLES.md) on a new sample, four 128-pixel environments on four TPU v4 chips finished all 175 complete cycles within 75 ms and solved 42/48 disturbed tasks. At 192 pixels, single and batched execution agreed on every recorded action and image digest. Simulation pauses during rendering.
+
+## TPU ray tracing under occlusion
+
+[4K and 8K perspective ray tests](rays/README.md) compare camera precision, triangle boundaries and intersection thresholds on folded meshes. At 8K, scaling the determinant cutoff reduced missing geometry on one near-plane view from 3,075 pixels to 2. One camera-origin control still exceeded the quality limit. The renderer experiments use isolated copies of the pinned TPU-RTX adapter.

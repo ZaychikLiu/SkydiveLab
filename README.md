@@ -93,3 +93,9 @@ For a live pixel change, `changing.py --watch` interrupts the worker instead of 
 A [pixel-only refinement](results/screenspot-refine.json) of the frozen ScreenSpot points raised accuracy to **529/1,272 (41.59%)**. It gained 162 hits and lost 18. This is exploratory post-processing on the same dataset. The [TPU-RTX projection check](robot/rtx_tpu.json) separately recovered the simulated goal from 8 stereo pairs. It tests rendering and camera geometry, not a learned robot controller.
 
 In a [custom moving-goal experiment](robot/README.md#mid-episode-redirects), checking marker visibility and stereo consistency raised success from 11/50 to 48/50 on matched episodes. A separate seed yielded 49/50 with the checked controller. This uses CPU simulation and fixed cameras.
+
+### Commands cancelled before scheduling and transient screen changes
+
+Run `python races.py --ocr ./vision` on macOS. The offline Chromium fixture cancels a command before its coroutine starts, swaps an underlying record through a loading screen that restores identical pixels during OCR, or leaves the record unchanged. The scorer records actual button clicks with the backing record ID. The controller sees only images. The fixture forces a capture during the transition, so this measures response to an observed change, not the probability of sampling it.
+
+Using the same harness with [ecf00ab](https://github.com/ZaychikLiu/SkydiveLab/tree/ecf00abd030da700050ca9910a9e3b749c8f2e06), [the old runtime](results/races-before.jsonl) dispatched 10/10 cancelled clicks and 10/10 clicks on the replacement record. [The revised runtime](results/races-after.jsonl) dispatched zero in each condition. Both sent all 10 stable clicks. Commands now carry the epoch from submission. A literal click stops on a sampled change and requires a new command. Model-guided instructions may replan. A transition entirely between captures or after the last check can still escape detection.

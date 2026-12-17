@@ -92,3 +92,40 @@ class TestReplan(unittest.IsolatedAsyncioTestCase):
             instruction_matches(hits + [{"text": "Open Drafts"}], "Open", "Notes")
         )
         self.assertFalse(instruction_matches([], "Open", "Notes"))
+
+    async def test_cancel_before_first_schedule(self):
+        import asyncio
+        from realtime import decide
+
+        stream = Stream(SimpleNamespace(screenshot=AsyncMock()))
+        active = asyncio.create_task(decide(stream, None, None, "click Archive"))
+        stream.epoch += 1
+        self.assertEqual((await active)["events"], ["withdrawn"])
+        queued = await decide(stream, None, None, "click Archive", epoch=0)
+        self.assertEqual(queued["events"], ["withdrawn"])
+        stream.page.screenshot.assert_not_awaited()
+
+    async def test_transient_change_during_ocr(self):
+        import asyncio
+        from realtime import decide
+
+        a, b = shot(1, "white").png, shot(2, "black").png
+        click = AsyncMock()
+        stream = Stream(
+            SimpleNamespace(
+                screenshot=AsyncMock(side_effect=[a, a, b, a, a]),
+                mouse=SimpleNamespace(click=click),
+            )
+        )
+
+        async def locate(frame, label):
+            await stream.grab()
+            await stream.grab()
+            await asyncio.wait_for(stream.changed_since(frame), 1)
+            return (30, 30)
+
+        result = await decide(
+            stream, SimpleNamespace(locate=locate), None, "click Archive"
+        )
+        self.assertEqual(result["events"], ["changed"])
+        click.assert_not_awaited()

@@ -44,10 +44,27 @@ def instruction_matches(hits, prefix, name):
     return found == [name.strip().casefold()]
 
 
-async def decide(stream, ocr, worker, goal, retries=2, ttl=12, prefix=None):
+def decide(stream, ocr, worker, goal, retries=2, ttl=12, prefix=None, *, epoch=None):
+    """Bind the command before the event loop can schedule a cancellation."""
+    return _decide(
+        stream,
+        ocr,
+        worker,
+        goal,
+        retries,
+        ttl,
+        prefix,
+        stream.epoch if epoch is None else epoch,
+        clock(),
+    )
+
+
+async def _decide(stream, ocr, worker, goal, retries, ttl, prefix, epoch, start):
     """Discard an old reply even when its proposed button is still visible."""
-    start, epoch = clock(), stream.epoch
     events = []
+    # A literal click belongs to this view. Never retry it on another record.
+    if goal.lower().startswith("click "):
+        retries = 0
     for _ in range(retries + 1):
         if stream.stopped.is_set() or epoch != stream.epoch:
             events.append("withdrawn")
@@ -76,8 +93,8 @@ async def decide(stream, ocr, worker, goal, retries=2, ttl=12, prefix=None):
             events.append("expired")
             break
         fresh = await stream.grab()
-        if fresh.png != frame.png:
-            events.append("replan")
+        if fresh.differs(frame):
+            events.append("replan" if retries else "changed")
             continue
         if not name:
             events.append("abstained")
@@ -124,18 +141,20 @@ async def interactive(page, stream):
         if queue.full():
             queue.get_nowait()
         if line.strip().lower() not in ("stop", ""):
-            queue.put_nowait(line.strip())
+            queue.put_nowait((stream.epoch, line.strip()))
 
     async def consume():
         nonlocal ocr, model
         while not stream.stopped.is_set():
-            goal = await queue.get()
+            epoch, goal = await queue.get()
             interrupt.clear()
             active_worker = (
                 WatchWorker(model, stream) if model and args.watch else model
             )
             active = asyncio.create_task(
-                decide(stream, ocr, active_worker, goal, prefix=args.prefix)
+                decide(
+                    stream, ocr, active_worker, goal, prefix=args.prefix, epoch=epoch
+                )
             )
             signal = asyncio.create_task(interrupt.wait())
             try:

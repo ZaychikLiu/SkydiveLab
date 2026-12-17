@@ -18,6 +18,10 @@ class Frame:
     seq: int
     started: float
     png: bytes
+    revision: int = 0
+
+    def differs(self, other):
+        return self.revision != other.revision or self.png != other.png
 
     @property
     def image(self):
@@ -39,7 +43,11 @@ class Stream:
             start = clock()
             data = await self.page.screenshot(timeout=3000)
             self.seq += 1
-            self.latest = Frame(self.seq, start, data)
+            previous = self.latest
+            revision = (
+                0 if previous is None else previous.revision + (previous.png != data)
+            )
+            self.latest = Frame(self.seq, start, data, revision)
             async with self.updated:
                 self.updated.notify_all()
             return self.latest
@@ -50,7 +58,7 @@ class Stream:
                 lambda: (
                     self.latest is not None
                     and self.latest.seq > frame.seq
-                    and self.latest.png != frame.png
+                    and self.latest.differs(frame)
                 )
             )
 
@@ -81,7 +89,7 @@ class Stream:
                 current = await self.grab()
             if current.image.size != (w, h):
                 return "resize"
-            if whole and frame.png != current.png:
+            if whole and frame.differs(current):
                 return "changed"
             area = (max(0, x - 70), max(0, y - 28), min(w, x + 70), min(h, y + 28))
             if frame.image.crop(area).tobytes() != current.image.crop(area).tobytes():
@@ -140,6 +148,7 @@ class Worker:
 
 async def isolated(run, headed=False):
     from playwright.async_api import async_playwright
+
     async with async_playwright() as p:
         browser = await p.chromium.launch(channel="chrome", headless=not headed)
         try:

@@ -1,0 +1,30 @@
+{"events": ["withdrawn"], "ms": 0, "trial": 0, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 304, "trial": 0, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 133, "trial": 0, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 1, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 193, "trial": 1, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 134, "trial": 1, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 2, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 193, "trial": 2, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 131, "trial": 2, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 3, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 192, "trial": 3, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 133, "trial": 3, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 4, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 193, "trial": 4, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 133, "trial": 4, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 5, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 193, "trial": 5, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 133, "trial": 5, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 6, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 174, "trial": 6, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 96, "trial": 6, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 7, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 208, "trial": 7, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 114, "trial": 7, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 8, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 124, "trial": 8, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 114, "trial": 8, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}
+{"events": ["withdrawn"], "ms": 0, "trial": 9, "mode": "cancel", "actions": [], "correct": true}
+{"events": ["changed"], "ms": 126, "trial": 9, "mode": "replace", "actions": [], "correct": true}
+{"events": ["sent"], "ms": 114, "trial": 9, "mode": "stable", "actions": [[1, "Archive"]], "correct": true}

@@ -80,3 +80,7 @@ python rtx_score.py loss.json
 ```
 
 The auditor expects both recorded schedules from checked.json. It verifies complete pairs, matching initial image digests, observation stride, accepted views, rejected frames, success counts, timing counts and sharding comparisons. Digest checks can catch an entirely frozen replay but cannot prove full trajectory authenticity. The audit does not independently rerun physics.
+
+## Physical contact
+
+[The push-v3 experiment](PUSH.md) compares two controllers with and without a lateral disturbance. It includes matched initial RGB checks, sampled gripper contacts, action replay and a failed reset diagnostic.

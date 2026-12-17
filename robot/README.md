@@ -45,3 +45,38 @@ Run `python redirect.py --seed 27 --output redirect27.json` in the reach environ
 On seed 27 the [baseline](redirect27.json) scored 0/50 with the initial pair, 0/50 with the static filter, and 11/50 with unconditional retargeting. In diagnostic images, occlusion sometimes left small red highlights on the gripper that passed the color test. The checked estimator requires at least 12 and 2 red pixels in the respective views and at most 12 mm between the two viewing rays. On rejection the controller retains its previous target.
 
 The [checked runs](checked.json) scored 48/50 on the same switches and 49/50 on a fresh training-task draw with seed 905. Run the command above with `--checked` and each seed, using a different output file per seed. Only the checked policy ran on 905. All runs used host CPU physics and OSMesa. These color and camera thresholds are specific to this scene. The controller has no language input. This test isolates the effect of updating a visual target during motion.
+
+## Closed-loop TPU rendering
+
+[Normal cameras](rtx_loop.json) and [single-camera loss](rtx_dropout.json) run the same custom mid-episode redirect protocol as the earlier CPU tests. MuJoCo steps on the host. At observation steps, the evaluator copies current geometry and camera poses into [TPU-RTX](https://github.com/ZaychikLiu/tpu-rtx/tree/9ad99c9b687be0d2171e123e55b4059b0b5d91bd). Its universal mesh BVH renderer returns RGB at 192×192 from topview, corner2 and corner. This path uses exact albedo with no shadows. It does not exercise the separate multi-bounce path tracer.
+
+Each observation is rendered before the corresponding action. Finished lanes stay in the fixed batch for shape stability and stop contributing decisions. The agent receives static calibration, RGB and its own command history. No target coordinates, segmentation or reward enter the controller. The simulator exposes the goal as a colored sphere using the visual adapter in rtx_bridge.py. The required color range and geometry are specific to this scene. The evaluator checks the target site position and agreement between reach success and end-effector distance after every post-switch step.
+
+| Control policy | Normal, 100 episodes | One primary view lost, 96 episodes |
+|---|---:|---:|
+| Only the initial stereo pair | 0 | 0 |
+| Fixed stereo pair every six steps | 100 | 0 |
+| Try the third view when the first pair fails | 100 | 96 |
+
+The fallback tries views 0 and 2, then 1 and 2. Each candidate needs enough red pixels, ray separation at most 12 mm and a well-conditioned triangulation inside the workspace. A rejected observation leaves the previous target in place. All three views are rendered, even for the two-camera control. The fallback changes which images are used, without saving rendering work. It selected a backup pair at least once in 93 of the 100 normal episodes. Both online policies already solved all normal cases.
+
+The dropout experiment uses the first 48 tasks from each seed, with the same goals and switch times. From step six onward the evaluator sets view 0 to zero on even-indexed episodes and view 1 on odd ones, before passing images to the estimator. This is a permanent loss of one feed. The stereo-only estimator needs both feeds, so the zero score is expected. This experiment does not demonstrate recovery from arbitrary occlusion, a misleading view, simultaneous camera failures or contact-rich manipulation. The 96 episodes reuse task schedules and are not independent new tasks.
+
+### Same-pose scaling
+
+On TPU v4 we compared the first seven batches of the dropout run at both placements, always rendering the four-chip version first. All returned RGB arrays agreed exactly. Each batch has 12 simulated environments, three views per environment and 12 mesh instances per scene. Excluding the first call at each placement, the six matched timings have medians of 635.6 ms on one chip and 170.7 ms on four chips (3.72×). Across all 202 post-warm-up four-chip batches the median was 171.5 ms and nearest-rank P95 was 173.6 ms. Times include packing poses, transfers and synchronized rendering. They exclude scene construction, policy logic and physics. This is batch throughput, not single-camera latency.
+
+### Reproduce on a Linux TPU host
+
+Use Python 3.12 with JAX TPU 0.10.2, the robot dependencies, and the pinned renderer above on PYTHONPATH. Run from this directory. The commands stream a progress log followed by one JSON object.
+
+```sh
+python rtx_loop.py > normal.log
+tail -n 1 normal.log > normal.json
+python rtx_score.py normal.json
+python rtx_loop.py --dropout --chips 4 --batch 12 --episodes 48 > loss.log
+tail -n 1 loss.log > loss.json
+python rtx_score.py loss.json
+```
+
+The auditor expects both recorded schedules from checked.json. It verifies complete pairs, matching initial image digests, observation stride, accepted views, rejected frames, success counts, timing counts and sharding comparisons. Digest checks can catch an entirely frozen replay but cannot prove full trajectory authenticity. The audit does not independently rerun physics.

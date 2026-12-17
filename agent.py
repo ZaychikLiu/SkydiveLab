@@ -78,13 +78,18 @@ async def run(page, stream):
                     await page.keyboard.insert_text(target)
                 continue
             if verb == "scroll" and target in ("up", "down"):
-                await page.mouse.wheel(0, 270 if target == "down" else -270)
+                await page.evaluate(
+                    "(y)=>window.scrollBy(0,y)", 270 if target == "down" else -270
+                )
                 continue
             if verb == "ask" and model:
-                answer = await model.ask(await stream.grab(), target)
-                target = answer.get("label")
-                if not isinstance(target, str) or not target.strip():
-                    raise RuntimeError("No visual decision")
+                from realtime import decide
+
+                result = await decide(stream, ocr, model, target)
+                print(json.dumps(result))
+                if result["events"][-1] != "sent":
+                    raise RuntimeError("No safe visual decision")
+                continue
             elif verb != "click":
                 raise ValueError("Use click, type, scroll or ask with --model")
             target = re.sub(r"^on\s+", "", target, flags=re.I)

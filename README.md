@@ -71,3 +71,11 @@ The [two-frame test](results/pairs.jsonl) checks exact labels in the last image.
 - [Meta-World](robot/README.md) uses actual simulator steps. Initial images alone solved the static reach task. This is weak evidence for online control.
 
 MIT covers the original code here. External models, datasets and third-party generators retain their own terms. No weights, upstream fixture archives or private screen captures are distributed.
+
+## Interrupt a pending click
+
+Run `python realtime.py` from an interactive terminal. Type `click Archive`, `click Notes`, `stop`, or `quit`. A new command supersedes the old one. Use `--worker 'python provider.py --worker deepseek-v4.1-flash --quick'` only if you want remote interpretation of the bundled demo. The worker subprocess is restarted on interruption to avoid mixing up responses. An already delivered click cannot be withdrawn, and a provider may still bill for a cancelled request.
+
+[Changing instructions](results/changed.jsonl) tests the case where all buttons stay in place but the heading changes 150 ms into inference. Run `python changing.py --worker 'python provider.py --worker deepseek-v4.1-flash --quick'`. In nine trials, all three changed headings triggered a second request, all three cancellations suppressed execution and all three stable instructions succeeded. This conservative comparison checks the whole PNG and may reject unrelated animations. It demonstrates client-side recovery. It does not show that a model learned about a new image during the same decode.
+
+[The TPU cross-layer check](results/moss-tpu.json) used synthetic weights. Precomputing rotary frequencies in host float64 before converting to float32 reduced maximum XRoPE error from 0.00054948 to 0.00000628 on the tested configurations. The original 0.00003 tolerance is unchanged. The [48-instruction ScreenSpot pilot](results/screenspot48.json) obtained 16 point hits with SigLIP, compared with 3 under a generic prompt. [Meta-World on a Linux TPU host](results/robot-host.json) reproduced the five macOS policy success counts using CPU software rendering.

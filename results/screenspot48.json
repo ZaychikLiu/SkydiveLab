@@ -1,0 +1,709 @@
+{
+  "dataset": "OS-Copilot/ScreenSpot-v2",
+  "dataset_revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+  "seed": 1218,
+  "per_group": 8,
+  "full_dataset": false,
+  "selected": 48,
+  "unique_images": 44,
+  "pillow": "11.3.0",
+  "model": "google/siglip-base-patch16-224",
+  "model_revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "backend": "tpu",
+  "device": "TPU v6 lite",
+  "devices": 4,
+  "jax": "0.4.38",
+  "grid": 16,
+  "elapsed_s": 31.497,
+  "overall": {
+    "n": 48,
+    "accuracy": 0.3333333333333333,
+    "hit": 16,
+    "generic_hit": 3,
+    "center_hit": 2,
+    "grid_covered": 39,
+    "random_grid_expected": 1.58203125
+  },
+  "groups": {
+    "desktop/icon": {
+      "n": 8,
+      "accuracy": 0.125,
+      "hit": 1,
+      "generic_hit": 0,
+      "center_hit": 0,
+      "grid_covered": 6,
+      "random_grid_expected": 0.06640625
+    },
+    "desktop/text": {
+      "n": 8,
+      "accuracy": 0.5,
+      "hit": 4,
+      "generic_hit": 0,
+      "center_hit": 1,
+      "grid_covered": 6,
+      "random_grid_expected": 0.3671875
+    },
+    "mobile/icon": {
+      "n": 8,
+      "accuracy": 0.125,
+      "hit": 1,
+      "generic_hit": 0,
+      "center_hit": 1,
+      "grid_covered": 6,
+      "random_grid_expected": 0.3671875
+    },
+    "mobile/text": {
+      "n": 8,
+      "accuracy": 0.75,
+      "hit": 6,
+      "generic_hit": 2,
+      "center_hit": 0,
+      "grid_covered": 8,
+      "random_grid_expected": 0.37109375
+    },
+    "web/icon": {
+      "n": 8,
+      "accuracy": 0.125,
+      "hit": 1,
+      "generic_hit": 0,
+      "center_hit": 0,
+      "grid_covered": 6,
+      "random_grid_expected": 0.15234375
+    },
+    "web/text": {
+      "n": 8,
+      "accuracy": 0.375,
+      "hit": 3,
+      "generic_hit": 1,
+      "center_hit": 0,
+      "grid_covered": 7,
+      "random_grid_expected": 0.2578125
+    }
+  },
+  "rows": [
+    {
+      "id": "desktop:261",
+      "group": "desktop/icon",
+      "xy": [
+        374,
+        146
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0078125
+    },
+    {
+      "id": "desktop:12",
+      "group": "desktop/icon",
+      "xy": [
+        270,
+        151
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "desktop:99",
+      "group": "desktop/icon",
+      "xy": [
+        270,
+        151
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.01171875
+    },
+    {
+      "id": "desktop:76",
+      "group": "desktop/icon",
+      "xy": [
+        210,
+        388
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "desktop:110",
+      "group": "desktop/icon",
+      "xy": [
+        750,
+        421
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "desktop:307",
+      "group": "desktop/icon",
+      "xy": [
+        720,
+        225
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "desktop:312",
+      "group": "desktop/icon",
+      "xy": [
+        810,
+        1293
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0234375
+    },
+    {
+      "id": "desktop:168",
+      "group": "desktop/icon",
+      "xy": [
+        628,
+        311
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.015625
+    },
+    {
+      "id": "desktop:170",
+      "group": "desktop/text",
+      "xy": [
+        544,
+        756
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "desktop:164",
+      "group": "desktop/text",
+      "xy": [
+        460,
+        36
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0078125
+    },
+    {
+      "id": "desktop:165",
+      "group": "desktop/text",
+      "xy": [
+        460,
+        252
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "desktop:102",
+      "group": "desktop/text",
+      "xy": [
+        570,
+        185
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.08203125
+    },
+    {
+      "id": "desktop:196",
+      "group": "desktop/text",
+      "xy": [
+        583,
+        545
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0703125
+    },
+    {
+      "id": "desktop:75",
+      "group": "desktop/text",
+      "xy": [
+        90,
+        50
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.01171875
+    },
+    {
+      "id": "desktop:38",
+      "group": "desktop/text",
+      "xy": [
+        330,
+        84
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.03125
+    },
+    {
+      "id": "desktop:250",
+      "group": "desktop/text",
+      "xy": [
+        812,
+        300
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": true,
+      "random_grid_expected": 0.1640625
+    },
+    {
+      "id": "mobile:484",
+      "group": "mobile/icon",
+      "xy": [
+        280,
+        1647
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.01171875
+    },
+    {
+      "id": "mobile:433",
+      "group": "mobile/icon",
+      "xy": [
+        182,
+        553
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": true,
+      "random_grid_expected": 0.2734375
+    },
+    {
+      "id": "mobile:316",
+      "group": "mobile/icon",
+      "xy": [
+        475,
+        2136
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.01953125
+    },
+    {
+      "id": "mobile:401",
+      "group": "mobile/icon",
+      "xy": [
+        371,
+        225
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "mobile:122",
+      "group": "mobile/icon",
+      "xy": [
+        621,
+        2136
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "mobile:8",
+      "group": "mobile/icon",
+      "xy": [
+        1106,
+        1178
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "mobile:327",
+      "group": "mobile/icon",
+      "xy": [
+        573,
+        225
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0546875
+    },
+    {
+      "id": "mobile:286",
+      "group": "mobile/icon",
+      "xy": [
+        1060,
+        553
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "mobile:373",
+      "group": "mobile/text",
+      "xy": [
+        506,
+        1275
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.125
+    },
+    {
+      "id": "mobile:44",
+      "group": "mobile/text",
+      "xy": [
+        36,
+        237
+      ],
+      "hit": true,
+      "generic_hit": true,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.015625
+    },
+    {
+      "id": "mobile:241",
+      "group": "mobile/text",
+      "xy": [
+        978,
+        1425
+      ],
+      "hit": true,
+      "generic_hit": true,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.03125
+    },
+    {
+      "id": "mobile:213",
+      "group": "mobile/text",
+      "xy": [
+        978,
+        675
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0234375
+    },
+    {
+      "id": "mobile:36",
+      "group": "mobile/text",
+      "xy": [
+        36,
+        79
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.015625
+    },
+    {
+      "id": "mobile:366",
+      "group": "mobile/text",
+      "xy": [
+        303,
+        1575
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.08203125
+    },
+    {
+      "id": "mobile:200",
+      "group": "mobile/text",
+      "xy": [
+        236,
+        1575
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.05859375
+    },
+    {
+      "id": "mobile:28",
+      "group": "mobile/text",
+      "xy": [
+        811,
+        51
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.01953125
+    },
+    {
+      "id": "web:287",
+      "group": "web/icon",
+      "xy": [
+        2000,
+        1035
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0703125
+    },
+    {
+      "id": "web:286",
+      "group": "web/text",
+      "xy": [
+        560,
+        1395
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "web:19",
+      "group": "web/icon",
+      "xy": [
+        880,
+        405
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "web:20",
+      "group": "web/text",
+      "xy": [
+        720,
+        945
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.203125
+    },
+    {
+      "id": "web:310",
+      "group": "web/icon",
+      "xy": [
+        1840,
+        585
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "web:158",
+      "group": "web/icon",
+      "xy": [
+        80,
+        1035
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0546875
+    },
+    {
+      "id": "web:413",
+      "group": "web/icon",
+      "xy": [
+        660,
+        1046
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": false,
+      "center_hit": false,
+      "random_grid_expected": 0.0
+    },
+    {
+      "id": "web:175",
+      "group": "web/icon",
+      "xy": [
+        80,
+        405
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "web:422",
+      "group": "web/icon",
+      "xy": [
+        1020,
+        303
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.015625
+    },
+    {
+      "id": "web:7",
+      "group": "web/icon",
+      "xy": [
+        2480,
+        225
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "web:51",
+      "group": "web/text",
+      "xy": [
+        2160,
+        675
+      ],
+      "hit": true,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.01171875
+    },
+    {
+      "id": "web:283",
+      "group": "web/text",
+      "xy": [
+        560,
+        675
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.00390625
+    },
+    {
+      "id": "web:367",
+      "group": "web/text",
+      "xy": [
+        560,
+        1125
+      ],
+      "hit": true,
+      "generic_hit": true,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0078125
+    },
+    {
+      "id": "web:202",
+      "group": "web/text",
+      "xy": [
+        240,
+        315
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.015625
+    },
+    {
+      "id": "web:146",
+      "group": "web/text",
+      "xy": [
+        720,
+        495
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0078125
+    },
+    {
+      "id": "web:429",
+      "group": "web/text",
+      "xy": [
+        780,
+        573
+      ],
+      "hit": false,
+      "generic_hit": false,
+      "grid_covered": true,
+      "center_hit": false,
+      "random_grid_expected": 0.0078125
+    }
+  ]
+}

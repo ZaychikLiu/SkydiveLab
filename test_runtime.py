@@ -49,3 +49,35 @@ class Guard(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(savings([a, b, b], 0.05, fixed=True), 0)
         self.assertEqual(savings([a, a], 0), 0)
         self.assertEqual(savings([a, a[:160]], 0.05), 0)
+
+
+class TestReplan(unittest.IsolatedAsyncioTestCase):
+    async def test_same_button_new_instruction(self):
+        from realtime import decide
+
+        stream = Stream(SimpleNamespace(mouse=SimpleNamespace(click=AsyncMock())))
+        old = shot(1, "white")
+        new = shot(2, "black")
+        stream.grab = AsyncMock(side_effect=[old, new, new, new, new])
+        model = SimpleNamespace(
+            ask=AsyncMock(side_effect=[{"label": "Inbox"}, {"label": "Archive"}])
+        )
+        ocr = SimpleNamespace(locate=AsyncMock(return_value=(30, 30)))
+        result = await decide(stream, ocr, model, "follow heading")
+        self.assertEqual(result["events"], ["replan", "sent"])
+        ocr.locate.assert_awaited_once_with(new, "Archive")
+        stream.page.mouse.click.assert_awaited_once()
+
+    async def test_superseded(self):
+        from realtime import decide
+
+        stream = Stream(SimpleNamespace(mouse=SimpleNamespace(click=AsyncMock())))
+        stream.grab = AsyncMock(return_value=shot(1, "white"))
+
+        async def pending(*args):
+            stream.epoch += 1
+            return {"label": "Archive"}
+
+        result = await decide(stream, None, SimpleNamespace(ask=pending), "choose")
+        self.assertEqual(result["events"], ["withdrawn"])
+        stream.page.mouse.click.assert_not_awaited()

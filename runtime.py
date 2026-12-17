@@ -51,7 +51,7 @@ class Stream:
         self.epoch += 1
         self.stopped.set()
 
-    async def commit(self, frame, point, epoch, guard=True, ttl=1.5):
+    async def commit(self, frame, point, epoch, guard=True, ttl=1.5, whole=False):
         if self.stopped.is_set() or self.epoch != epoch:
             return "stopped"
         x, y = point
@@ -61,13 +61,16 @@ class Stream:
         if guard:
             current = self.latest
             if (
-                current is None
+                whole
+                or current is None
                 or current.started <= frame.started
                 or clock() - current.started > 0.06
             ):
                 current = await self.grab()
             if current.image.size != (w, h):
                 return "resize"
+            if whole and frame.png != current.png:
+                return "changed"
             area = (max(0, x - 70), max(0, y - 28), min(w, x + 70), min(h, y + 28))
             if frame.image.crop(area).tobytes() != current.image.crop(area).tobytes():
                 return "changed"

@@ -1,0 +1,15 @@
+{
+  "backend": "tpu",
+  "jax": "0.4.38",
+  "max_abs": {
+    "empty": 0.0,
+    "k": 0.0,
+    "masked_identity": 0.0,
+    "no_leak": 0.0,
+    "prefix": 7.152557373046875e-07,
+    "split": 3.2782554626464844e-07,
+    "v": 0.0,
+    "xrope": 6.27878709047458e-06
+  },
+  "real_weights": false
+}

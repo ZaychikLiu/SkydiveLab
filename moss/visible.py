@@ -21,7 +21,7 @@ def interior(boxes, i):
     return int(u - 1), int(v - 1)
 
 
-def similarity(img, box):
+def similarity(img, box, bounded=False):
     # The task renders a radio label in the same font as the instruction.
     _, top, right, bottom = box
     pixels = np.asarray(img.convert("L"), float)
@@ -32,12 +32,29 @@ def similarity(img, box):
     ink = label[yy.min() : yy.max() + 1, xx.min() : xx.max() + 1]
     query = 255 - pixels[:50]
     query = np.maximum(query - np.median(query), 0)
+    if bounded:
+        # Limit similarity to the complete second word in the first line.
+        rows = np.flatnonzero((query > 45).any(1))
+        if not len(rows):
+            return 0.0
+        first = np.split(rows, np.flatnonzero(np.diff(rows) > 2) + 1)[0]
+        line = query[first[0] : first[-1] + 1]
+        cols = np.flatnonzero((line > 45).any(0))
+        terms = np.split(cols, np.flatnonzero(np.diff(cols) > 2) + 1)
+        if len(terms) < 3:
+            return 0.0
+        term = line[:, terms[1][0] : terms[1][-1] + 1]
+        if abs(term.shape[1] - ink.shape[1]) > 2:
+            return 0.0
+        query = np.pad(term, ((5, 5), (3, 3)))
+        if query.shape[0] < ink.shape[0]:
+            return 0.0
     dot = signal.correlate2d(query, ink, mode="valid")
     norm = signal.correlate2d(query**2, np.ones_like(ink), mode="valid")
     return float((dot / np.sqrt(1 + norm * np.sum(ink**2))).max())
 
 
-def adjust(img, boxes, used, index, info):
+def adjust(img, boxes, used, index, info, bounded=False):
     radio = [i for i, (l, t, r, b) in enumerate(boxes) if r - l <= 15]
     if radio:
         if used:
@@ -55,31 +72,25 @@ def adjust(img, boxes, used, index, info):
                 if i not in radio and w.lower() == "submit"
             ]
             return submit[0] if selected and len(submit) == 1 else None
-        scores = {i: similarity(img, boxes[i]) for i in radio}
+        # An unrelated short label can correlate strongly with part of the
+        # instruction. Never replace a unique full transcription with it.
+        import re
+
+        query = re.fullmatch(r"Select (\S+) and click Submit[.]?", info["query"], re.I)
+        if not query:
+            return None
+        name = query[1].casefold()
+        exact = [i for i in radio if info["words"][i].casefold() == name]
+        if exact:
+            return exact[0] if len(exact) == 1 else None
+        scores = {i: similarity(img, boxes[i], bounded) for i in radio}
         ranked = sorted(scores, key=scores.get, reverse=True)
         info["glyph_scores"] = [round(scores[i], 4) for i in radio]
         if (
             len(ranked) > 1
-            and scores[ranked[0]] > 0.92
-            and scores[ranked[0]] - scores[ranked[1]] > 0.025
+            and scores[ranked[0]] > (0.82 if bounded else 0.92)
+            and scores[ranked[0]] - scores[ranked[1]] > (0.06 if bounded else 0.025)
         ):
-            return ranked[0]
-        return index if index in radio else None
-    if len(boxes) == 2 and not used:
-        (a, b, c, d), (e, f, g, h) = boxes
-        if max(a, e) < min(c, g) and max(b, f) < min(d, h):
-            # Closed-world heuristic: one exact readable distractor and a partially hidden option.
-            words = info["words"]
-            clean = [
-                i
-                for i, w in enumerate(words)
-                if w.isalpha() and w.isupper() and len(w) >= 3
-            ]
-            if (
-                len(clean) == 1
-                and info["query"]
-                and words[clean[0]] not in info["query"].split(",")[0]
-            ):
-                info["elimination"] = True
-                return 1 - clean[0]
+            return ranked[0] if ranked[0] == index else None
+        return None
     return index

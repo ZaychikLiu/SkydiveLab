@@ -203,5 +203,6 @@ if __name__ == "__main__":
     p.add_argument("--ocr", default="./vision")
     p.add_argument("--watch", action="store_true")
     p.add_argument("--prefix", help="Require one line PREFIX LABEL in the screenshot")
+    p.add_argument("--channel", choices=["chrome", "chromium"], default="chrome")
     args = p.parse_args()
-    asyncio.run(isolated(interactive, True))
+    asyncio.run(isolated(interactive, True, args.channel))

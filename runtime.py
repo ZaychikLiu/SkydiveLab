@@ -146,11 +146,13 @@ class Worker:
         await self.p.wait()
 
 
-async def isolated(run, headed=False):
+async def isolated(run, headed=False, channel="chrome"):
     from playwright.async_api import async_playwright
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(channel="chrome", headless=not headed)
+        browser = await p.chromium.launch(
+            channel=None if channel == "chromium" else channel, headless=not headed
+        )
         try:
             ctx = await browser.new_context(
                 viewport={"width": 640, "height": 384},

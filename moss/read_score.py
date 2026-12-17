@@ -83,12 +83,12 @@ def trace(steps, policy, visible=False):
     return times
 
 
-def check(rows, start, count, visible=False):
+def check(rows, start, count, visible=False, *, policies=POLICIES):
     if count < 1:
         raise ValueError("empty range")
-    pending = set(product(TASKS, range(start, start + count), POLICIES))
-    totals = {t: dict.fromkeys(POLICIES, 0) for t in TASKS}
-    samples = {p: [] for p in POLICIES}
+    pending = set(product(TASKS, range(start, start + count), policies))
+    totals = {t: dict.fromkeys(policies, 0) for t in TASKS}
+    samples = {p: [] for p in policies}
     paired = {}
     browser = None
     for line, row in enumerate(rows, 1):

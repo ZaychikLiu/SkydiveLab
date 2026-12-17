@@ -1,5 +1,7 @@
 # Reading an instruction before choosing coordinates
 
+For the historical runs below use [commit 13c62c0](https://github.com/ZaychikLiu/SkydiveLab/tree/13c62c0cada31dbf87377e501e656dfa9f346123). Current code [rejects conflicting labels and removes elimination](../LABELS.md#conflicting-evidence-on-miniwob).
+
 In our [letter-choice test](MINI.md), a model selected the second option on 48 consecutive two-button episodes. Here it sees just the instruction strip, enlarged to 640 by 200 on a white canvas. It can generate up to 24 tokens, with no list of possible answers. The rest of the controller is deliberately simple.
 
 We run all five previous tasks and add **click-option**, a radio form with random strings followed by a Submit button. The test uses [MiniWoB++ at 63ef788](https://github.com/Farama-Foundation/MiniWoB-plusplus/tree/63ef788082fc5f51bd8f134ff8135831f6621457/miniwob/html/miniwob). The evaluator starts each test-mode episode with a numeric seed. It reads the native terminal state and raw reward. Only a terminal 1 counts. No proposal, no click or an unfinished episode stays in the denominator.

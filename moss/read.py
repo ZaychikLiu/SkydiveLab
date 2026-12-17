@@ -10,7 +10,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageColor, ImageOps
+from PIL import Image, ImageColor, ImageOps, ImageDraw
 from scipy import ndimage
 
 if __package__:
@@ -105,17 +105,40 @@ def label(img, box, ocr):
     return ocr(img.crop((l + 2, t + 2, r - 2, b - 2)))
 
 
-def point(query, words, colors, available, swatch):
+def point(query, words, colors, available, swatch, *, completed=0):
+    def unique(indices):
+        choices = list(indices)
+        return choices[0] if len(choices) == 1 else None
+
     tokens = re.findall("[a-zA-Z0-9]+", query)
-    for token in tokens:
-        key = token.lower()
-        if key in ImageColor.colormap:
-            swatch = ImageColor.getrgb(key)
-            break
-    if swatch is not None:
-        for i in available:
-            if colors[i] == swatch:
-                return i
+    if swatch is not None or "colored box" in query.lower():
+        for token in tokens:
+            if token.lower() in ImageColor.colormap:
+                swatch = ImageColor.getrgb(token.lower())
+                break
+        if swatch is None:
+            return None
+        return unique(i for i in available if tuple(colors[i]) == tuple(swatch))
+
+    if query.rstrip(".").casefold() == "click the button":
+        return unique(available)
+    if query.lower().startswith("click "):
+        # Resolve only the current clause. Never skip a missing prerequisite.
+        clauses = re.split(r",?\s+then\s+", query.strip(), flags=re.I)
+        pos = completed
+        if pos >= len(clauses):
+            return None
+        match = re.fullmatch(
+            r'click (?:on the |button )?["“”]?([a-z0-9]+)["“”]?(?: button)?[.]?',
+            clauses[pos],
+            re.I,
+        )
+        if not match:
+            return None
+        name = match[1].casefold()
+        return unique(i for i in available if words[i].strip().casefold() == name)
+    if not query.lower().startswith("select "):
+        return None
     ignored = {
         "click",
         "on",
@@ -139,8 +162,11 @@ def point(query, words, colors, available, swatch):
             if ratio >= 0.55:
                 scores.append((j, -ratio, -int(t == word), i))
     if scores:
-        return min(scores)[-1]
-    return available[0] if len(available) == 1 else None
+        top = min(scores)
+        return unique(
+            i for j, ratio, exact, i in scores if (j, ratio, exact) == top[:3]
+        )
+    return None
 
 
 def decide(img, boxes, used, ocr, reader):
@@ -157,12 +183,33 @@ def decide(img, boxes, used, ocr, reader):
         if 11 <= x.stop - x.start <= 14 and 11 <= y.stop - y.start <= 14:
             swatch = img.getpixel(((x.stop + x.start) // 2, (y.stop + y.start) // 2))
             break
-    return point(query, words, colors, available, swatch), dict(
-        query=query, words=words, colors=colors, swatch=swatch
-    )
+    # Retry only from visible pixels. Overlapping controls can leave pieces
+    # of their label and border inside another crop.
+    if query.lower().startswith("click button "):
+        for i, (l, t, r, b) in enumerate(boxes):
+            masked = None
+            for j, (x, y, u, v) in enumerate(boxes):
+                if i == j or max(l, x) >= min(r, u) or max(t, y) >= min(b, v):
+                    continue
+                if masked is None:
+                    masked = img.copy()
+                ImageDraw.Draw(masked).rectangle(
+                    (x, y, u - 1, v - 1), fill=img.getpixel((l + 2, t + 2))
+                )
+            if masked is not None and not words[i].isalnum():
+                words[i] = label(masked, boxes[i], ocr)
+    index = point(query, words, colors, available, swatch, completed=len(used))
+    if (
+        query.lower().startswith("select ")
+        and not used
+        and index is not None
+        and words[index].lower() == "submit"
+    ):
+        index = None
+    return index, dict(query=query, words=words, colors=colors, swatch=swatch)
 
 
-def episode(page, root, task, seed, name, ocr, reader, visible=False):
+def episode(page, root, task, seed, name, ocr, reader, visible=False, bounded=False):
     page.mouse.move(300, 250)
     page.goto((root / (task + ".html")).resolve().as_uri())
     page.evaluate(
@@ -184,7 +231,7 @@ def episode(page, root, task, seed, name, ocr, reader, visible=False):
         if visible and reader and boxes:
             from visible import adjust, interior
 
-            index = adjust(img, boxes, used, index, extra)
+            index = adjust(img, boxes, used, index, extra, bounded)
             if index is not None:
                 location = interior(boxes, index)
                 if location is None:
@@ -232,9 +279,12 @@ def main():
     p.add_argument("--checkpoint", type=Path)
     p.add_argument("--channel")
     p.add_argument("--visible", action="store_true")
+    p.add_argument("--bounded", action="store_true")
     p.add_argument("--count", type=int, default=2)
     p.add_argument("--start", type=int, default=0)
     args = p.parse_args()
+    if args.bounded and not args.visible:
+        p.error("--bounded requires --visible")
     ocr = recognizer(args.tessdata)
     readers = [("first", None), ("ocr", ocr)]
     if args.checkpoint:
@@ -253,7 +303,15 @@ def main():
                 k = seed % len(readers)
                 for name, reader in readers[k:] + readers[:k]:
                     row = episode(
-                        page, args.root, task, seed, name, ocr, reader, args.visible
+                        page,
+                        args.root,
+                        task,
+                        seed,
+                        name,
+                        ocr,
+                        reader,
+                        args.visible,
+                        args.bounded,
                     )
                     print(json.dumps(dict(row, browser=browser.version)), flush=True)
         browser.close()

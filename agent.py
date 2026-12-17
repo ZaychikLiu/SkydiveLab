@@ -135,5 +135,6 @@ if __name__ == "__main__":
     parser.add_argument("--expect")
     parser.add_argument("--show", action="store_true")
     parser.add_argument("--fps", type=int, choices=range(1, 61), default=12)
+    parser.add_argument("--channel", choices=["chrome", "chromium"], default="chrome")
     args = parser.parse_args()
-    asyncio.run(isolated(run, args.show))
+    asyncio.run(isolated(run, args.show, args.channel))

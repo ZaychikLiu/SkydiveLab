@@ -10,7 +10,11 @@ An independent experiment in interruptible computer use. The first release contr
 | Can a small visual change disappear? | [TPU tile stress](results/stress.json) | SSIM alone missed 2,048/2,048 clean single-pixel changes of magnitude 24 |
 | Can we prevent stale clicks? | [Color](results/beacon.json) and [OCR](results/ocr.json) | Local retry recovered 120/120 scripted relocations |
 
-## Try it on macOS
+## Try it on Linux or macOS
+
+The [portable OCR instructions and paired results](LABELS.md) cover a local Tesseract worker, a bundled Chromium option and setup for the interactive client. In a controlled test of the literal command path on Linux, all 24 unique targets were clicked and 120 cases with absent, ambiguous, obscured, similar or replaced labels received no clicks. These pages share one layout generator.
+
+## Try it on macOS with Apple Vision
 
 Use Python 3.10 or 3.11, a recent Google Chrome installation and the Swift command line tools. Playwright launches a new browser process without using a personal profile. Install dependencies in a fresh environment.
 

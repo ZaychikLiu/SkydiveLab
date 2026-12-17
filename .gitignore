@@ -9,3 +9,5 @@ weights/
 *.log
 trials.json
 .DS_Store
+
+tessdata/

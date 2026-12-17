@@ -57,3 +57,5 @@ python replay_push.py trial.json --seed 905 --count 50 --steps 100 --force 28
 ```
 
 Remove `--settle` for the behind controller. Set `--force 0` in both commands for the standard condition. Run `python paired_push.py` to check all four published files with just Python's standard library. The simulation runner and replay are separate from this log check. Run `python check_push_reset.py` for the local height diagnostic.
+
+See the [full cycle measurements](CYCLES.md) for the resolution and batch-size experiments.

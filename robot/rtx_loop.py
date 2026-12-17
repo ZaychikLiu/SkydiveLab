@@ -16,14 +16,14 @@ VIEWS = CAMERAS + ("corner",)
 MODES = ("frozen", "stereo", "rescue")
 
 
-def calibration(env):
+def calibration(env, size=SIZE):
     result = []
     for name in VIEWS:
         spec = env.model.camera(name)
         if spec.bodyid[0] != 0:
             raise ValueError("camera must be fixed")
         pose = env.data.camera(name)
-        focal = SIZE / (2 * np.tan(np.deg2rad(spec.fovy[0]) / 2))
+        focal = size / (2 * np.tan(np.deg2rad(spec.fovy[0]) / 2))
         result.append((pose.xpos.copy(), pose.xmat.reshape(3, 3).copy(), focal))
     return tuple(result)
 
@@ -89,7 +89,7 @@ def advance(env, agent, cameras, goal, switch, t):
     return bool(t >= switch and info["success"]), bool(term or trunc)
 
 
-def render_function(model, chips=1):
+def render_function(model, chips=1, size=SIZE):
     import jax
     import tpu_rtx
 
@@ -99,7 +99,7 @@ def render_function(model, chips=1):
     scene = tpu_rtx.compile(
         model,
         cam_id=ids,
-        res=(SIZE, SIZE),
+        res=(size, size),
         outputs=("rgb",),
         shader="exact_gbuffer",
         sharding=chips,
@@ -125,7 +125,7 @@ def render_function(model, chips=1):
         rgb = np.asarray(output)
         times.append((perf_counter() - t) * 1000)
         if (
-            rgb.shape != (len(poses), len(VIEWS), SIZE, SIZE, 3)
+            rgb.shape != (len(poses), len(VIEWS), size, size, 3)
             or not np.isfinite(rgb).all()
         ):
             raise ValueError("invalid render")

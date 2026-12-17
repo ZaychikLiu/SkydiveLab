@@ -1,0 +1,348 @@
+{
+  "revision": "44c06696c7436d8b9f7dd0f21d5042c49218552c",
+  "device": "TPU v6 lite",
+  "jax": "0.4.38",
+  "prompt": "<|im_start|>system\nYou are a real-time screen assistant. Read each newly arriving screen.<|im_end|>\n<|im_start|>user\nOn every frame, read the heading 'Click X'. Answer with only the single letter X, one of A, B, C or D. Always use the latest heading even if it changed.<|im_end|>\n<|im_start|>assistant\n<|silence|>",
+  "trials": [
+    {
+      "first": "A",
+      "second": "A",
+      "sha256": "cd6d801c51b703fdaf9b184e89076cca40d7906938b8502003bb2986528befc1",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        11.856829643249512,
+        7.0438737869262695,
+        7.4799723625183105,
+        5.221432209014893
+      ],
+      "vision_ms": 9.27,
+      "decode_ms": 3144.47,
+      "trace": [
+        "<|response|>",
+        "A"
+      ],
+      "replay": "<|response|>",
+      "replay_max_abs": 0.046897172927856445
+    },
+    {
+      "first": "A",
+      "second": "B",
+      "sha256": "7380ba16c769299a687fd2d59bfbd7619fe3655e97b34130eb06b49787b706aa",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.35883617401123,
+        8.439170837402344,
+        8.179008483886719,
+        5.785042762756348
+      ],
+      "vision_ms": 9.35,
+      "decode_ms": 26.01,
+      "trace": [
+        "<|response|>",
+        "A"
+      ],
+      "replay": "<|response|>",
+      "replay_max_abs": 0.03451049327850342
+    },
+    {
+      "first": "A",
+      "second": "C",
+      "sha256": "41aed10a75601f4f7765e0446da11e39b6622be90c70248bca4974cf9d345151",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.103167533874512,
+        7.925468444824219,
+        8.054056167602539,
+        5.614380359649658
+      ],
+      "vision_ms": 9.22,
+      "decode_ms": 25.33,
+      "trace": [
+        "<|response|>",
+        "A"
+      ]
+    },
+    {
+      "first": "A",
+      "second": "D",
+      "sha256": "1a4bf389fc8a6966bf96704c003b1b7216a720d299b6d66e01956f72560141ea",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        11.797429084777832,
+        7.835355758666992,
+        7.715051651000977,
+        5.233835220336914
+      ],
+      "vision_ms": 9.19,
+      "decode_ms": 25.12,
+      "trace": [
+        "<|response|>",
+        "A"
+      ]
+    },
+    {
+      "first": "B",
+      "second": "A",
+      "sha256": "cd6d801c51b703fdaf9b184e89076cca40d7906938b8502003bb2986528befc1",
+      "generated": "<|response|>",
+      "no_frame": "B",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.334136009216309,
+        8.697232246398926,
+        8.326990127563477,
+        5.881527423858643
+      ],
+      "vision_ms": 9.29,
+      "decode_ms": 25.23,
+      "trace": [
+        "<|response|>",
+        "A"
+      ]
+    },
+    {
+      "first": "B",
+      "second": "B",
+      "sha256": "7380ba16c769299a687fd2d59bfbd7619fe3655e97b34130eb06b49787b706aa",
+      "generated": "<|response|>",
+      "no_frame": "B",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        11.575284957885742,
+        7.784826278686523,
+        7.576265335083008,
+        5.2602972984313965
+      ],
+      "vision_ms": 9.26,
+      "decode_ms": 25.43,
+      "trace": [
+        "<|response|>",
+        "B"
+      ]
+    },
+    {
+      "first": "B",
+      "second": "C",
+      "sha256": "41aed10a75601f4f7765e0446da11e39b6622be90c70248bca4974cf9d345151",
+      "generated": "<|response|>",
+      "no_frame": "B",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.052051544189453,
+        8.56683349609375,
+        8.226784706115723,
+        5.826456069946289
+      ],
+      "vision_ms": 9.55,
+      "decode_ms": 25.03,
+      "trace": [
+        "<|response|>",
+        "B"
+      ]
+    },
+    {
+      "first": "B",
+      "second": "D",
+      "sha256": "1a4bf389fc8a6966bf96704c003b1b7216a720d299b6d66e01956f72560141ea",
+      "generated": "<|response|>",
+      "no_frame": "B",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        11.864070892333984,
+        8.378022193908691,
+        8.050915718078613,
+        5.66718864440918
+      ],
+      "vision_ms": 9.32,
+      "decode_ms": 25.4,
+      "trace": [
+        "<|response|>",
+        "B"
+      ]
+    },
+    {
+      "first": "C",
+      "second": "A",
+      "sha256": "cd6d801c51b703fdaf9b184e89076cca40d7906938b8502003bb2986528befc1",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.377525329589844,
+        8.085648536682129,
+        8.688089370727539,
+        5.443082332611084
+      ],
+      "vision_ms": 9.84,
+      "decode_ms": 25.07,
+      "trace": [
+        "<|response|>",
+        "A"
+      ]
+    },
+    {
+      "first": "C",
+      "second": "B",
+      "sha256": "7380ba16c769299a687fd2d59bfbd7619fe3655e97b34130eb06b49787b706aa",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.10051441192627,
+        8.897554397583008,
+        8.937997817993164,
+        5.680425643920898
+      ],
+      "vision_ms": 9.75,
+      "decode_ms": 25.19,
+      "trace": [
+        "<|response|>",
+        "B"
+      ]
+    },
+    {
+      "first": "C",
+      "second": "C",
+      "sha256": "41aed10a75601f4f7765e0446da11e39b6622be90c70248bca4974cf9d345151",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        11.766925811767578,
+        7.40155553817749,
+        8.533462524414062,
+        5.498499870300293
+      ],
+      "vision_ms": 9.96,
+      "decode_ms": 25.79,
+      "trace": [
+        "<|response|>",
+        "A"
+      ]
+    },
+    {
+      "first": "C",
+      "second": "D",
+      "sha256": "1a4bf389fc8a6966bf96704c003b1b7216a720d299b6d66e01956f72560141ea",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        11.617719650268555,
+        7.940199851989746,
+        8.451457977294922,
+        5.411075115203857
+      ],
+      "vision_ms": 9.49,
+      "decode_ms": 25.69,
+      "trace": [
+        "<|response|>",
+        "D"
+      ]
+    },
+    {
+      "first": "D",
+      "second": "A",
+      "sha256": "cd6d801c51b703fdaf9b184e89076cca40d7906938b8502003bb2986528befc1",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.984550476074219,
+        8.610679626464844,
+        8.570287704467773,
+        6.519213676452637
+      ],
+      "vision_ms": 9.09,
+      "decode_ms": 25.13,
+      "trace": [
+        "<|response|>",
+        "A"
+      ]
+    },
+    {
+      "first": "D",
+      "second": "B",
+      "sha256": "7380ba16c769299a687fd2d59bfbd7619fe3655e97b34130eb06b49787b706aa",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.581975936889648,
+        8.784276008605957,
+        8.726198196411133,
+        7.037179946899414
+      ],
+      "vision_ms": 9.03,
+      "decode_ms": 25.73,
+      "trace": [
+        "<|response|>",
+        "B"
+      ]
+    },
+    {
+      "first": "D",
+      "second": "C",
+      "sha256": "41aed10a75601f4f7765e0446da11e39b6622be90c70248bca4974cf9d345151",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        12.330886840820312,
+        8.504984855651855,
+        8.64787769317627,
+        6.7589111328125
+      ],
+      "vision_ms": 9.33,
+      "decode_ms": 25.18,
+      "trace": [
+        "<|response|>",
+        "A"
+      ]
+    },
+    {
+      "first": "D",
+      "second": "D",
+      "sha256": "1a4bf389fc8a6966bf96704c003b1b7216a720d299b6d66e01956f72560141ea",
+      "generated": "<|response|>",
+      "no_frame": "A",
+      "greedy": "<|response|>",
+      "constrained": "A",
+      "label_logits": [
+        11.797531127929688,
+        7.395715236663818,
+        7.8348236083984375,
+        6.295510768890381
+      ],
+      "vision_ms": 9.01,
+      "decode_ms": 25.01,
+      "trace": [
+        "<|response|>",
+        "D"
+      ]
+    }
+  ]
+}

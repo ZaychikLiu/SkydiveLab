@@ -1,6 +1,10 @@
-# MOSS-VL-Realtime cross-layer port
+# MOSS-VL-Realtime on TPU
 
-This is a dense JAX correctness reference for one cross-attention decoder layer. It accepts already encoded visual features, including a separator at the end of each frame. It does not encode screenshots, generate text, execute GUI actions, or run the complete checkpoint. The CPU suite uses synthetic inputs and weights. The checkpoint suite uses trained weights and synthetic inputs. No CUDA extension is required.
+The [screen experiment](SCREEN.md) runs the complete checkpoint on a fixed-size browser input. It includes the vision tower, decoder, cache branching and local action replay.
+
+## Layer-level checks
+
+The standalone check.py suite is a dense JAX correctness reference for one cross-attention decoder layer. It accepts already encoded visual features, including a separator at the end of each frame. It does not encode screenshots, generate text, execute GUI actions, or run the complete checkpoint. The CPU suite uses synthetic inputs and weights. The checkpoint suite uses trained weights and synthetic inputs. No CUDA extension is required.
 
 ## Reproduce
 
@@ -62,7 +66,7 @@ The CLI checks the SHA-256 of each required shard before loading. Each layer use
 
 The streaming check starts with 16 K/V slots filled with a sentinel. The first segment uses seven visual entries. The next three entries become visible after the second image placeholder. A text-only step reuses the same buffer shape. The test checks the padding, cursor, cached values and rejection of a seven-entry append with only six slots remaining. Changing frame two must preserve the first five rows exactly while affecting the suffix. The K/V capacity stays fixed, but new text and vision shapes can still trigger compilation. Attention is dense over the entire bucket.
 
-Remaining checks include real image features and learned separators, activations captured from upstream, end-to-end logits, and action changes during a single generation. The full model also needs the vision tower and merger, text embeddings, 36 self-attention layers, final normalization and output head. Layer parity alone cannot establish task accuracy or real-time performance.
+Remaining checks include real image features and learned separators, activations captured from upstream, end-to-end logits, and action changes during a single generation. The separate screen runner implements the remaining layers. Layer parity alone cannot establish task accuracy or real-time performance.
 
 ### Device results
 

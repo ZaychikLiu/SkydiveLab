@@ -42,7 +42,7 @@ def rotate(x, pos):
     return jnp.concatenate((a * c - b * s, b * c + a * s), -1)
 
 
-def attend(q, k, v, boundary):
+def attend(q, k, v, boundary, span=None):
     """[B,T,H,D] GQA. boundary[b,t] counts visible keys, separator included."""
     b, t, h, d = q.shape
     n, groups = k.shape[1:3]
@@ -56,13 +56,15 @@ def attend(q, k, v, boundary):
     scores = jnp.einsum("btgrd,bngd->btgrn", qg, k.astype(jnp.float32),
                         precision=dot) * d**-0.5
     valid = jnp.arange(n) < jnp.clip(boundary, 0, n)[..., None, None, None]
+    if span is not None:
+        valid = valid & (jnp.arange(n) >= (boundary - span)[..., None, None, None])
     scores = jnp.where(valid, scores, jnp.finfo(scores.dtype).min)
     prob = jnp.where(valid, jax.nn.softmax(scores, axis=-1), 0)
     return jnp.einsum("btgrn,bngd->btgrd", prob, v.astype(jnp.float32),
                       precision=dot).reshape(q.shape).astype(q.dtype)
 
 
-def cross_layer(x, new_visual, text_pos, visual_pos, boundary, cache, weights, offset=None):
+def cross_layer(x, new_visual, text_pos, visual_pos, boundary, cache, weights, offset=None, span=None):
     """One decoder cross layer. weights use HF suffixes and [out,in] matrices.
     Omit offset for dense replay. Use stream_step to check fixed-cache writes.
     """
@@ -93,7 +95,7 @@ def cross_layer(x, new_visual, text_pos, visual_pos, boundary, cache, weights, o
         v = jax.lax.dynamic_update_slice_in_dim(cache[1], fresh_v, offset, axis=1)
     else:
         k, v = cache
-    a = attend(q, k, v, boundary).reshape(x.shape)
+    a = attend(q, k, v, boundary, span).reshape(x.shape)
     x = residual(x, linear(a, "cross_attn.o_proj"), "attn")
     z = norm(x, "post_attention_layernorm")
     mlp = jax.nn.silu(linear(z, "mlp.gate_proj")) * linear(z, "mlp.up_proj")

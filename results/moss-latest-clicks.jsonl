@@ -1,0 +1,16 @@
+{"first": "A", "second": "A", "clicked": "A", "correct": true}
+{"first": "A", "second": "B", "clicked": "B", "correct": true}
+{"first": "A", "second": "C", "clicked": "C", "correct": true}
+{"first": "A", "second": "D", "clicked": "D", "correct": true}
+{"first": "B", "second": "A", "clicked": "A", "correct": true}
+{"first": "B", "second": "B", "clicked": "", "correct": false}
+{"first": "B", "second": "C", "clicked": "C", "correct": true}
+{"first": "B", "second": "D", "clicked": "D", "correct": true}
+{"first": "C", "second": "A", "clicked": "A", "correct": true}
+{"first": "C", "second": "B", "clicked": "B", "correct": true}
+{"first": "C", "second": "C", "clicked": "", "correct": false}
+{"first": "C", "second": "D", "clicked": "D", "correct": true}
+{"first": "D", "second": "A", "clicked": "A", "correct": true}
+{"first": "D", "second": "B", "clicked": "B", "correct": true}
+{"first": "D", "second": "C", "clicked": "C", "correct": true}
+{"first": "D", "second": "D", "clicked": "", "correct": false}

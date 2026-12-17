@@ -1,0 +1,22 @@
+{
+  "seed": 1218,
+  "measured_online": false,
+  "first_rgb_sha256": "8998c8ae00c9bc17c800abda2c0a9fc7b999a80a8543bc5b95c1c0866d4874a8",
+  "cases": {
+    "static": {
+      "fixed_saving": 74,
+      "motion_bound": 74,
+      "second_rgb_sha256": "8998c8ae00c9bc17c800abda2c0a9fc7b999a80a8543bc5b95c1c0866d4874a8"
+    },
+    "scroll": {
+      "fixed_saving": 0,
+      "motion_bound": 66,
+      "second_rgb_sha256": "2cd033854e57e1a1ce331df14c2742280112920e2691e576d91b2c3ba31b3b72"
+    },
+    "permutation": {
+      "fixed_saving": 0,
+      "motion_bound": 6,
+      "second_rgb_sha256": "48d1e401c725d341875eed92eb46336c639fecce18b85c76fd2a848e61419598"
+    }
+  }
+}

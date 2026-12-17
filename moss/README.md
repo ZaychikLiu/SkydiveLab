@@ -1,6 +1,6 @@
 # MOSS-VL-Realtime cross-layer port
 
-This is a dense JAX correctness reference for one cross-attention decoder layer. It accepts already encoded visual features, including a separator at the end of each frame. It does not encode screenshots, generate text, execute GUI actions, or run the complete checkpoint. All numerical checks below use synthetic inputs and synthetic weights. No CUDA extension is required.
+This is a dense JAX correctness reference for one cross-attention decoder layer. It accepts already encoded visual features, including a separator at the end of each frame. It does not encode screenshots, generate text, execute GUI actions, or run the complete checkpoint. The CPU suite uses synthetic inputs and weights. The checkpoint suite uses trained weights and synthetic inputs. No CUDA extension is required.
 
 ## Reproduce
 
@@ -44,13 +44,28 @@ hf download "$repo" config.json model.safetensors.index.json --revision "$rev" -
 python3 -B mapping.py /tmp/skylab-moss-checkpoint
 ```
 
-For a future real-weight comparison, fetch shard 1 alone for layer 2. All five shards together contain 22,672,742,416 tensor bytes according to the index. Keep them outside version control.
+## Replaying trained layers
+
+The cross layers are contained in shards 1 through 4. The fifth shard is unnecessary for the following test. Keep weights outside version control. Use the metadata and shell variables above, with safetensors 0.5.3, JAX 0.4.38 on TPU and PyTorch 2.6.0 on the host.
 
 ```sh
-hf download "$repo" model-00001-of-00005.safetensors --revision "$rev" --local-dir /tmp/skylab-moss-checkpoint
+for i in 1 2 3 4; do
+  hf download "$repo" "model-0000${i}-of-00005.safetensors" \
+    --revision "$rev" --local-dir /tmp/skylab-moss-checkpoint
+done
+python -B check.py --torch --require-tpu \
+  --checkpoint /tmp/skylab-moss-checkpoint \
+  --layers 2 6 10 14 18 22 26 30 34 38 42 46
 ```
 
-1. With safetensors and JAX installed, call `mapping.load_layer("/tmp/skylab-moss-checkpoint", 2)`. It strips the layer prefix, validates shapes and BF16, and keeps the original output-by-input matrices. The JAX layer transposes during multiplication. The real-weight loader remains unverified. A file from the correct repository revision is required.
-2. Compare identical captured input activations from a trusted upstream run at layer 2, with hidden size 4096, intermediate size 12288, 32 Q heads, 8 KV heads and 128 channels per head. Check post-norm projections, rotated keys, both gates, and logits downstream separately. Repeat for indices 6, 10, …, 46. The learned `model.separator_token` belongs in the visual sequence before projection.
-3. Port visual patch embedding, the visual tower and merger, text embedding, the other 36 self-attention layers, final norm and untied output head separately. Verify processor tokenization and image resizing. Compare full replay against the upstream implementation before measuring any task.
-4. For TPU serving replace concatenation with fixed-capacity cache buckets and a checked write offset. Bucket text and image shapes, mask padded queries and keys, and reject overflow before update. The current dense scores consume memory proportional to query length times visual length. A tiled kernel needs a fresh parity test against this reference. Neither the dense implementation nor its CPU timing establishes realtime performance.
+The CLI checks the SHA-256 of each required shard before loading. Each layer uses 13 BF16 tensors converted to float32 for arithmetic. We compare three segments against one dense pass and a separate host PyTorch SDPA implementation. Each layer receives the same seeded random features. They are evaluated independently. No upstream model code executes during checkpoint loading.
+
+The streaming check starts with 16 K/V slots filled with a sentinel. The first segment uses seven visual entries. The next three entries become visible after the second image placeholder. A text-only step reuses the same buffer shape. The test checks the padding, cursor, cached values and rejection of a seven-entry append with only six slots remaining. Changing frame two must preserve the first five rows exactly while affecting the suffix. The K/V capacity stays fixed, but new text and vision shapes can still trigger compilation. Attention is dense over the entire bucket.
+
+Remaining checks include real image features and learned separators, activations captured from upstream, end-to-end logits, and action changes during a single generation. The full model also needs the vision tower and merger, text embeddings, 36 self-attention layers, final normalization and output head. Layer parity alone cannot establish task accuracy or real-time performance.
+
+### Device results
+
+The [12-layer run](../results/moss-fixed.json) used a TPU v6e and seed 42. Layers 2 through 42 passed all comparisons. Layer 46 passed the streaming and masking checks, then failed the PyTorch float32 comparison on 2 of 32,768 entries. Maximum absolute error was 0.000030517578 against a preselected limit of 0.000030 and zero relative tolerance. The test exits unsuccessfully on this result. To diagnose it, repeat the command with `--layers 46 --diagnose` and just shard 4 plus the metadata. This additionally measures both float32 implementations against PyTorch float64 before applying the same tolerance.
+
+In the layer 46 repeat, TPU float32 differed from the float64 reference by at most 0.000025790. Host float32 differed from that reference by up to 0.000046296, with two entries above the limit. The direct float32 mismatch reproduced. Float64 here is an additional numerical reference and cannot establish upstream model equivalence. Across the 12 layers the largest fixed-cache versus dense discrepancy was 0.000022889. Prefix leakage and padding changes measured zero.

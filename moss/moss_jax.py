@@ -62,9 +62,9 @@ def attend(q, k, v, boundary):
                       precision=dot).reshape(q.shape).astype(q.dtype)
 
 
-def cross_layer(x, new_visual, text_pos, visual_pos, boundary, cache, weights):
+def cross_layer(x, new_visual, text_pos, visual_pos, boundary, cache, weights, offset=None):
     """One decoder cross layer. weights use HF suffixes and [out,in] matrices.
-    Dynamic concatenation is a reference path, not a static TPU cache allocator.
+    Omit offset for dense replay. Use stream_step to check fixed-cache writes.
     """
     def norm(a, name):
         z = a.astype(jnp.float32)
@@ -84,10 +84,39 @@ def cross_layer(x, new_visual, text_pos, visual_pos, boundary, cache, weights):
 
     q = rotate(norm(heads(norm(x, "input_layernorm"), "q"), "cross_attn.q_norm"), text_pos)
     fresh_k = rotate(norm(heads(new_visual, "k"), "cross_attn.k_norm"), visual_pos)
-    k = jnp.concatenate((cache[0], fresh_k), axis=1)
-    v = jnp.concatenate((cache[1], heads(new_visual, "v")), axis=1)
+    fresh_v = heads(new_visual, "v")
+    if offset is None:
+        k = jnp.concatenate((cache[0], fresh_k), axis=1)
+        v = jnp.concatenate((cache[1], fresh_v), axis=1)
+    elif new_visual.shape[1]:
+        k = jax.lax.dynamic_update_slice_in_dim(cache[0], fresh_k, offset, axis=1)
+        v = jax.lax.dynamic_update_slice_in_dim(cache[1], fresh_v, offset, axis=1)
+    else:
+        k, v = cache
     a = attend(q, k, v, boundary).reshape(x.shape)
     x = residual(x, linear(a, "cross_attn.o_proj"), "attn")
     z = norm(x, "post_attention_layernorm")
     mlp = jax.nn.silu(linear(z, "mlp.gate_proj")) * linear(z, "mlp.up_proj")
     return residual(x, linear(mlp, "mlp.down_proj"), "mlp"), (k, v)
+
+
+_fixed_layer = jax.jit(cross_layer)
+
+
+def stream_step(x, visual, tokens, grids, state, weights):
+    """Single-stream cache state = (next position, used KV slots, (K, V))."""
+    start, used, cache = state
+    if x.shape[:2] != (1, len(tokens)) or not len(tokens):
+        raise ValueError("expected one nonempty segment")
+    if cache[0].shape != cache[1].shape or cache[0].shape[0] != 1:
+        raise ValueError("inconsistent cache geometry")
+    tp, vp, cuts, end = layout(tokens, grids, start, used)
+    if visual.shape != (1, len(vp), x.shape[-1]):
+        raise ValueError("visual count or width differs from layout")
+    next_used = used + len(vp)
+    # XLA silently clamps out-of-range dynamic_update_slice offsets.
+    if next_used > cache[0].shape[1]:
+        raise OverflowError("visual bucket exhausted")
+    y, updated = _fixed_layer(x, visual, tp[None], vp[None], cuts[None],
+                              cache, weights, np.int32(used))
+    return y, (end, next_used, updated)

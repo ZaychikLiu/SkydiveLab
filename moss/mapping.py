@@ -9,6 +9,13 @@ DIGESTS = {
     "config.json": "ebab52596af175380fa83ca991c6c6ed7a9ac314fb044d13855e8b5eb2b5580a",
     "model.safetensors.index.json": "25dc84c05625b956cfdb5fb5dd571ed4c725d9f42f42affd223d220d23bd0726",
 }
+SHARDS = {
+    "model-00001-of-00005.safetensors": "3fe2d46a92e3c036e8dfbb2519f65415f8f1ab4f731ffdcb9c8bbff4e66fc3d6",
+    "model-00002-of-00005.safetensors": "18f3579907933bad721053b3ac405c51045db4539fedcc7ee3c8db79e79f70e5",
+    "model-00003-of-00005.safetensors": "cecf1e02afe5c7250bb43d6b6e99c7cb430a02afc07a2d697ab1dc4b5f784567",
+    "model-00004-of-00005.safetensors": "57d794a266a1283d209d054114d9888a6a6b36a0af87fbf314c92b76c89dc294",
+    "model-00005-of-00005.safetensors": "34009172ba732eb447caf1293126bba35eb934a622677ac7c24bb2d6af462b0d"
+}
 LAYERS = tuple(range(2, 48, 4))
 SHAPES = {
     "input_layernorm.weight": (4096,),

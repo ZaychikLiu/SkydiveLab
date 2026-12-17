@@ -98,6 +98,9 @@ class Stream:
             return "expired"
         if self.stopped.is_set() or self.epoch != epoch:
             return "stopped"
+        return await self.dispatch(frame, x, y)
+
+    async def dispatch(self, frame, x, y):
         await self.page.mouse.click(x, y)
         return "sent"
 

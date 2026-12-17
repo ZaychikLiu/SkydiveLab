@@ -165,7 +165,8 @@ async def interactive(page, stream, *, planner=None, config=None):
 
     if planner is None:
         await page.set_content(DEMO)
-    await page.evaluate("""() => addEventListener('keydown', e=>{
+    if not getattr(args, "native", False):
+        await page.evaluate("""() => addEventListener('keydown', e=>{
         if (e.key==='Escape') haltAgent()
     },true)""")
     ocr = await Worker().open(args.ocr)
@@ -227,7 +228,9 @@ async def interactive(page, stream, *, planner=None, config=None):
     consumer = asyncio.create_task(consume())
     stopped = asyncio.create_task(stream.stopped.wait())
     print(
-        "Ready. Enter ITEM | GOAL, stop, or quit."
+        "Ready. Describe what to find, or enter stop or quit."
+        if getattr(args, "route", False)
+        else "Ready. Enter ITEM | GOAL, stop, or quit."
         if planner
         else "Ready. Enter click LABEL, stop, quit, or a goal with --worker.",
         flush=True,

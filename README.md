@@ -10,6 +10,10 @@ An independent experiment in interruptible computer use. The first release contr
 | Can a small visual change disappear? | [TPU tile stress](results/stress.json) | SSIM alone missed 2,048/2,048 clean single-pixel changes of magnitude 24 |
 | Can we prevent stale clicks? | [Color](results/beacon.json) and [OCR](results/ocr.json) | Local retry recovered 120/120 scripted relocations |
 
+## Try a native macOS window or Chrome
+
+[Run the route demo](ROUTES.md) and enter `Find train journeys.` A model can plan multiple labels from the first image. The controller locates each new button on the current screen and checks the heading before clicking. The native helper controls only its own AppKit view. On six Chrome layouts DeepSeek reduced median two-click time from 3.95 to 2.15 seconds. MiniMax made a semantic error that all pixel checks missed.
+
 ## Change a goal during navigation
 
 [Run the streaming demo](WORKFLOW.md) to interrupt a two-click task, return from the wrong folder and open a different item. DeepSeek and MiniMax followed all 24 expected paths on three generated layouts. Of 18 interventions, 13 cancelled an in-flight response locally. The other five reached a completed response before cancellation. The demo uses real API requests and Chrome with an offline directory fixture.

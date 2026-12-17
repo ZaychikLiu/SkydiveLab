@@ -11,6 +11,10 @@ from runtime import clock
 URL = "https://opencode.ai/zen/go/v1/chat/completions"
 
 
+class OutputLimit(ValueError):
+    """No action may be taken from a length-truncated completion."""
+
+
 async def decode(lines, first):
     """Expose progress but never act on a partial label."""
     answer = ""
@@ -25,6 +29,8 @@ async def decode(lines, first):
             raise ValueError("unexpected SSE field")
         data = line[5:].strip()
         if data == "[DONE]":
+            if finish == "length":
+                raise OutputLimit("output limit reached")
             if finish != "stop" or not answer.strip():
                 raise ValueError("missing complete answer")
             return answer.strip()
@@ -51,7 +57,8 @@ async def decode(lines, first):
 
 
 class Streaming:
-    def __init__(self, model):
+    def __init__(self, model, *, max_tokens=128):
+        self.max_tokens = max_tokens
         self.model = model
         self.session_id = str(uuid.uuid4())
         self.first = asyncio.Event()
@@ -68,7 +75,7 @@ class Streaming:
     async def __aexit__(self, *exc):
         await self.http.close()
 
-    async def ask(self, frame, goal):
+    async def ask(self, frame, goal, *, instruction=None):
         start = clock()
         row = dict(seq=frame.seq, first_ms=None, state="pending")
         self.trace.append(row)
@@ -83,7 +90,7 @@ class Streaming:
         payload = dict(
             model=self.model,
             stream=True,
-            max_tokens=128,
+            max_tokens=self.max_tokens,
             thinking={"type": "disabled"},
             messages=[
                 dict(
@@ -92,7 +99,10 @@ class Streaming:
                         dict(
                             type="text",
                             text=goal
-                            + " Return only the exact full label of the next visible button to click, or NONE. No explanation.",
+                            + (
+                                instruction
+                                or " Return only the exact full label of the next visible button to click, or NONE. No explanation."
+                            ),
                         ),
                         dict(
                             type="image_url",

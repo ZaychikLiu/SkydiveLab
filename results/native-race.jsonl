@@ -1,0 +1,2 @@
+{"change": false, "result": "sent", "final": "Travel", "actions": ["Travel"]}
+{"change": true, "result": "changed", "final": "Restricted", "actions": []}

@@ -18,6 +18,15 @@ async def run(page, stream):
     else:
         await page.set_content(HTML)
         await page.evaluate("setup", MENU)
+    checker = None
+    if args.semantic:
+        from semantic import Check, Encoder
+
+        checker = Check(Encoder(args.semantic))
+    elif args.review:
+        from intent_review import Reviewer
+
+        checker = Reviewer(args.review, bounded=True)
     items = set(sum(MENU.values(), []))
     allowed = items | set(MENU) | {"Back"}
     async with Streaming(args.model, max_tokens=args.tokens) as backend:
@@ -26,14 +35,16 @@ async def run(page, stream):
             if args.route:
                 backend.trace.clear()
                 begin = clock()
-                events = await navigate(stream, ocr, backend, line, MENU, items, epoch)
+                events = await navigate(
+                    stream, ocr, backend, line, MENU, items, epoch, checker=checker
+                )
                 # The screen confirms the model's selected item, not the user's intent.
                 if events[-1:] == ["verified"]:
                     events[-1] = "view_matched"
                 return dict(
                     events=events,
                     ms=round((clock() - begin) * 1000),
-                    requests=len(backend.trace),
+                    requests=len(backend.trace) + int(bool(args.review)),
                 )
             item, _, goal = line.partition("|")
             item, goal = item.strip(), goal.strip()
@@ -74,7 +85,15 @@ if __name__ == "__main__":
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--native", help="Path to compiled Library.swift")
     parser.add_argument("--tokens", choices=(128, 512), type=int, default=128)
+    parser.add_argument("--semantic", help="Local E5 folder for route agreement")
+    parser.add_argument(
+        "--review", help="Second OpenCode model to independently check the current goal"
+    )
     args = parser.parse_args()
+    if args.review and (not args.route or args.semantic or args.review == args.model):
+        parser.error("--review requires --route, a distinct model and no --semantic")
+    if args.semantic and not args.route:
+        parser.error("--semantic requires --route")
     asyncio.run(
         isolated_native(run, args.native, show=not args.headless)
         if args.native

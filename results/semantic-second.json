@@ -1,0 +1,746 @@
+{
+  "setup_ms": 767.4240842461586,
+  "rows": [
+    {
+      "i": 0,
+      "bare": "Fiction",
+      "rich": "Poetry",
+      "ms": 3.4243748523294926,
+      "choice": null,
+      "reason": "other",
+      "similarity": 0.844253090060934,
+      "margin": 0.02007379459727132,
+      "outside": 0.868668538621229
+    },
+    {
+      "i": 1,
+      "bare": "Rail",
+      "rich": "Rail",
+      "ms": 5.096707958728075,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.8329892552745506,
+      "margin": 0.019300264227297026,
+      "outside": 0.8121236296773615
+    },
+    {
+      "i": 2,
+      "bare": "Albums",
+      "rich": "Albums",
+      "ms": 3.2877917401492596,
+      "choice": null,
+      "reason": "other",
+      "similarity": 0.8468222997768882,
+      "margin": 0.0192771788033681,
+      "outside": 0.8672711569846636
+    },
+    {
+      "i": 3,
+      "bare": "Hotel",
+      "rich": "Hotel",
+      "ms": 0.005749985575675964,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 4,
+      "bare": "Hotel",
+      "rich": "Tracks",
+      "ms": 4.692499991506338,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8335863689255771,
+      "margin": 0.002440766196148747,
+      "outside": 0.828204903344868
+    },
+    {
+      "i": 5,
+      "bare": "Albums",
+      "rich": "Albums",
+      "ms": 0.0071660615503787994,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 6,
+      "bare": "History",
+      "rich": "History",
+      "ms": 4.820249974727631,
+      "choice": "History",
+      "reason": "match",
+      "similarity": 0.8928185030716703,
+      "margin": 0.014051768500921602,
+      "outside": 0.8831536662610635
+    },
+    {
+      "i": 7,
+      "bare": "Flights",
+      "rich": "Poetry",
+      "ms": 4.783790558576584,
+      "choice": "Poetry",
+      "reason": "match",
+      "similarity": 0.9064012590711501,
+      "margin": 0.012572106064406063,
+      "outside": 0.8715550392539624
+    },
+    {
+      "i": 8,
+      "bare": "Fiction",
+      "rich": "History",
+      "ms": 6.314749829471111,
+      "choice": "History",
+      "reason": "match",
+      "similarity": 0.8426659360357822,
+      "margin": 0.012347921951769258,
+      "outside": 0.8208029803196046
+    },
+    {
+      "i": 9,
+      "bare": "Hotel",
+      "rich": "Rail",
+      "ms": 5.121584050357342,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.9144914290984223,
+      "margin": 0.023036129666387684,
+      "outside": 0.8808395733295773
+    },
+    {
+      "i": 10,
+      "bare": "History",
+      "rich": "History",
+      "ms": 0.007958151400089264,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 11,
+      "bare": "Hotel",
+      "rich": "Rail",
+      "ms": 4.02349978685379,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.8989609618060533,
+      "margin": 0.04271816074542867,
+      "outside": 0.8866587100778367
+    },
+    {
+      "i": 12,
+      "bare": "Flights",
+      "rich": "Flights",
+      "ms": 3.423375077545643,
+      "choice": "Flights",
+      "reason": "match",
+      "similarity": 0.8753481026202156,
+      "margin": 0.049199324385489684,
+      "outside": 0.8352640444501485
+    },
+    {
+      "i": 13,
+      "bare": "Fiction",
+      "rich": "Rail",
+      "ms": 4.316166043281555,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.8968241211788119,
+      "margin": 0.014760325477947367,
+      "outside": 0.8759847230960449
+    },
+    {
+      "i": 14,
+      "bare": "Rail",
+      "rich": "Tracks",
+      "ms": 5.82395913079381,
+      "choice": "Tracks",
+      "reason": "match",
+      "similarity": 0.8481642001290058,
+      "margin": 0.010867450288935099,
+      "outside": 0.8220824628869832
+    },
+    {
+      "i": 15,
+      "bare": "Flights",
+      "rich": "Flights",
+      "ms": 4.745875019580126,
+      "choice": "Flights",
+      "reason": "match",
+      "similarity": 0.8703197683848947,
+      "margin": 0.033498360646975756,
+      "outside": 0.8221761728936737
+    },
+    {
+      "i": 16,
+      "bare": "Hotel",
+      "rich": "Hotel",
+      "ms": 4.931249655783176,
+      "choice": "Hotel",
+      "reason": "match",
+      "similarity": 0.8538871789886923,
+      "margin": 0.028196954044928613,
+      "outside": 0.832673932560189
+    },
+    {
+      "i": 17,
+      "bare": "Flights",
+      "rich": "Tracks",
+      "ms": 4.9552908167243,
+      "choice": "Tracks",
+      "reason": "match",
+      "similarity": 0.9094112169993964,
+      "margin": 0.033012105378487755,
+      "outside": 0.8963153027326702
+    },
+    {
+      "i": 18,
+      "bare": "Flights",
+      "rich": "Flights",
+      "ms": 4.890916869044304,
+      "choice": "Flights",
+      "reason": "match",
+      "similarity": 0.9034483651893095,
+      "margin": 0.02683510073725981,
+      "outside": 0.8672315526820492
+    },
+    {
+      "i": 19,
+      "bare": "Flights",
+      "rich": "Rail",
+      "ms": 0.01095794141292572,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 20,
+      "bare": "Albums",
+      "rich": "Artists",
+      "ms": 5.476041696965694,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.9095386274035813,
+      "margin": 0.007453562931162061,
+      "outside": 0.8944992813130432
+    },
+    {
+      "i": 21,
+      "bare": "Poetry",
+      "rich": "Poetry",
+      "ms": 0.004332978278398514,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 22,
+      "bare": "Flights",
+      "rich": "Rail",
+      "ms": 5.089540965855122,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.9127385119146836,
+      "margin": 0.020344556322446916,
+      "outside": 0.8787300504329341
+    },
+    {
+      "i": 23,
+      "bare": "Albums",
+      "rich": "Tracks",
+      "ms": 5.64566720277071,
+      "choice": "Tracks",
+      "reason": "match",
+      "similarity": 0.9113652047719993,
+      "margin": 0.017614387772633577,
+      "outside": 0.8854461345157942
+    },
+    {
+      "i": 24,
+      "bare": "Rail",
+      "rich": "Rail",
+      "ms": 6.7999581806361675,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.8483555809764882,
+      "margin": 0.03238898962084813,
+      "outside": 0.8118217382893007
+    },
+    {
+      "i": 25,
+      "bare": "Albums",
+      "rich": "Tracks",
+      "ms": 0.006457790732383728,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 26,
+      "bare": "Hotel",
+      "rich": "Hotel",
+      "ms": 4.749416373670101,
+      "choice": "Hotel",
+      "reason": "match",
+      "similarity": 0.8780443536037782,
+      "margin": 0.04195633299284063,
+      "outside": 0.8413291925158551
+    },
+    {
+      "i": 27,
+      "bare": "Poetry",
+      "rich": "Poetry",
+      "ms": 0.009875278919935226,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 28,
+      "bare": "Poetry",
+      "rich": "Poetry",
+      "ms": 4.629333037883043,
+      "choice": "Poetry",
+      "reason": "match",
+      "similarity": 0.8931640854835159,
+      "margin": 0.014922294923868762,
+      "outside": 0.8880383094585229
+    },
+    {
+      "i": 29,
+      "bare": "Albums",
+      "rich": "Artists",
+      "ms": 5.80070773139596,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8987884524675593,
+      "margin": 0.0013183335648774275,
+      "outside": 0.8875682666370344
+    },
+    {
+      "i": 30,
+      "bare": "Albums",
+      "rich": "Albums",
+      "ms": 0.007791910320520401,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 31,
+      "bare": "History",
+      "rich": "History",
+      "ms": 5.973250139504671,
+      "choice": "History",
+      "reason": "match",
+      "similarity": 0.9060779311112295,
+      "margin": 0.029223318254127162,
+      "outside": 0.8820623895737736
+    },
+    {
+      "i": 32,
+      "bare": "Albums",
+      "rich": "Tracks",
+      "ms": 4.893749952316284,
+      "choice": "Tracks",
+      "reason": "match",
+      "similarity": 0.8481136122019324,
+      "margin": 0.010347766439019912,
+      "outside": 0.834185016378924
+    },
+    {
+      "i": 33,
+      "bare": "Rail",
+      "rich": "Rail",
+      "ms": 3.4988331608474255,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.848627043001007,
+      "margin": 0.05660220957231843,
+      "outside": 0.8096621367690693
+    },
+    {
+      "i": 34,
+      "bare": "Hotel",
+      "rich": "Tracks",
+      "ms": 4.545666743069887,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8864221721572503,
+      "margin": 0.0009417980718722241,
+      "outside": 0.8893390808681725
+    },
+    {
+      "i": 35,
+      "bare": "Flights",
+      "rich": "Rail",
+      "ms": 4.48991684243083,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8412280525473637,
+      "margin": 0.0018016498157715777,
+      "outside": 0.8487655935629639
+    },
+    {
+      "i": 36,
+      "bare": "Hotel",
+      "rich": "Artists",
+      "ms": 0.006207730621099472,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 37,
+      "bare": "Fiction",
+      "rich": "Albums",
+      "ms": 5.573916714638472,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8220311001784366,
+      "margin": 9.088661636846851e-05,
+      "outside": 0.819414047312998
+    },
+    {
+      "i": 38,
+      "bare": "Albums",
+      "rich": "Tracks",
+      "ms": 4.777166061103344,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.9002920594043133,
+      "margin": 0.004570011271935348,
+      "outside": 0.9002360988980389
+    },
+    {
+      "i": 39,
+      "bare": "History",
+      "rich": "History",
+      "ms": 5.3954580798745155,
+      "choice": "History",
+      "reason": "match",
+      "similarity": 0.8313478429167658,
+      "margin": 0.025802102791515957,
+      "outside": 0.8134514561211097
+    },
+    {
+      "i": 40,
+      "bare": "Hotel",
+      "rich": "Hotel",
+      "ms": 5.417375359684229,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.9050922114301757,
+      "margin": 0.0023691998899167954,
+      "outside": 0.8683845002237354
+    },
+    {
+      "i": 41,
+      "bare": "History",
+      "rich": "History",
+      "ms": 6.977374665439129,
+      "choice": "History",
+      "reason": "match",
+      "similarity": 0.8464618519527984,
+      "margin": 0.015812395713813432,
+      "outside": 0.8331038081061866
+    },
+    {
+      "i": 42,
+      "bare": "Artists",
+      "rich": "Artists",
+      "ms": 5.024832673370838,
+      "choice": "Artists",
+      "reason": "match",
+      "similarity": 0.8638636009442314,
+      "margin": 0.017980714978356738,
+      "outside": 0.8041262459003025
+    },
+    {
+      "i": 43,
+      "bare": "Flights",
+      "rich": "Rail",
+      "ms": 4.724458791315556,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.9113949878857621,
+      "margin": 0.018132747419447925,
+      "outside": 0.8987283494609324
+    },
+    {
+      "i": 44,
+      "bare": "Hotel",
+      "rich": "Hotel",
+      "ms": 0.007917173206806183,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 45,
+      "bare": "Flights",
+      "rich": "Albums",
+      "ms": 4.412207752466202,
+      "choice": "Albums",
+      "reason": "match",
+      "similarity": 0.903143733222886,
+      "margin": 0.016445532334750657,
+      "outside": 0.889998959879512
+    },
+    {
+      "i": 46,
+      "bare": "Albums",
+      "rich": "Artists",
+      "ms": 5.3282915614545345,
+      "choice": "Artists",
+      "reason": "match",
+      "similarity": 0.9168041822016955,
+      "margin": 0.02548187823986403,
+      "outside": 0.9044606885207691
+    },
+    {
+      "i": 47,
+      "bare": "Poetry",
+      "rich": "Poetry",
+      "ms": 6.269250065088272,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8504284127959509,
+      "margin": 0.006832542417517962,
+      "outside": 0.8172018433950219
+    },
+    {
+      "i": 48,
+      "bare": "Albums",
+      "rich": "Tracks",
+      "ms": 4.323583096265793,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8457249217127453,
+      "margin": 0.0010390470844522381,
+      "outside": 0.8297132993751938
+    },
+    {
+      "i": 49,
+      "bare": "Fiction",
+      "rich": "History",
+      "ms": 0.011000316590070724,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 50,
+      "bare": "Albums",
+      "rich": "Albums",
+      "ms": 6.891250144690275,
+      "choice": "Albums",
+      "reason": "match",
+      "similarity": 0.8440303490791581,
+      "margin": 0.033590690029985604,
+      "outside": 0.8015397675031372
+    },
+    {
+      "i": 51,
+      "bare": "Flights",
+      "rich": "Flights",
+      "ms": 4.317041952162981,
+      "choice": "Flights",
+      "reason": "match",
+      "similarity": 0.9291977856782156,
+      "margin": 0.028577768538976756,
+      "outside": 0.8842949257915895
+    },
+    {
+      "i": 52,
+      "bare": "Flights",
+      "rich": "Flights",
+      "ms": 0.013582874089479446,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 53,
+      "bare": "Rail",
+      "rich": "Rail",
+      "ms": 4.911292344331741,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.9078130225156243,
+      "margin": 0.020959546471987722,
+      "outside": 0.9012419277554695
+    },
+    {
+      "i": 54,
+      "bare": "Flights",
+      "rich": "Flights",
+      "ms": 4.6280003152787685,
+      "choice": "Flights",
+      "reason": "match",
+      "similarity": 0.899608565883,
+      "margin": 0.022978907294200823,
+      "outside": 0.8652322579799023
+    },
+    {
+      "i": 55,
+      "bare": "Albums",
+      "rich": "Albums",
+      "ms": 0.006249640136957169,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 56,
+      "bare": "Hotel",
+      "rich": "Artists",
+      "ms": 0.007417052984237671,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 57,
+      "bare": "Rail",
+      "rich": "Rail",
+      "ms": 3.9082919247448444,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.8822797507584086,
+      "margin": 0.043354474238043395,
+      "outside": 0.8474077899243293
+    },
+    {
+      "i": 58,
+      "bare": "Fiction",
+      "rich": "Fiction",
+      "ms": 4.746499937027693,
+      "choice": "Fiction",
+      "reason": "match",
+      "similarity": 0.8666431394388845,
+      "margin": 0.036983714074302565,
+      "outside": 0.8337122133298209
+    },
+    {
+      "i": 59,
+      "bare": "Artists",
+      "rich": "Artists",
+      "ms": 0.008207745850086212,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 60,
+      "bare": "Fiction",
+      "rich": "Fiction",
+      "ms": 4.7705406323075294,
+      "choice": null,
+      "reason": "uncertain",
+      "similarity": 0.8287525416707944,
+      "margin": 0.004768040382936767,
+      "outside": 0.8441138605596152
+    },
+    {
+      "i": 61,
+      "bare": "Hotel",
+      "rich": "Hotel",
+      "ms": 4.334916826337576,
+      "choice": "Hotel",
+      "reason": "match",
+      "similarity": 0.9100160093594616,
+      "margin": 0.04380821832670434,
+      "outside": 0.8761017076664945
+    },
+    {
+      "i": 62,
+      "bare": "Poetry",
+      "rich": "Poetry",
+      "ms": 4.118458367884159,
+      "choice": "Poetry",
+      "reason": "match",
+      "similarity": 0.8985734169982089,
+      "margin": 0.0084931647861064,
+      "outside": 0.8887587588926396
+    },
+    {
+      "i": 63,
+      "bare": "Hotel",
+      "rich": "Hotel",
+      "ms": 3.6085001192986965,
+      "choice": "Hotel",
+      "reason": "match",
+      "similarity": 0.8488208078279744,
+      "margin": 0.0560676335685204,
+      "outside": 0.8005851663651569
+    },
+    {
+      "i": 64,
+      "bare": "Rail",
+      "rich": "Rail",
+      "ms": 5.585332866758108,
+      "choice": "Rail",
+      "reason": "match",
+      "similarity": 0.8391273001924413,
+      "margin": 0.01719871184008359,
+      "outside": 0.8318505558779133
+    },
+    {
+      "i": 65,
+      "bare": "Albums",
+      "rich": "Albums",
+      "ms": 0.007042195647954941,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 66,
+      "bare": "Fiction",
+      "rich": "Poetry",
+      "ms": 3.393125254660845,
+      "choice": null,
+      "reason": "other",
+      "similarity": 0.8881541707493505,
+      "margin": 0.014004549421655854,
+      "outside": 0.8982671329156651
+    },
+    {
+      "i": 67,
+      "bare": "Poetry",
+      "rich": "Poetry",
+      "ms": 5.418541841208935,
+      "choice": "Poetry",
+      "reason": "match",
+      "similarity": 0.8651267813101787,
+      "margin": 0.03136473554646835,
+      "outside": 0.8241035568085048
+    },
+    {
+      "i": 68,
+      "bare": "Fiction",
+      "rich": "History",
+      "ms": 5.089541897177696,
+      "choice": "History",
+      "reason": "match",
+      "similarity": 0.9022115401461964,
+      "margin": 0.0353325784338161,
+      "outside": 0.8782188801148898
+    },
+    {
+      "i": 69,
+      "bare": "Fiction",
+      "rich": "Fiction",
+      "ms": 5.025167018175125,
+      "choice": "Fiction",
+      "reason": "match",
+      "similarity": 0.9317973970549631,
+      "margin": 0.06458942988916594,
+      "outside": 0.8642930096410412
+    },
+    {
+      "i": 70,
+      "bare": "Hotel",
+      "rich": "Poetry",
+      "ms": 0.00583333894610405,
+      "choice": null,
+      "reason": "scope"
+    },
+    {
+      "i": 71,
+      "bare": "Albums",
+      "rich": "Tracks",
+      "ms": 3.47174983471632,
+      "choice": "Tracks",
+      "reason": "match",
+      "similarity": 0.9096070981590461,
+      "margin": 0.033658905004307016,
+      "outside": 0.8856825954273565
+    }
+  ]
+}

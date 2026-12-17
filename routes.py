@@ -43,8 +43,28 @@ async def observe(model, stream, frame, goal, instruction):
         await asyncio.gather(ask, changed, return_exceptions=True)
 
 
-async def navigate(stream, ocr, model, goal, folders, items, epoch, *, plan=True):
+async def navigate(
+    stream, ocr, model, goal, folders, items, epoch, *, plan=True, checker=None
+):
     """Specific contract for the reversible Library demo. No ground truth target input."""
+    if epoch != stream.epoch or stream.stopped.is_set():
+        return ["withdrawn"]
+    review = None
+    if checker is not None and getattr(checker, "parallel", False):
+        review = asyncio.create_task(asyncio.to_thread(checker.inspect, goal))
+    try:
+        return await _navigate(
+            stream, ocr, model, goal, folders, items, epoch, plan, checker, review
+        )
+    finally:
+        if review is not None:
+            review.cancel()
+            await asyncio.gather(review, return_exceptions=True)
+
+
+async def _navigate(
+    stream, ocr, model, goal, folders, items, epoch, plan, checker, review
+):
     folders, items = set(folders), set(items)
     allowed = folders | items | {"Back"}
     instruction = (
@@ -64,6 +84,12 @@ async def navigate(stream, ocr, model, goal, folders, items, epoch, *, plan=True
     expected = None
     events = []
     deadline = clock() + 24
+    choice = None
+    if checker is not None and review is None:
+        verdict = await asyncio.to_thread(checker.inspect, goal)
+        choice = verdict["choice"]
+        if choice is None:
+            return ["semantic_" + verdict["reason"]]
     for _ in range(4):
         if epoch != stream.epoch or stream.stopped.is_set():
             return events + ["withdrawn"]
@@ -96,6 +122,29 @@ async def navigate(stream, ocr, model, goal, folders, items, epoch, *, plan=True
                 return events + ["abstained"]
             if plan and (path[-1] not in items or any(v in items for v in path[:-1])):
                 return events + ["invalid_route"]
+            if checker is not None:
+                if review is not None and choice is None:
+                    try:
+                        verdict = await asyncio.wait_for(
+                            review, max(0, frame.started + 12 - clock())
+                        )
+                    except asyncio.TimeoutError:
+                        return events + ["semantic_timeout"]
+                    if epoch != stream.epoch or stream.stopped.is_set():
+                        return events + ["withdrawn"]
+                    choice = verdict["choice"]
+                    if choice is None:
+                        return events + ["semantic_" + verdict["reason"]]
+                parent = checker.catalog[choice][0]
+                route = (
+                    [parent, choice]
+                    if screen == "Library"
+                    else [choice]
+                    if screen == parent
+                    else ["Back", parent, choice]
+                )
+                if tuple(path) != tuple(route if plan else route[:1]):
+                    return events + ["semantic_conflict"]
         label, *path = path
         if (screen == "Library") != (label in folders):
             return events + ["invalid_transition"]

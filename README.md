@@ -14,6 +14,8 @@ An independent experiment in interruptible computer use. The first release contr
 
 [Run the route demo](ROUTES.md) and enter `Find train journeys.` A model can plan multiple labels from the first image. The controller locates each new button on the current screen and checks the heading before clicking. The native helper controls only its own AppKit view. On six Chrome layouts DeepSeek reduced median two-click time from 3.95 to 2.15 seconds. MiniMax made a semantic error that all pixel checks missed.
 
+[Check intent before clicking](SEMANTIC.md) compares local text embeddings and an independent model that only sees the goal and app capabilities. On 72 synthetic Chrome cases, model agreement reduced unwanted clicks from 10 to 1 across 18 unsupported requests and kept all 54 requested paths. The interactive option is opt-in and makes a second API call.
+
 ## Change a goal during navigation
 
 [Run the streaming demo](WORKFLOW.md) to interrupt a two-click task, return from the wrong folder and open a different item. DeepSeek and MiniMax followed all 24 expected paths on three generated layouts. Of 18 interventions, 13 cancelled an in-flight response locally. The other five reached a completed response before cancellation. The demo uses real API requests and Chrome with an offline directory fixture.

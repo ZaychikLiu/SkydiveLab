@@ -35,6 +35,7 @@ class Paths(unittest.IsolatedAsyncioTestCase):
         interrupt=False,
         replace=False,
         race=False,
+        checker=None,
     ):
         actions = []
         mouse = SimpleNamespace(
@@ -84,6 +85,7 @@ class Paths(unittest.IsolatedAsyncioTestCase):
                 {"Travel"},
                 {"Rail"},
                 0,
+                checker=checker,
             ),
             2,
         )
@@ -104,3 +106,19 @@ class Paths(unittest.IsolatedAsyncioTestCase):
             with self.subTest(prop=prop):
                 self.assertEqual(await self.simulate(**prop), (["sent", reason], 1, 1))
         self.assertEqual(await self.simulate(replace=True), (["changed"], 0, 1))
+
+    async def test_semantic_checks(self):
+        for parallel in [True, False]:
+            checker = SimpleNamespace(
+                parallel=parallel, catalog={"Rail": ("Travel",), "Tracks": ("Music",)}
+            )
+            checker.inspect = lambda goal: dict(choice="Tracks", reason="match")
+            self.assertEqual(
+                (await self.simulate(checker=checker))[:2], (["semantic_conflict"], 0)
+            )
+            checker.inspect = lambda goal: dict(choice=None, reason="scope")
+            self.assertEqual(
+                (await self.simulate(checker=checker))[:2], (["semantic_scope"], 0)
+            )
+            checker.inspect = lambda goal: dict(choice="Rail", reason="match")
+            self.assertEqual((await self.simulate(checker=checker))[1], 2)

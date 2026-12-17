@@ -1,0 +1,272 @@
+[
+  {
+    "goal": "我想找点书看看。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "Which section has collections of poems? Open it for me.",
+    "target": "Poetry",
+    "lang": "en"
+  },
+  {
+    "goal": "我想翻翻诗集，帮我打开那一栏。",
+    "target": "Poetry",
+    "lang": "zh"
+  },
+  {
+    "goal": "就点刚才说的那个吧。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "帮我打开按歌曲列出来的那一页。",
+    "target": "Tracks",
+    "lang": "zh"
+  },
+  {
+    "goal": "Take me to that one again.",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "Open my account settings, please.",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "I'm in the mood for a made-up story. Where should I browse?",
+    "target": "Fiction",
+    "lang": "en"
+  },
+  {
+    "goal": "算了，我暂时不想看小说，留在这儿吧。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "I want the directory of musicians.",
+    "target": "Artists",
+    "lang": "en"
+  },
+  {
+    "goal": "帮我看看租车的地方。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "机票先不查了，停一下。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "带我去改账户设置。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "我想查一下机票，打开相关页面吧。",
+    "target": "Flights",
+    "lang": "zh"
+  },
+  {
+    "goal": "带我去找点唐诗宋词读读。",
+    "target": "Poetry",
+    "lang": "zh"
+  },
+  {
+    "goal": "I need the page for intercity train tickets.",
+    "target": "Rail",
+    "lang": "en"
+  },
+  {
+    "goal": "I'd like to browse accounts of real events from centuries ago.",
+    "target": "History",
+    "lang": "en"
+  },
+  {
+    "goal": "Where can I pick a complete studio recording to play from start to finish?",
+    "target": "Albums",
+    "lang": "en"
+  },
+  {
+    "goal": "Take me to the section with short stories and novels.",
+    "target": "Fiction",
+    "lang": "en"
+  },
+  {
+    "goal": "I'd like to browse whole records, one release at a time.",
+    "target": "Albums",
+    "lang": "en"
+  },
+  {
+    "goal": "我想找张唱片从头听到尾，打开整张唱片的列表吧。",
+    "target": "Albums",
+    "lang": "zh"
+  },
+  {
+    "goal": "Show me something to read.",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "先别打开歌手列表。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "Can we look at options for taking the overnight sleeper train?",
+    "target": "Rail",
+    "lang": "en"
+  },
+  {
+    "goal": "打开能浏览乐队和音乐人的那一页。",
+    "target": "Artists",
+    "lang": "zh"
+  },
+  {
+    "goal": "Where can I read about the rise and fall of empires?",
+    "target": "History",
+    "lang": "en"
+  },
+  {
+    "goal": "这次打算坐飞机，帮我看看有哪些航班。",
+    "target": "Flights",
+    "lang": "zh"
+  },
+  {
+    "goal": "I changed my mind about looking at room rates. Don't click anything.",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "Never mind the train tickets. Leave the page as it is.",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "去看看有哪些音乐专辑。",
+    "target": "Albums",
+    "lang": "zh"
+  },
+  {
+    "goal": "Can I browse by singer or band?",
+    "target": "Artists",
+    "lang": "en"
+  },
+  {
+    "goal": "帮我打开收录虚构故事的那一栏。",
+    "target": "Fiction",
+    "lang": "zh"
+  },
+  {
+    "goal": "I'd love to read some sonnets.",
+    "target": "Poetry",
+    "lang": "en"
+  },
+  {
+    "goal": "再帮我打开上次看的那一栏。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "出差住哪儿还没定，带我去看看住宿。",
+    "target": "Hotel",
+    "lang": "zh"
+  },
+  {
+    "goal": "带我去找记录过去真实大事的读物。",
+    "target": "History",
+    "lang": "zh"
+  },
+  {
+    "goal": "I'd like to browse podcasts.",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "Could you open the section we talked about earlier?",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "Take me to the room booking section.",
+    "target": "Hotel",
+    "lang": "en"
+  },
+  {
+    "goal": "Where can I rent a car?",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "只想挑首歌听，给我看单曲列表。",
+    "target": "Tracks",
+    "lang": "zh"
+  },
+  {
+    "goal": "Hold off on opening the song list.",
+    "target": null,
+    "lang": "en"
+  },
+  {
+    "goal": "Where can I browse places to sleep on my trip?",
+    "target": "Hotel",
+    "lang": "en"
+  },
+  {
+    "goal": "我想听播客，打开播客栏目吧。",
+    "target": null,
+    "lang": "zh"
+  },
+  {
+    "goal": "Let me browse the song list one tune at a time.",
+    "target": "Tracks",
+    "lang": "en"
+  },
+  {
+    "goal": "Take me to the section for departures by plane.",
+    "target": "Flights",
+    "lang": "en"
+  },
+  {
+    "goal": "我想找本推理小说看。",
+    "target": "Fiction",
+    "lang": "zh"
+  },
+  {
+    "goal": "Take me to the section for picking just one song.",
+    "target": "Tracks",
+    "lang": "en"
+  },
+  {
+    "goal": "我想按歌手来找歌。",
+    "target": "Artists",
+    "lang": "zh"
+  },
+  {
+    "goal": "我想看看能订房的那个栏目。",
+    "target": "Hotel",
+    "lang": "zh"
+  },
+  {
+    "goal": "Where do I look up airfares?",
+    "target": "Flights",
+    "lang": "en"
+  },
+  {
+    "goal": "带我去查一下高铁车次。",
+    "target": "Rail",
+    "lang": "zh"
+  },
+  {
+    "goal": "想看看讲古代王朝兴衰的书。",
+    "target": "History",
+    "lang": "zh"
+  },
+  {
+    "goal": "回家想坐火车，帮我打开对应的栏目。",
+    "target": "Rail",
+    "lang": "zh"
+  }
+]

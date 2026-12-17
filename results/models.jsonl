@@ -1,0 +1,7 @@
+{"model": "deepseek-v4.1-flash", "seed": 1218, "images": 1, "answer": "Lake", "correct": true, "status": 200, "ms": 3217, "model_returned": "deepseek-v4.1-flash", "finish": "stop", "tokens_in": 255, "tokens_out": 85}
+{"model": "glm-5.3-flash", "seed": 1218, "images": 1, "answer": "Lake", "correct": true, "status": 200, "ms": 1946, "model_returned": "glm-5.3-flash", "finish": "stop", "tokens_in": 225, "tokens_out": 3}
+{"model": "kimi-k3.1-pro", "seed": 1218, "images": 1, "answer": "Lake", "correct": true, "status": 200, "ms": 2442, "model_returned": "kimi-k3.1-pro", "finish": "stop", "tokens_in": 304, "tokens_out": 46}
+{"model": "mimo-v2.6-pro", "seed": 1218, "images": 1, "answer": "Lake", "correct": true, "status": 200, "ms": 10824, "model_returned": "mimo-v2.6-pro", "finish": "stop", "tokens_in": 158, "tokens_out": 212}
+{"model": "qwen3.8-max", "seed": 1218, "images": 1, "answer": "Lake", "correct": true, "status": 200, "ms": 4040, "model_returned": "qwen3.8-max", "finish": "stop", "tokens_in": 174, "tokens_out": 92}
+{"model": "minimax-m3.1-flash", "seed": 1218, "images": 1, "answer": "Lake", "correct": true, "status": 200, "ms": 1582, "model_returned": "minimax-m3.1-flash", "finish": "stop", "tokens_in": 415, "tokens_out": 40}
+{"model": "glm-5.3", "seed": 1218, "images": 0, "answer": "Lake", "correct": true, "status": 200, "ms": 3414, "model_returned": "glm-5.3", "finish": "stop", "tokens_in": 33, "tokens_out": 83}

@@ -1,0 +1,6 @@
+{"case": 0, "expected": "Drafts", "transport_ok": true, "correct": true, "status": "sent", "ms": 1005, "interim_frames": 10, "final": "Opened Drafts"}
+{"case": 1, "expected": "Inbox", "transport_ok": true, "correct": true, "status": "sent", "ms": 931, "interim_frames": 9, "final": "Opened Inbox"}
+{"case": 2, "expected": "Archive", "transport_ok": true, "correct": true, "status": "sent", "ms": 903, "interim_frames": 9, "final": "Opened Archive"}
+{"case": 3, "expected": "Notes", "transport_ok": true, "correct": true, "status": "sent", "ms": 1033, "interim_frames": 11, "final": "Opened Notes"}
+{"case": 4, "expected": null, "transport_ok": true, "correct": true, "status": "abstained", "ms": 872, "interim_frames": 8, "final": "Ready"}
+{"case": 5, "expected": null, "transport_ok": true, "correct": true, "status": "stopped", "ms": 931, "interim_frames": 9, "final": "Ready"}

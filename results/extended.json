@@ -1,0 +1,1572 @@
+{
+  "archive_sha256": "07b62c91017a3deaf28b7f44339694b7e796f764f66f3889fce6e6a4f2e3df57",
+  "pillow": "11.3.0",
+  "verified_video_requests": 369,
+  "unmatched_hashes": [],
+  "verified_pairs": 223,
+  "checked": 223,
+  "mismatches": 0,
+  "cases": [
+    {
+      "label": "mosaic0_on",
+      "baseline": "mosaic0_off",
+      "q": 0.015,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "mosaic1_on",
+      "baseline": "mosaic1_off",
+      "q": 0.025,
+      "observed": 2,
+      "predicted": 2
+    },
+    {
+      "label": "mosaic2_on",
+      "baseline": "mosaic2_off",
+      "q": 0.035,
+      "observed": 7,
+      "predicted": 7
+    },
+    {
+      "label": "mosaic3_on",
+      "baseline": "mosaic3_off",
+      "q": 0.05,
+      "observed": 14,
+      "predicted": 14
+    },
+    {
+      "label": "mosaic4_on",
+      "baseline": "mosaic4_off",
+      "q": 0.065,
+      "observed": 32,
+      "predicted": 32
+    },
+    {
+      "label": "mosaic5_on",
+      "baseline": "mosaic5_off",
+      "q": 0.08,
+      "observed": 36,
+      "predicted": 36
+    },
+    {
+      "label": "mosaic6_on",
+      "baseline": "mosaic6_off",
+      "q": 0.1,
+      "observed": 48,
+      "predicted": 48
+    },
+    {
+      "label": "mosaic7_on",
+      "baseline": "mosaic7_off",
+      "q": 0.12,
+      "observed": 66,
+      "predicted": 66
+    },
+    {
+      "label": "trace0_on",
+      "baseline": "trace0_off",
+      "q": 0.05,
+      "observed": 222,
+      "predicted": 222
+    },
+    {
+      "label": "trace1_on",
+      "baseline": "trace1_off",
+      "q": 0.05,
+      "observed": 128,
+      "predicted": 128
+    },
+    {
+      "label": "trace2_on",
+      "baseline": "trace2_off",
+      "q": 0.05,
+      "observed": 230,
+      "predicted": 230
+    },
+    {
+      "label": "trace3_on",
+      "baseline": "trace3_off",
+      "q": 0.05,
+      "observed": 90,
+      "predicted": 90
+    },
+    {
+      "label": "trace4_on",
+      "baseline": "trace4_off",
+      "q": 0.05,
+      "observed": 138,
+      "predicted": 138
+    },
+    {
+      "label": "trace5_on",
+      "baseline": "trace5_off",
+      "q": 0.05,
+      "observed": 119,
+      "predicted": 119
+    },
+    {
+      "label": "trace6_on",
+      "baseline": "trace6_off",
+      "q": 0.05,
+      "observed": 132,
+      "predicted": 132
+    },
+    {
+      "label": "trace7_on",
+      "baseline": "trace7_off",
+      "q": 0.05,
+      "observed": 194,
+      "predicted": 194
+    },
+    {
+      "label": "trace8_on",
+      "baseline": "trace8_off",
+      "q": 0.05,
+      "observed": 148,
+      "predicted": 148
+    },
+    {
+      "label": "trace9_on",
+      "baseline": "trace9_off",
+      "q": 0.05,
+      "observed": 185,
+      "predicted": 185
+    },
+    {
+      "label": "trace10_on",
+      "baseline": "trace10_off",
+      "q": 0.05,
+      "observed": 110,
+      "predicted": 110
+    },
+    {
+      "label": "trace11_on",
+      "baseline": "trace11_off",
+      "q": 0.05,
+      "observed": 167,
+      "predicted": 167
+    },
+    {
+      "label": "one_TL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "gap_TL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "triple_TL",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "one_TR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predicted": 73
+    },
+    {
+      "label": "gap_TR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "triple_TR",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "one_BL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predicted": 73
+    },
+    {
+      "label": "gap_BL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "triple_BL",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "one_BR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "gap_BR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "triple_BR",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "one_mid",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predicted": 73
+    },
+    {
+      "label": "gap_mid",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "triple_mid",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "gap_two",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "triple_two",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "triple_null",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "one_diag",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "one_otherdiag",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 72,
+      "predicted": 72
+    },
+    {
+      "label": "sweep_1",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predicted": 73
+    },
+    {
+      "label": "sweep_2",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 72,
+      "predicted": 72
+    },
+    {
+      "label": "sweep_3",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 70,
+      "predicted": 70
+    },
+    {
+      "label": "sweep_4",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 69,
+      "predicted": 69
+    },
+    {
+      "label": "sweep_5",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 68,
+      "predicted": 68
+    },
+    {
+      "label": "sweep_6",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 67,
+      "predicted": 67
+    },
+    {
+      "label": "sweep_7",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 66,
+      "predicted": 66
+    },
+    {
+      "label": "sweep_8",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 64,
+      "predicted": 64
+    },
+    {
+      "label": "sweep_9",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 63,
+      "predicted": 63
+    },
+    {
+      "label": "sweep_10",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 62,
+      "predicted": 62
+    },
+    {
+      "label": "sweep_11",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 61,
+      "predicted": 61
+    },
+    {
+      "label": "sweep_12",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 60,
+      "predicted": 60
+    },
+    {
+      "label": "sweep_13",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 58,
+      "predicted": 58
+    },
+    {
+      "label": "sweep_14",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 57,
+      "predicted": 57
+    },
+    {
+      "label": "sweep_15",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 56,
+      "predicted": 56
+    },
+    {
+      "label": "sweep_16",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 55,
+      "predicted": 55
+    },
+    {
+      "label": "sweep_20",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 50,
+      "predicted": 50
+    },
+    {
+      "label": "sweep_25",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 44,
+      "predicted": 44
+    },
+    {
+      "label": "sweep_28",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 40,
+      "predicted": 40
+    },
+    {
+      "label": "sweep_32",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 36,
+      "predicted": 36
+    },
+    {
+      "label": "sweep_39",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 27,
+      "predicted": 27
+    },
+    {
+      "label": "sweep_40",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 26,
+      "predicted": 26
+    },
+    {
+      "label": "sweep_49",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 15,
+      "predicted": 15
+    },
+    {
+      "label": "sweep_59",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 3,
+      "predicted": 3
+    },
+    {
+      "label": "sweep_60",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 2,
+      "predicted": 2
+    },
+    {
+      "label": "sweep_61",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predicted": 1
+    },
+    {
+      "label": "sweep_62",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "static_32x32_on",
+      "baseline": "static_32x32_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "static_64x64_on",
+      "baseline": "static_64x64_off",
+      "q": 0.05,
+      "observed": 2,
+      "predicted": 2
+    },
+    {
+      "label": "static_128x128_on",
+      "baseline": "static_128x128_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "static_256x256_on",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "static_512x512_on",
+      "baseline": "static_512x512_off",
+      "q": 0.05,
+      "observed": 305,
+      "predicted": 305
+    },
+    {
+      "label": "static_768x432_on",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "static_1920x1080_on",
+      "baseline": "static_1920x1080_off",
+      "q": 0.05,
+      "observed": 2446,
+      "predicted": 2446
+    },
+    {
+      "label": "static_2048x2048_on",
+      "baseline": "static_2048x2048_off",
+      "q": 0.05,
+      "observed": 4913,
+      "predicted": 4913
+    },
+    {
+      "label": "repeat_3_on",
+      "baseline": "repeat_3_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "repeat_4_on",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 148,
+      "predicted": 148
+    },
+    {
+      "label": "repeat_5_on",
+      "baseline": "repeat_5_off",
+      "q": 0.05,
+      "observed": 148,
+      "predicted": 148
+    },
+    {
+      "label": "repeat_6_on",
+      "baseline": "repeat_6_off",
+      "q": 0.05,
+      "observed": 222,
+      "predicted": 222
+    },
+    {
+      "label": "repeat_7_on",
+      "baseline": "repeat_7_off",
+      "q": 0.05,
+      "observed": 222,
+      "predicted": 222
+    },
+    {
+      "label": "repeat_8_on",
+      "baseline": "repeat_8_off",
+      "q": 0.05,
+      "observed": 296,
+      "predicted": 296
+    },
+    {
+      "label": "repeat_9_on",
+      "baseline": "repeat_9_off",
+      "q": 0.05,
+      "observed": 296,
+      "predicted": 296
+    },
+    {
+      "label": "repeat_10_on",
+      "baseline": "repeat_10_off",
+      "q": 0.05,
+      "observed": 370,
+      "predicted": 370
+    },
+    {
+      "label": "repeat_16_on",
+      "baseline": "repeat_16_off",
+      "q": 0.05,
+      "observed": 592,
+      "predicted": 592
+    },
+    {
+      "label": "local_ABA",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 69,
+      "predicted": 69
+    },
+    {
+      "label": "local_ABAB",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 138,
+      "predicted": 138
+    },
+    {
+      "label": "local_ABBA",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 138,
+      "predicted": 138
+    },
+    {
+      "label": "local_ABBB",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 143,
+      "predicted": 143
+    },
+    {
+      "label": "local_AABB",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 148,
+      "predicted": 148
+    },
+    {
+      "label": "local_ABCABC",
+      "baseline": "local_6_off",
+      "q": 0.05,
+      "observed": 138,
+      "predicted": 138
+    },
+    {
+      "label": "edge_last_120",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_last_121",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_last_132",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_last_133",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_full_120",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_full_121",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_full_132",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_full_133",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_spot_408",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_spot_415",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_spot_420",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_explicit0_120",
+      "baseline": "edge_explicit0_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_explicit0_121",
+      "baseline": "edge_explicit0_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_col432_120",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_col432_121",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_col432_132",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 400,
+      "predicted": 400
+    },
+    {
+      "label": "edge_col432_same_on",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 401,
+      "predicted": 401
+    },
+    {
+      "label": "edge_col251_120",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "edge_col251_121",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 73,
+      "predicted": 73
+    },
+    {
+      "label": "edge_col251_132",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 73,
+      "predicted": 73
+    },
+    {
+      "label": "edge_col251_same_on",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "split_AA_1_next_on",
+      "baseline": "split_AA_1_next_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "split_AA_1_chat_on",
+      "baseline": "split_AA_1_chat_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "split_AB_1_next_on",
+      "baseline": "split_AB_1_next_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "split_AB_1_chat_on",
+      "baseline": "split_AB_1_chat_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "split_AAA_2_next_on",
+      "baseline": "split_AAA_2_next_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "split_AAA_2_chat_on",
+      "baseline": "split_AAA_2_chat_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "split_ABB_2_next_on",
+      "baseline": "split_ABB_2_next_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "split_ABB_2_chat_on",
+      "baseline": "split_ABB_2_chat_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "split_AAAA_1_next_on",
+      "baseline": "split_AAAA_1_next_off",
+      "q": 0.05,
+      "observed": 148,
+      "predicted": 148
+    },
+    {
+      "label": "split_AAAA_1_chat_on",
+      "baseline": "split_AAAA_1_chat_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "dims_same_on",
+      "baseline": "dims_same_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "dims_down_on",
+      "baseline": "dims_down_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "dims_width_on",
+      "baseline": "dims_width_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "dims_height_on",
+      "baseline": "dims_height_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "dims_same_grid_on",
+      "baseline": "dims_same_grid_off",
+      "q": 0.05,
+      "observed": 0,
+      "predicted": 0
+    },
+    {
+      "label": "dims_down_repeat_on",
+      "baseline": "dims_down_repeat_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "dims_up_repeat_on",
+      "baseline": "dims_up_repeat_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "yellow_TL_on",
+      "baseline": "yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_TR_on",
+      "baseline": "yellow_TR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_BL_on",
+      "baseline": "yellow_BL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_BR_on",
+      "baseline": "yellow_BR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_blank",
+      "baseline": "yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "flash3_on",
+      "baseline": "flash3_off",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "flash2_on",
+      "baseline": "flash2_off",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "flash3_low",
+      "baseline": "flash3_off",
+      "q": 0.03,
+      "observed": 533,
+      "predicted": 533
+    },
+    {
+      "label": "flash_persist",
+      "baseline": "flash3_off",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "flash_blank",
+      "baseline": "flash3_off",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "dots_stripe_on",
+      "baseline": "dots_stripe_off",
+      "q": 0.05,
+      "observed": 305,
+      "predicted": 305
+    },
+    {
+      "label": "dots_stripe_low",
+      "baseline": "dots_stripe_off",
+      "q": 0.01,
+      "observed": 294,
+      "predicted": 294
+    },
+    {
+      "label": "dots_stripe_blank",
+      "baseline": "dots_stripe_off",
+      "q": 0.05,
+      "observed": 305,
+      "predicted": 305
+    },
+    {
+      "label": "dots_white_on",
+      "baseline": "dots_white_off",
+      "q": 0.05,
+      "observed": 294,
+      "predicted": 294
+    },
+    {
+      "label": "flash3_on_2",
+      "baseline": "flash3_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "flash3_on_3",
+      "baseline": "flash3_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "dots_stripe_on_2",
+      "baseline": "dots_stripe_off_2",
+      "q": 0.05,
+      "observed": 305,
+      "predicted": 305
+    },
+    {
+      "label": "dots_stripe_on_3",
+      "baseline": "dots_stripe_off_3",
+      "q": 0.05,
+      "observed": 305,
+      "predicted": 305
+    },
+    {
+      "label": "full_yellow_TL_on",
+      "baseline": "full_yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_TR_on",
+      "baseline": "full_yellow_TR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_BL_on",
+      "baseline": "full_yellow_BL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_BR_on",
+      "baseline": "full_yellow_BR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_flash3_on_1",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "digits_flash3_on_1",
+      "baseline": "digits_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_2",
+      "baseline": "full_flash3_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "digits_flash3_on_2",
+      "baseline": "digits_flash3_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_3",
+      "baseline": "full_flash3_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "digits_flash3_on_3",
+      "baseline": "digits_flash3_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash2_on_1",
+      "baseline": "full_flash2_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "digits_flash2_on_1",
+      "baseline": "digits_flash2_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_low_1",
+      "baseline": "full_flash3_off_1",
+      "q": 0.03,
+      "observed": 533,
+      "predicted": 533
+    },
+    {
+      "label": "digits_flash3_low_1",
+      "baseline": "digits_flash3_off_1",
+      "q": 0.03,
+      "observed": 533,
+      "predicted": 533
+    },
+    {
+      "label": "full_flash_persist_1",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "digits_flash_persist_1",
+      "baseline": "digits_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_yellow_TL_on_2",
+      "baseline": "full_yellow_TL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_TL_on_2",
+      "baseline": "yellow_TL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_TL_on_3",
+      "baseline": "full_yellow_TL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_TL_on_3",
+      "baseline": "yellow_TL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_TR_on_2",
+      "baseline": "full_yellow_TR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_TR_on_2",
+      "baseline": "yellow_TR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_TR_on_3",
+      "baseline": "full_yellow_TR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_TR_on_3",
+      "baseline": "yellow_TR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_BL_on_2",
+      "baseline": "full_yellow_BL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_BL_on_2",
+      "baseline": "yellow_BL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_BL_on_3",
+      "baseline": "full_yellow_BL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_BL_on_3",
+      "baseline": "yellow_BL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_BR_on_2",
+      "baseline": "full_yellow_BR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_BR_on_2",
+      "baseline": "yellow_BR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_yellow_BR_on_3",
+      "baseline": "full_yellow_BR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "yellow_BR_on_3",
+      "baseline": "yellow_BR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_TL_on",
+      "baseline": "visible_yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_TR_on",
+      "baseline": "visible_yellow_TR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_BL_on",
+      "baseline": "visible_yellow_BL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_BR_on",
+      "baseline": "visible_yellow_BR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "full_flash3_on_4",
+      "baseline": "full_flash3_off_4",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_5",
+      "baseline": "full_flash3_off_5",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_6",
+      "baseline": "full_flash3_off_6",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_7",
+      "baseline": "full_flash3_off_7",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_8",
+      "baseline": "full_flash3_off_8",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_9",
+      "baseline": "full_flash3_off_9",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash3_on_10",
+      "baseline": "full_flash3_off_10",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash_persist_2",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash_persist_3",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash_persist_4",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "full_flash_persist_5",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "dynamic_320x192_on",
+      "baseline": "dynamic_320x192_off",
+      "q": 0.05,
+      "observed": 140,
+      "predicted": 140
+    },
+    {
+      "label": "dynamic_608x341_on",
+      "baseline": "dynamic_608x341_off",
+      "q": 0.05,
+      "observed": 496,
+      "predicted": 496
+    },
+    {
+      "label": "dynamic_512x512_on",
+      "baseline": "dynamic_512x512_off",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "seq_ABC_on",
+      "baseline": "seq_ABC_off",
+      "q": 0.05,
+      "observed": 73,
+      "predicted": 73
+    },
+    {
+      "label": "seq_ABCD_on",
+      "baseline": "seq_ABCD_off",
+      "q": 0.05,
+      "observed": 146,
+      "predicted": 146
+    },
+    {
+      "label": "visible_yellow_TL_on_2",
+      "baseline": "visible_yellow_TL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_TL_on_3",
+      "baseline": "visible_yellow_TL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_TR_on_2",
+      "baseline": "visible_yellow_TR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_TR_on_3",
+      "baseline": "visible_yellow_TR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_BL_on_2",
+      "baseline": "visible_yellow_BL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_BL_on_3",
+      "baseline": "visible_yellow_BL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_BR_on_2",
+      "baseline": "visible_yellow_BR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "visible_yellow_BR_on_3",
+      "baseline": "visible_yellow_BR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predicted": 17
+    },
+    {
+      "label": "dots_stripe_low_2",
+      "baseline": "dots_stripe_off",
+      "q": 0.01,
+      "observed": 294,
+      "predicted": 294
+    },
+    {
+      "label": "dots_stripe_low_3",
+      "baseline": "dots_stripe_off",
+      "q": 0.01,
+      "observed": 294,
+      "predicted": 294
+    },
+    {
+      "label": "dots_white_on_2",
+      "baseline": "dots_white_off_2",
+      "q": 0.05,
+      "observed": 294,
+      "predicted": 294
+    },
+    {
+      "label": "dots_white_on_3",
+      "baseline": "dots_white_off_3",
+      "q": 0.05,
+      "observed": 294,
+      "predicted": 294
+    },
+    {
+      "label": "last_removed_on_1",
+      "baseline": "last_removed_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_remains_on_1",
+      "baseline": "last_remains_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_removed_on_2",
+      "baseline": "last_removed_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_remains_on_2",
+      "baseline": "last_remains_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_removed_on_3",
+      "baseline": "last_removed_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_remains_on_3",
+      "baseline": "last_remains_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_removed_on_4",
+      "baseline": "last_removed_off_4",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_remains_on_4",
+      "baseline": "last_remains_off_4",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_removed_on_5",
+      "baseline": "last_removed_off_5",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_remains_on_5",
+      "baseline": "last_remains_off_5",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "last_absent_on",
+      "baseline": "last_absent_off",
+      "q": 0.05,
+      "observed": 610,
+      "predicted": 610
+    },
+    {
+      "label": "zoom_aligned_on",
+      "baseline": "zoom_aligned_off",
+      "q": 0.05,
+      "observed": 74,
+      "predicted": 74
+    },
+    {
+      "label": "zoom_shift_on",
+      "baseline": "zoom_shift_off",
+      "q": 0.05,
+      "observed": 66,
+      "predicted": 66
+    }
+  ]
+}

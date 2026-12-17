@@ -1,0 +1,100 @@
+{
+  "frames": 72,
+  "width": 320,
+  "height": 192,
+  "seed": 31,
+  "tile": 32,
+  "q": 0.05,
+  "max_rgb_threshold": 24,
+  "zlib_level": 3,
+  "modes": {
+    "full": {
+      "packet_bytes": 115975,
+      "pixel_errors": 0,
+      "one_pixel_alerts_by_contrast": {
+        "18": {
+          "total": 6,
+          "missed": 0
+        },
+        "24": {
+          "total": 6,
+          "missed": 0
+        },
+        "48": {
+          "total": 6,
+          "missed": 0
+        },
+        "96": {
+          "total": 6,
+          "missed": 0
+        }
+      }
+    },
+    "ssim": {
+      "packet_bytes": 6508,
+      "pixel_errors": 6372,
+      "one_pixel_alerts_by_contrast": {
+        "18": {
+          "total": 6,
+          "missed": 6
+        },
+        "24": {
+          "total": 6,
+          "missed": 6
+        },
+        "48": {
+          "total": 6,
+          "missed": 6
+        },
+        "96": {
+          "total": 6,
+          "missed": 6
+        }
+      }
+    },
+    "guarded": {
+      "packet_bytes": 7744,
+      "pixel_errors": 6354,
+      "one_pixel_alerts_by_contrast": {
+        "18": {
+          "total": 6,
+          "missed": 6
+        },
+        "24": {
+          "total": 6,
+          "missed": 0
+        },
+        "48": {
+          "total": 6,
+          "missed": 0
+        },
+        "96": {
+          "total": 6,
+          "missed": 0
+        }
+      }
+    },
+    "exact": {
+      "packet_bytes": 87519,
+      "pixel_errors": 0,
+      "one_pixel_alerts_by_contrast": {
+        "18": {
+          "total": 6,
+          "missed": 0
+        },
+        "24": {
+          "total": 6,
+          "missed": 0
+        },
+        "48": {
+          "total": 6,
+          "missed": 0
+        },
+        "96": {
+          "total": 6,
+          "missed": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+# SkydiveLab
+
+An independent experiment in interruptible computer use. The first release controls a disposable, offline Chromium page. A visual worker proposes **what** to click. Local OCR resolves **where**. A fresh pixel check can veto an old coordinate before dispatch.
+
+[OpenAI's Skydive](https://openai.com/index/meet-skydive/) motivates this work. This project has no affiliation with OpenAI. It does not reproduce a proprietary model, control the host desktop or claim latency parity. There are three separate questions here.
+
+| Question | Test | Observation |
+|---|---|---|
+| Can we predict a visual token delta? | [Astra differential replay](results/extended.json) | 223/223 matched saved records |
+| Can a small visual change disappear? | [TPU tile stress](results/stress.json) | SSIM alone missed 2,048/2,048 clean single-pixel changes of magnitude 24 |
+| Can we prevent stale clicks? | [Color](results/beacon.json) and [OCR](results/ocr.json) | Local retry recovered 120/120 scripted relocations |
+
+## Try it on macOS
+
+Use Python 3.10 or 3.11, a recent Google Chrome installation and the Swift command line tools. Playwright launches a new browser process without using a personal profile. Install dependencies in a fresh environment.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+swiftc -O vision.swift -o vision
+python -m unittest -v
+python agent.py --show 'click Inbox' 'click Archive' 'click Search' \
+  'type cobalt' 'click Find' --expect 'Query cobalt'
+```
+
+Press Escape or scroll manually in the page to stop future dispatches. Stopping cannot recall a delivered event. Use only trusted local HTML with `--html`. The browser context has offline networking and blocks service workers. This is a development runner and provides no security boundary for hostile HTML. Only use synthetic data. The controls accept exact visible labels, literal typing and vertical scrolling. An optional `--audio` file uses faster-whisper with an already cached base.en checkpoint. It processes one recorded English command. No microphone is opened.
+
+## Reproduce the experiments
+
+```sh
+python bench.py --n 200 --output beacon.json
+python bench.py --n 40 --ocr ./vision --output ocr.json
+python codec.py
+```
+
+Each trial runs four modes in shuffled order. The controller sees PNG pixels only. Fixture JavaScript places six buttons and records the final click. Half the trials deliberately swap the target 24–59 ms after the initial screenshot. A 105 ms artificial wait makes stale coordinates reliably fail. Static controls all passed. Background capture without validation failed every relocation. Validating and repeating the whole wait gave a P95 of 265 ms for color and 338 ms for OCR. Reusing the intent and re-localizing gave 218 and 244 ms. The clock starts at the last layout update. These numbers include the simulated wait and exclude real remote inference. A target can still change between check and click, and identical local pixels can hide a change of account or intent.
+
+The [transport benchmark](results/codec.json) uses 72 synthetic frames. Exact changed tiles use 87,519 bytes versus 115,975 for full packets. Guarded SSIM uses 7,744 bytes but misses 6 of 24 alerts. The live action check uses original pixels. Compression is evaluated separately. Use an authenticated channel for packets. CRC detects corruption only.
+
+### Astra replay
+
+[Yuwei Niu's post](https://x.com/purshow04/status/2133628622401601651) and [the public fixtures](https://github.com/Purshow/astra-video-probe) are the source of the hypothesis. Download the upstream material separately. The compact replay uses the PNG manifest and evaluates 28 hash-matched requests including 20 designated holdouts. The extended replay runs the pinned upstream fixture generators in a temporary directory and applies the independent calculation in probe.py. Review external code first and use an isolated environment. The Python audit hook is a safeguard, not a sandbox.
+
+```sh
+git clone https://github.com/Purshow/astra-video-probe ../astra-probe
+git -C ../astra-probe checkout 584435a5f0582b1810b93ef6df6ebbdd0eb60ec7
+python probe.py ../astra-probe/downloads/astra-reproduce.zip
+python extended.py ../astra-probe/downloads/astra-reproduce.zip
+```
+
+Each prediction uses a measured uncompressed baseline. With Pillow 11.3.0 all 369 reconstructed video request hashes matched the published normalization. Other PNG encoders can differ. Check unmatched_hashes even when mismatches is zero. No live Astra call was made. This does not identify the Skydive encoder.
+
+### Model tests
+
+[SmolVLM-256M](results/vlm.json) picked the right label on 1/6 screenshots, or 2/6 with OCR candidates. Use a separate worker environment with torch 2.7.1, transformers 4.56.2 and local safetensors. Run `python vlm.py /path/to/model --bench` with Playwright installed. These are choices only.
+
+The opt-in OpenCode Go adapter requires an authorized API key in OPENCODE_GO_API_KEY. It sends the goal and the screenshot to the provider and may incur charges. Never pass personal content. Tests use only generated fixtures. The optional quick flag requests disabled thinking. Providers may ignore it.
+
+```sh
+python provider.py --quick --frames 2 --seed 1219 --n 3
+python loop_eval.py --worker 'python provider.py --worker deepseek-v4.1-flash --quick'
+```
+
+The [two-frame test](results/pairs.jsonl) checks exact labels in the last image. GLM-5.3 uses a text control. [DeepSeek](results/deepseek-valid.jsonl) and [MiniMax](results/minimax-valid.jsonl) each passed four folder choices, one missing target and one client-side cancellation. The final state is read by the scorer only. Model calls here take snapshots. The controller can cancel during generation, but does not feed new frames into the same decode.
+
+### Accelerator and robotics tracks
+
+- [SigLIP](results/siglip.json) on TPU v4 used pre-cropped icons. Forced choice got 24/24 positives and made 24/24 false accepts on absent targets. A calibration threshold reduced false accepts to 0/24 at the cost of six rejected positives. See [ScreenSpot-v2](benchmarks/README.md) for the full screenshot protocol.
+- [Cross-attention](moss/README.md) tests frame visibility within a decoder layer. The target behavior is a changed action during one ongoing generation.
+- [Meta-World](robot/README.md) uses actual simulator steps. Initial images alone solved the static reach task. This is weak evidence for online control.
+
+MIT covers the original code here. External models, datasets and third-party generators retain their own terms. No weights, upstream fixture archives or private screen captures are distributed.

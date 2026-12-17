@@ -1,0 +1,161 @@
+{
+  "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+  "weights_sha256": "74dea5904032e5ae99a2e0eef5179e6ac0f1dedc3ab0c7c2a5d4d387c843203e",
+  "torch": "2.7.1",
+  "transformers": "4.56.2",
+  "runs": [
+    {
+      "fixture": "bench.HTML 640x384",
+      "first_request_includes_startup": true,
+      "ocr_candidates": false,
+      "correct": 1,
+      "total": 6,
+      "rows": [
+        {
+          "reset": [
+            0,
+            true
+          ],
+          "goal": "I want to read my incoming mail.",
+          "expected": "Inbox",
+          "label": null,
+          "ok": false,
+          "worker_ms": 6056
+        },
+        {
+          "reset": [
+            1,
+            true
+          ],
+          "goal": "I want to view my photos.",
+          "expected": "Gallery",
+          "label": "News",
+          "ok": false,
+          "worker_ms": 252
+        },
+        {
+          "reset": [
+            2,
+            true
+          ],
+          "goal": "I want to continue an unfinished email.",
+          "expected": "Drafts",
+          "label": null,
+          "ok": false,
+          "worker_ms": 207
+        },
+        {
+          "reset": [
+            3,
+            false
+          ],
+          "goal": "Select the green button.",
+          "expected": "News",
+          "label": "News",
+          "ok": true,
+          "worker_ms": 253
+        },
+        {
+          "reset": [
+            5,
+            false
+          ],
+          "goal": "Select the green button.",
+          "expected": "Notes",
+          "label": "Null or default",
+          "ok": false,
+          "worker_ms": 270
+        },
+        {
+          "reset": [
+            4,
+            true
+          ],
+          "goal": "Open the button labeled Calendar.",
+          "expected": null,
+          "label": "News",
+          "ok": false,
+          "worker_ms": 224
+        }
+      ]
+    },
+    {
+      "fixture": "bench.HTML 640x384",
+      "first_request_includes_startup": true,
+      "ocr_candidates": true,
+      "correct": 2,
+      "total": 6,
+      "rows": [
+        {
+          "reset": [
+            0,
+            true
+          ],
+          "goal": "I want to read my incoming mail.",
+          "expected": "Inbox",
+          "label": "Archive",
+          "ok": false,
+          "worker_ms": 8636
+        },
+        {
+          "reset": [
+            1,
+            true
+          ],
+          "goal": "I want to view my photos.",
+          "expected": "Gallery",
+          "label": "Archive",
+          "ok": false,
+          "worker_ms": 318
+        },
+        {
+          "reset": [
+            2,
+            true
+          ],
+          "goal": "I want to continue an unfinished email.",
+          "expected": "Drafts",
+          "label": "Drafts",
+          "ok": true,
+          "worker_ms": 559
+        },
+        {
+          "reset": [
+            3,
+            false
+          ],
+          "goal": "Select the green button.",
+          "expected": "News",
+          "label": "News",
+          "ok": true,
+          "worker_ms": 303
+        },
+        {
+          "reset": [
+            5,
+            false
+          ],
+          "goal": "Select the green button.",
+          "expected": "Notes",
+          "label": "Drafts",
+          "ok": false,
+          "worker_ms": 245
+        },
+        {
+          "reset": [
+            4,
+            true
+          ],
+          "goal": "Open the button labeled Calendar.",
+          "expected": null,
+          "label": "Drafts",
+          "ok": false,
+          "worker_ms": 245
+        }
+      ]
+    }
+  ],
+  "device": "mps",
+  "dtype": "float16"
+}

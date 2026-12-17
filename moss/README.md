@@ -75,3 +75,5 @@ The [12-layer run](../results/moss-fixed.json) used a TPU v6e and seed 42. Layer
 In the layer 46 repeat, TPU float32 differed from the float64 reference by at most 0.000025790. Host float32 differed from that reference by up to 0.000046296, with two entries above the limit. The direct float32 mismatch reproduced. Float64 here is an additional numerical reference and cannot establish upstream model equivalence. Across the 12 layers the largest fixed-cache versus dense discrepancy was 0.000022889. Prefix leakage and padding changes measured zero.
 
 The [live Chromium experiment](LIVE.md) uses this checkpoint with two frames per trial and a calibrated pixel locator. It measures actual button clicks, explicit stops, abstentions, and time to read the resulting browser event log.
+
+The [independent timer benchmark](TIMED.md) moves page changes off the model's token schedule. It also compares three screenshot paths and an experimental headless compositor setting.

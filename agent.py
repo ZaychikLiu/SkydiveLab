@@ -8,6 +8,7 @@ import re
 import shlex
 
 from runtime import Worker, clock, isolated
+from realtime import decide
 
 DEMO = """
 <style>
@@ -83,8 +84,6 @@ async def run(page, stream):
                 )
                 continue
             if verb == "ask" and model:
-                from realtime import decide
-
                 result = await decide(stream, ocr, model, target)
                 print(json.dumps(result))
                 if result["events"][-1] != "sent":
@@ -93,17 +92,8 @@ async def run(page, stream):
             elif verb != "click":
                 raise ValueError("Use click, type, scroll or ask with --model")
             target = re.sub(r"^on\s+", "", target, flags=re.I)
-            status = "miss"
-            for _ in range(4):
-                if stream.stopped.is_set():
-                    return
-                f = await stream.grab()
-                pt = await ocr.locate(f, target)
-                if pt:
-                    status = await stream.commit(f, pt, epoch)
-                    if status == "sent":
-                        break
-                await asyncio.sleep(0.05)
+            result = await decide(stream, ocr, None, "click " + target, epoch=epoch)
+            status = result["events"][-1]
             print(
                 json.dumps(
                     dict(

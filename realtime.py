@@ -8,7 +8,43 @@ import sys
 from runtime import Worker, isolated, clock
 
 
-async def decide(stream, ocr, worker, goal, retries=2, ttl=12):
+class WatchWorker:
+    """For stable layouts only. Interrupt a pending subprocess on pixel changes."""
+
+    def __init__(self, worker, stream):
+        self.worker = worker
+        self.stream = stream
+
+    async def ask(self, frame, goal):
+        answer = asyncio.create_task(self.worker.ask(frame, goal))
+        changed = asyncio.create_task(self.stream.changed_since(frame))
+        try:
+            done, _ = await asyncio.wait(
+                [answer, changed], return_when=asyncio.FIRST_COMPLETED
+            )
+            if answer in done:
+                return answer.result()
+        finally:
+            answer.cancel()
+            changed.cancel()
+            await asyncio.gather(answer, changed, return_exceptions=True)
+        await self.worker.close()
+        await self.worker.open(*self.worker.command)
+        return {"invalidated": True}
+
+
+def instruction_matches(hits, prefix, name):
+    """Use only for user-specified UI contracts with a unique instruction line."""
+    prefix = prefix.strip().casefold() + " "
+    found = [
+        x["text"].strip().casefold()[len(prefix) :].strip()
+        for x in hits
+        if x["text"].strip().casefold().startswith(prefix)
+    ]
+    return found == [name.strip().casefold()]
+
+
+async def decide(stream, ocr, worker, goal, retries=2, ttl=12, prefix=None):
     """Discard an old reply even when its proposed button is still visible."""
     start, epoch = clock(), stream.epoch
     events = []
@@ -26,6 +62,9 @@ async def decide(stream, ocr, worker, goal, retries=2, ttl=12):
             if worker is None:
                 raise ValueError("A model worker is required for natural language")
             out = await worker.ask(frame, goal)
+            if out.get("invalidated"):
+                events.append("interrupted_replan")
+                continue
             if out.get("status", 200) != 200 or out.get("finish", "stop") != "stop":
                 events.append("provider_error")
                 break
@@ -43,6 +82,9 @@ async def decide(stream, ocr, worker, goal, retries=2, ttl=12):
         if not name:
             events.append("abstained")
             break
+        if prefix and not instruction_matches(await ocr.ask(fresh), prefix, name):
+            events.append("instruction_conflict")
+            continue
         pt = await ocr.locate(fresh, name)
         if not pt:
             events.append("ambiguous_or_missing")
@@ -89,7 +131,12 @@ async def interactive(page, stream):
         while not stream.stopped.is_set():
             goal = await queue.get()
             interrupt.clear()
-            active = asyncio.create_task(decide(stream, ocr, model, goal))
+            active_worker = (
+                WatchWorker(model, stream) if model and args.watch else model
+            )
+            active = asyncio.create_task(
+                decide(stream, ocr, active_worker, goal, prefix=args.prefix)
+            )
             signal = asyncio.create_task(interrupt.wait())
             try:
                 done, _ = await asyncio.wait(
@@ -135,5 +182,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--worker")
     p.add_argument("--ocr", default="./vision")
+    p.add_argument("--watch", action="store_true")
+    p.add_argument("--prefix", help="Require one line PREFIX LABEL in the screenshot")
     args = p.parse_args()
     asyncio.run(isolated(interactive, True))

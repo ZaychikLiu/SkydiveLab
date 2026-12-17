@@ -2,13 +2,14 @@
 
 import argparse, asyncio, json, shlex, random
 from runtime import Worker, isolated
-from realtime import decide
+from realtime import decide, WatchWorker
 from agent import DEMO
 
 
 async def run(page, stream):
     await page.set_content(DEMO)
     worker = await Worker().open(*shlex.split(args.worker))
+    backend = WatchWorker(worker, stream) if args.watch else worker
     ocr = await Worker().open(args.ocr)
     pump = asyncio.create_task(stream.pump(10))
     rng = random.Random(1218)
@@ -27,9 +28,17 @@ async def run(page, stream):
             class Observed:
                 async def ask(self, f, g):
                     sent.set()
-                    return await worker.ask(f, g)
+                    return await backend.ask(f, g)
 
-            task = asyncio.create_task(decide(stream, ocr, Observed(), goal))
+            task = asyncio.create_task(
+                decide(
+                    stream,
+                    ocr,
+                    Observed(),
+                    goal,
+                    prefix="Open" if args.check_heading else None,
+                )
+            )
             await asyncio.wait_for(sent.wait(), 4)
             await asyncio.sleep(0.15)
             if event == "moved":
@@ -68,5 +77,7 @@ if __name__ == "__main__":
     p.add_argument("--ocr", default="./vision")
     p.add_argument("--worker", required=True)
     p.add_argument("--n", type=int, default=9)
+    p.add_argument("--watch", action="store_true")
+    p.add_argument("--check-heading", action="store_true")
     args = p.parse_args()
     asyncio.run(isolated(run))

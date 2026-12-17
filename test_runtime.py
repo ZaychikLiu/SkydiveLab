@@ -81,3 +81,14 @@ class TestReplan(unittest.IsolatedAsyncioTestCase):
         result = await decide(stream, None, SimpleNamespace(ask=pending), "choose")
         self.assertEqual(result["events"], ["withdrawn"])
         stream.page.mouse.click.assert_not_awaited()
+
+    def test_instruction_conflict(self):
+        from realtime import instruction_matches
+
+        hits = [{"text": "Open Notes"}, {"text": "Drafts"}]
+        self.assertTrue(instruction_matches(hits, "Open", "Notes"))
+        self.assertFalse(instruction_matches(hits, "Open", "Drafts"))
+        self.assertFalse(
+            instruction_matches(hits + [{"text": "Open Drafts"}], "Open", "Notes")
+        )
+        self.assertFalse(instruction_matches([], "Open", "Notes"))

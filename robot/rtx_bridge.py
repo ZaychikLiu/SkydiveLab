@@ -106,8 +106,8 @@ def render(model, poses, cameras, expected, report):
                   mesh_instances=len(scene.mesh_bvh.mesh_gids),
                   visible_views=len(errors), center_errors_px=errors,
                   rgb_localization_errors_m=recovered,
-                  passed=bool(len(errors) >= len(expected) and max(errors) < 4
-                              and any(x is not None and x < .05 for x in recovered)))
+                  passed=bool(len(errors) == len(expected)*len(CAMERAS) and max(errors) < 4
+                              and all(x is not None and x < .05 for x in recovered)))
 
 
 def check(use_tpu):

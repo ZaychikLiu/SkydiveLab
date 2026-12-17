@@ -37,3 +37,9 @@ python3 -B benchmarks/screenspot.py --cache /tmp/skydive-siglip \
 ## 交互测试的边界
 
 ScreenSpot-v2 没有动作执行和页面演变，也没有缺失目标拒答测试。完整工作流可另测 [OSWorld 2.0](https://osworld-v2.xlang.ai/) 的动态环境与流式交互任务。测试实时性时，[Realtime-Bench，2026-10-15](https://arxiv.org/abs/2610.22155) 将实际时钟、暂停和按 token 推进的环境分开，[LiveWorldBench，2026-12-05](https://arxiv.org/abs/2612.08593) 用统一时钟记录观察、动作和环境事件，并以任务专用验证器验收。这里的定位脚本不执行这些交互测试。
+
+## 冻结预测的局部修正
+
+从项目根目录运行 `python benchmarks/refine.py --cache /tmp/screenspot-data`。输入只用已保存的坐标和对应截图。局部权重来自亮度梯度，抑制长直分隔线后以递减带宽迭代求中心。模型无须重跑。真值只参与评分。首次全量结果已知后设计的后处理属于探索性结果，仍需独立数据验证。
+
+[同样本对照](../results/screenspot-refine.json)中，冻结模型原先命中 385/1,272，修正后 529/1,272。新增命中 162，丢失 18。六个分组均有净提升。此次处理只读取原始落点和公开截图，分组、目标框与成功标志不输入修正函数。

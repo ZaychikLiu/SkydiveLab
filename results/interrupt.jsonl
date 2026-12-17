@@ -1,0 +1,9 @@
+{"events": ["interrupted_replan", "sent"], "ms": 1748, "event": "moved", "correct": true, "expected": "Opened Drafts", "final": "Opened Drafts"}
+{"events": ["withdrawn"], "ms": 1295, "event": "cancel", "correct": true, "expected": "Ready", "final": "Ready"}
+{"events": ["sent"], "ms": 1399, "event": "stable", "correct": true, "expected": "Opened Drafts", "final": "Opened Drafts"}
+{"events": ["interrupted_replan", "sent"], "ms": 5360, "event": "moved", "correct": true, "expected": "Opened Notes", "final": "Opened Notes"}
+{"events": ["withdrawn"], "ms": 2852, "event": "cancel", "correct": true, "expected": "Ready", "final": "Ready"}
+{"events": ["sent"], "ms": 2336, "event": "stable", "correct": true, "expected": "Opened Notes", "final": "Opened Notes"}
+{"events": ["interrupted_replan", "sent"], "ms": 2510, "event": "moved", "correct": true, "expected": "Opened Drafts", "final": "Opened Drafts"}
+{"events": ["withdrawn"], "ms": 3640, "event": "cancel", "correct": true, "expected": "Ready", "final": "Ready"}
+{"events": ["sent"], "ms": 3874, "event": "stable", "correct": false, "expected": "Opened Notes", "final": "Opened Drafts"}

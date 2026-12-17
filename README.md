@@ -83,3 +83,13 @@ Run `python realtime.py` from an interactive terminal. Type `click Archive`, `cl
 ## Falsifying fixed-coordinate compression
 
 [Wenhao Chai's reply](https://x.com/wenhaocha1/status/2133638322123944185) points to [Gated Residual Tokenization](https://arxiv.org/abs/2509.14199) and [OneVision-Encoder](https://arxiv.org/abs/2602.08683). Inspired by this distinction, `python motion_probe.py` builds two images with the same tile inventory, one shifted and one shuffled. The [offline predictions](results/motion.json) differ. Fixed-coordinate matching predicts zero savings for both, while a vertical search of one tile in either direction with no motion-vector charge predicts 66 versus 6. These are predictions for a future blinded measurement. Neither the existence nor the cost of provider-side motion compensation has been established.
+
+### What changed after the pilot
+
+The [full ScreenSpot-v2 pass](results/screenspot-full.json) hit **385/1,272 (30.27%)** on a TPU v4 host. The text subset was 309/718 and the icon subset 76/554. A generic prompt hit 47/1,272. The grid contained no point in 275 of the target boxes. The 48-row pilot is included in the full pass and must not be added to its denominator. The [protocol](benchmarks/README.md) describes this frozen retrieval baseline.
+
+For a live pixel change, `changing.py --watch` interrupts the worker instead of waiting for the obsolete answer. It passed [8/9](results/interrupt.jsonl) here. The failure was an unchanged instruction, where the model opened Drafts instead of Notes. Adding `--check-heading` checks an explicit user-specified form of the task against the heading read by OCR. That [repeat](results/heading.jsonl) passed 9/9, but it never exercised the conflict branch. The rejection path has a separate deterministic unit test. Do not infer a reliability gain from a single repeat. The interactive runner supports the same checks with `--watch` and `--prefix PREFIX`. Neither option is enabled by default.
+
+A [pixel-only refinement](results/screenspot-refine.json) of the frozen ScreenSpot points raised accuracy to **529/1,272 (41.59%)**. It gained 162 hits and lost 18. This is exploratory post-processing on the same dataset. The [TPU-RTX projection check](robot/rtx_tpu.json) separately recovered the simulated goal from 8 stereo pairs. It tests rendering and camera geometry, not a learned robot controller.
+
+In a [custom moving-goal experiment](robot/README.md#mid-episode-redirects), checking marker visibility and stereo consistency raised success from 11/50 to 48/50 on matched episodes. A separate seed yielded 49/50 with the checked controller. This uses CPU simulation and fixed cameras.

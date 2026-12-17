@@ -9,7 +9,6 @@ from dataclasses import dataclass
 
 import numpy as np
 from PIL import Image
-from playwright.async_api import async_playwright
 
 clock = time.monotonic
 
@@ -31,6 +30,7 @@ class Stream:
         self.latest = None
         self.seq = 0
         self.lock = asyncio.Lock()
+        self.updated = asyncio.Condition()
         self.epoch = 0
         self.stopped = asyncio.Event()
 
@@ -40,7 +40,19 @@ class Stream:
             data = await self.page.screenshot(timeout=3000)
             self.seq += 1
             self.latest = Frame(self.seq, start, data)
+            async with self.updated:
+                self.updated.notify_all()
             return self.latest
+
+    async def changed_since(self, frame):
+        async with self.updated:
+            await self.updated.wait_for(
+                lambda: (
+                    self.latest is not None
+                    and self.latest.seq > frame.seq
+                    and self.latest.png != frame.png
+                )
+            )
 
     async def pump(self, fps=30):
         while not self.stopped.is_set():
@@ -94,6 +106,7 @@ class Worker:
     """One JSON response per line. Stop the process on protocol loss."""
 
     async def open(self, *cmd):
+        self.command = cmd
         self.p = await asyncio.create_subprocess_exec(
             *cmd, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE
         )
@@ -126,6 +139,7 @@ class Worker:
 
 
 async def isolated(run, headed=False):
+    from playwright.async_api import async_playwright
     async with async_playwright() as p:
         browser = await p.chromium.launch(channel="chrome", headless=not headed)
         try:

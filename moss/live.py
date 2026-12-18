@@ -106,7 +106,7 @@ class Policy:
             parts.append(self.text(token))
         return parts, state, token
 
-    def finish(self, ctx, png, mode, shared=None):
+    def finish(self, ctx, png, mode, shared=None, *, partial=False):
         parts, state, token = ctx
         if mode == "restart":
             parts, state, token = self.start(png, mode, shared)
@@ -126,7 +126,9 @@ class Policy:
                 token = int(scores.argmax())
                 output.append(self.text(token))
         while len(output) < 6:
-            value = parse(output, mode in ("all", "latest") and prefix(parts))
+            value = parse(
+                output, partial or (mode in ("all", "latest") and prefix(parts))
+            )
             if value is not None:
                 return output, value
             if (

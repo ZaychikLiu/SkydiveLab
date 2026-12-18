@@ -120,6 +120,8 @@ The [checkpoint test](moss/README.md#device-results) now covers all 12 trained M
 
 [Live Chromium control on a TPU host](moss/LIVE.md) changes the screen after the model emits Click. Direct continuation recognized four of four STOP screens but reached only two of eight changed targets. A two-stage policy used continuation to veto clicks and a fresh decision to select a button. Reusing visual features and a cached prompt passed 32/32 additional cases with median reaction 241 ms and P95 2.10 seconds. All tasks share four calibrated button templates. The browser is offline, and the harness triggers the change at a known token boundary.
 
+[Three rapid redraws](moss/BURST.md) expose a repeated STOP failure. Skipping obsolete decode work reduced the median from 532 to 437 ms on one paired 16-case block. A separate four-frame replay tests a second STOP vote and resumption. These experiments stay inside an offline browser.
+
 [Browser-timed changes](moss/TIMED.md) use an independent page timer and verify actual click times. Overlapping inference with screenshot capture took 309 ms median and 2308 ms P95 over 48 paired cases. Explicit compositor frame control was slower. Both completed the same calibrated tasks, including all 12 stops. The long tail remains unresolved.
 
 [Closed-loop robot simulation](robot/README.md#closed-loop-tpu-rendering) now feeds TPU-rendered RGB back into a controller after host MuJoCo steps. On a custom moving-target reach test, continuous stereo and a three-camera fallback both reached 100/100. With one primary feed disabled from step six, the fallback reached 96/96 while fixed stereo failed all 96. The policy relies on known camera calibration and marker colors.

@@ -24,14 +24,7 @@ def percentile(x):
     return round(sorted(x)[ceil(0.95 * len(x)) - 1], 3)
 
 
-def analyze(record):
-    ticks = record["ticks"]
-    frames = record["frames"]
-    mode = record["mode"]
-    schedule = record["schedule"]
-    require(
-        len(ticks) == STEPS and len(schedule) == 4 and mode in MODES + LIMITS + ADAPT
-    )
+def validate_clock(ticks, frames):
     require(frames[0]["source"] == 0 and frames[-1]["used"] is None)
     incoming = {}
     for index, f in enumerate(frames):
@@ -67,6 +60,18 @@ def analyze(record):
             and start >= max(t * DT - 1e-6, previous)
         )
         previous = end
+    return incoming
+
+
+def analyze(record):
+    ticks = record["ticks"]
+    frames = record["frames"]
+    mode = record["mode"]
+    schedule = record["schedule"]
+    require(
+        len(ticks) == STEPS and len(schedule) == 4 and mode in MODES + LIMITS + ADAPT
+    )
+    incoming = validate_clock(ticks, frames)
     rows = []
     for k, (i, j, sw) in enumerate(schedule):
         require(0 <= i < 50 and 0 <= j < 50 and i != j and 6 <= sw < 14)

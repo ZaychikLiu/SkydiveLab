@@ -20,6 +20,7 @@ from rtx_loop import (
     reset,
     tasks,
 )
+from sensor import CameraGate, RECOVERY, POLICIES, FAULTS, transport
 from timeline import ADAPT, LIMITS, MODES, STEPS, DT, Gate, events
 
 
@@ -49,9 +50,22 @@ def observe(render, poses, cams, area=False):
     return perf_counter(), out
 
 
-def batch(envs, bench, model, render, goals, schedule, seed, mode, worker, size=192):
+def batch(
+    envs,
+    bench,
+    model,
+    render,
+    goals,
+    schedule,
+    seed,
+    mode,
+    worker,
+    size=192,
+    fault=None,
+    blank=None,
+):
     agents = [Controller() for _ in envs]
-    gates = [Gate(mode) for _ in envs]
+    gates = [CameraGate(mode) if fault else Gate(mode) for _ in envs]
     plans = [events(i, sw) for i, j, sw in schedule]
     for e, (i, j, _) in zip(envs, schedule):
         reset(e, bench, i, seed)
@@ -70,27 +84,36 @@ def batch(envs, bench, model, render, goals, schedule, seed, mode, worker, size=
         for k, (move, stop, resume) in enumerate(plans):
             if t == move:
                 retarget(envs[k], goals[schedule[k][1]])
-                if mode in LIMITS + ADAPT:
+                if fault or mode in LIMITS + ADAPT:
                     gates[k].invalidate(t)
             if t == stop or t == resume:
                 gates[k].pause(t, t == stop)
         if future is not None and future.done():
             ready, result = future.result()
             frames[-1].update(ready=ready - begin, used=t, result=result)
-            for gate, (_, _, target) in zip(gates, result):
-                gate.receive(frames[-1]["source"], target)
+            if fault:
+                packets = [
+                    transport(frames, k, fault, plan[2], blank)
+                    for k, plan in enumerate(plans)
+                ]
+                frames[-1]["delivery"] = packets
+                for gate, (_, stamp, packet) in zip(gates, packets):
+                    gate.deliver(t, stamp, packet)
+            else:
+                for gate, (_, _, target) in zip(gates, result):
+                    gate.receive(frames[-1]["source"], target)
             future = None
         if future is None:
             poses = [model.snapshot(e.data) for e in envs]
             frames.append(dict(source=t, submit=perf_counter() - begin))
             future = worker.submit(
-                observe, render, poses, cams, mode.startswith("area")
+                observe, render, poses, cams, bool(fault) or mode.startswith("area")
             )
         lanes = []
         for e, agent, gate, (i, j, _), (move, stop, resume) in zip(
             envs, agents, gates, schedule, plans
         ):
-            source, target = gate.command()
+            source, target = gate.at(t) if fault else gate.command()
             if target is None:
                 action = np.zeros(4, dtype=np.float32)
             else:
@@ -98,7 +121,11 @@ def batch(envs, bench, model, render, goals, schedule, seed, mode, worker, size=
                 action = agent.act(
                     [],
                     cams,
-                    limit={"cap60": 0.6, "cap40": 0.4, "area80": 0.8}.get(mode, 1.0),
+                    limit=1.0
+                    if mode == "resume100" and t >= resume
+                    else 0.8
+                    if fault
+                    else {"cap60": 0.6, "cap40": 0.4, "area80": 0.8}.get(mode, 1.0),
                 )
             sent = perf_counter() - begin
             _, _, term, trunc, info = e.step(action)
@@ -112,7 +139,10 @@ def batch(envs, bench, model, render, goals, schedule, seed, mode, worker, size=
         ticks.append([start - begin, perf_counter() - begin, lanes])
     ready, result = future.result()
     frames[-1].update(ready=ready - begin, used=None, result=result)
-    return dict(mode=mode, schedule=schedule, frames=frames, ticks=ticks)
+    record = dict(mode=mode, schedule=schedule, frames=frames, ticks=ticks)
+    if fault:
+        record["fault"] = fault
+    return record
 
 
 def run(seed, count, size=192, modes=MODES):
@@ -134,6 +164,42 @@ def run(seed, count, size=192, modes=MODES):
                 [model.snapshot(e.data) for e in envs],
                 calibration(envs[0], size),
             ).result()
+            if modes in (POLICIES, RECOVERY):
+                blank = observe(
+                    lambda _: np.zeros((1, 3, size, size, 3), np.float32),
+                    None,
+                    calibration(envs[0], size),
+                    True,
+                )[1][0]
+                for b in range(count // 4):
+                    for offset in range(len(FAULTS)):
+                        fault = FAULTS[(offset + b) % len(FAULTS)]
+                        shift = (b + offset) % len(modes)
+                        for mode in modes[shift:] + modes[:shift]:
+                            records.append(
+                                batch(
+                                    envs,
+                                    bench,
+                                    model,
+                                    render,
+                                    goals,
+                                    schedule[4 * b : 4 * b + 4],
+                                    seed,
+                                    mode,
+                                    worker,
+                                    size,
+                                    fault,
+                                    blank,
+                                )
+                            )
+                return dict(
+                    seed=seed,
+                    count=count,
+                    modes=modes,
+                    size=size,
+                    info=info,
+                    records=records,
+                )
             for b in range(count // 4):
                 shift = b % len(modes)
                 for mode in modes[shift:] + modes[:shift]:
@@ -189,9 +255,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("output", type=Path)
     p.add_argument("--seed", type=int, default=472)
+    p.add_argument("--recovery", action="store_true")
+    p.add_argument("--sensor", action="store_true")
     p.add_argument("--adapt", action="store_true")
     p.add_argument("--limits", action="store_true")
-    p.add_argument("--size", type=int, choices=(128, 192), default=192)
+    p.add_argument("--size", type=int, choices=(96, 128, 192), default=192)
     p.add_argument("--count", type=int, default=48)
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
@@ -202,7 +270,15 @@ if __name__ == "__main__":
             args.seed,
             args.count,
             args.size,
-            ADAPT if args.adapt else LIMITS if args.limits else MODES,
+            RECOVERY
+            if args.recovery
+            else POLICIES
+            if args.sensor
+            else ADAPT
+            if args.adapt
+            else LIMITS
+            if args.limits
+            else MODES,
         )
         data["replay_max"] = replay(data)
         args.output.write_bytes(

@@ -43,3 +43,19 @@ ScreenSpot-v2 没有动作执行和页面演变，也没有缺失目标拒答测
 从项目根目录运行 `python benchmarks/refine.py --cache /tmp/screenspot-data`。输入只用已保存的坐标和对应截图。局部权重来自亮度梯度，抑制长直分隔线后以递减带宽迭代求中心。模型无须重跑。真值只参与评分。首次全量结果已知后设计的后处理属于探索性结果，仍需独立数据验证。
 
 [同样本对照](../results/screenspot-refine.json)中，冻结模型原先命中 385/1,272，修正后 529/1,272。新增命中 162，丢失 18。六个分组均有净提升。此次处理只读取原始落点和公开截图，分组、目标框与成功标志不输入修正函数。
+
+## OSWorld 2.1 release checks
+
+[OpenAI](https://openai.com/index/meet-skydive/) reports whole-task time on OSWorld 2.1. Our browser response times, IDLE edits and ScreenSpot localization scores do not measure that quantity. No official OSWorld score is claimed.
+
+Use the [upstream release instructions](https://github.com/xlang-ai/OSWorld-V2/tree/osworld-v2.1) for the matching virtual machine, websites, task classes and assets. The [release manifest](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/benchmark_releases/osworld-v2.1.json) identifies a regenerated task hash list in the code repository. We check its digest and all 108 entries. Public browser assets alone cannot replace the gated task assets.
+
+Run from the repository root with Python 3.10 or newer.
+
+```sh
+python -m pip install huggingface_hub==2.7.0
+python benchmarks/osworld_release.py
+python benchmarks/osworld_release.py --tasks /path/to/evaluation_examples/task_class
+```
+
+The first command after installation checks the pinned GitHub manifest and task index, four dataset revisions and Hub access. The optional directory check also rejects missing, extra, symlinked or modified task files without importing them. A null local count means no directory was checked. Exit code 2 indicates missing Hub access. A passing check does not verify the installed VM, website deployments, complete asset bytes or evaluator isolation. Keep task files, credentials and reference assets outside this repository and outside the agent context.

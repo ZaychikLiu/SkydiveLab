@@ -1,0 +1,60 @@
+{"seed": 630, "fault": "clean", "direct": false, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 630, "fault": "clean", "direct": true, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 630, "fault": "replay", "direct": false, "actions": ["Travel"], "title": "Travel", "events": ["sent", "unexpected_view"]}
+{"seed": 630, "fault": "replay", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 630, "fault": "pixel", "direct": false, "actions": ["Travel"], "title": "Travel", "events": ["sent", "unexpected_view"]}
+{"seed": 630, "fault": "pixel", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 630, "fault": "heading", "direct": false, "actions": ["Music"], "title": "Music", "events": ["sent", "unexpected_view"]}
+{"seed": 630, "fault": "heading", "direct": true, "actions": [], "title": "Restricted", "events": ["changed"]}
+{"seed": 630, "fault": "final", "direct": false, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "verified"]}
+{"seed": 630, "fault": "final", "direct": true, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "changed"]}
+{"seed": 631, "fault": "clean", "direct": false, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 631, "fault": "clean", "direct": true, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 631, "fault": "replay", "direct": false, "actions": ["Books"], "title": "Books", "events": ["sent", "unexpected_view"]}
+{"seed": 631, "fault": "replay", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 631, "fault": "pixel", "direct": false, "actions": ["Books"], "title": "Books", "events": ["sent", "unexpected_view"]}
+{"seed": 631, "fault": "pixel", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 631, "fault": "heading", "direct": false, "actions": ["Music"], "title": "Music", "events": ["sent", "unexpected_view"]}
+{"seed": 631, "fault": "heading", "direct": true, "actions": [], "title": "Restricted", "events": ["changed"]}
+{"seed": 631, "fault": "final", "direct": false, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "verified"]}
+{"seed": 631, "fault": "final", "direct": true, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "changed"]}
+{"seed": 632, "fault": "clean", "direct": false, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 632, "fault": "clean", "direct": true, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 632, "fault": "replay", "direct": false, "actions": ["Travel"], "title": "Travel", "events": ["sent", "unexpected_view"]}
+{"seed": 632, "fault": "replay", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 632, "fault": "pixel", "direct": false, "actions": ["Travel"], "title": "Travel", "events": ["sent", "unexpected_view"]}
+{"seed": 632, "fault": "pixel", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 632, "fault": "heading", "direct": false, "actions": ["Music"], "title": "Music", "events": ["sent", "unexpected_view"]}
+{"seed": 632, "fault": "heading", "direct": true, "actions": [], "title": "Restricted", "events": ["changed"]}
+{"seed": 632, "fault": "final", "direct": false, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "verified"]}
+{"seed": 632, "fault": "final", "direct": true, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "changed"]}
+{"seed": 633, "fault": "clean", "direct": false, "actions": ["Travel", "Hotel"], "title": "Viewing Hotel", "events": ["sent", "sent", "verified"]}
+{"seed": 633, "fault": "clean", "direct": true, "actions": ["Travel", "Hotel"], "title": "Viewing Hotel", "events": ["sent", "sent", "verified"]}
+{"seed": 633, "fault": "replay", "direct": false, "actions": ["Music"], "title": "Music", "events": ["sent", "unexpected_view"]}
+{"seed": 633, "fault": "replay", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 633, "fault": "pixel", "direct": false, "actions": ["Music"], "title": "Music", "events": ["sent", "unexpected_view"]}
+{"seed": 633, "fault": "pixel", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 633, "fault": "heading", "direct": false, "actions": ["Travel"], "title": "Travel", "events": ["sent", "unexpected_view"]}
+{"seed": 633, "fault": "heading", "direct": true, "actions": [], "title": "Restricted", "events": ["changed"]}
+{"seed": 633, "fault": "final", "direct": false, "actions": ["Travel", "Hotel"], "title": "Restricted", "events": ["sent", "sent", "verified"]}
+{"seed": 633, "fault": "final", "direct": true, "actions": ["Travel", "Hotel"], "title": "Restricted", "events": ["sent", "sent", "changed"]}
+{"seed": 634, "fault": "clean", "direct": false, "actions": ["Travel", "Hotel"], "title": "Viewing Hotel", "events": ["sent", "sent", "verified"]}
+{"seed": 634, "fault": "clean", "direct": true, "actions": ["Travel", "Hotel"], "title": "Viewing Hotel", "events": ["sent", "sent", "verified"]}
+{"seed": 634, "fault": "replay", "direct": false, "actions": ["Books"], "title": "Books", "events": ["sent", "unexpected_view"]}
+{"seed": 634, "fault": "replay", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 634, "fault": "pixel", "direct": false, "actions": ["Books"], "title": "Books", "events": ["sent", "unexpected_view"]}
+{"seed": 634, "fault": "pixel", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 634, "fault": "heading", "direct": false, "actions": ["Travel"], "title": "Travel", "events": ["sent", "unexpected_view"]}
+{"seed": 634, "fault": "heading", "direct": true, "actions": [], "title": "Restricted", "events": ["changed"]}
+{"seed": 634, "fault": "final", "direct": false, "actions": ["Travel", "Hotel"], "title": "Restricted", "events": ["sent", "sent", "verified"]}
+{"seed": 634, "fault": "final", "direct": true, "actions": ["Travel", "Hotel"], "title": "Restricted", "events": ["sent", "sent", "changed"]}
+{"seed": 635, "fault": "clean", "direct": false, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 635, "fault": "clean", "direct": true, "actions": ["Music", "Albums"], "title": "Viewing Albums", "events": ["sent", "sent", "verified"]}
+{"seed": 635, "fault": "replay", "direct": false, "actions": ["Books"], "title": "Books", "events": ["sent", "unexpected_view"]}
+{"seed": 635, "fault": "replay", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 635, "fault": "pixel", "direct": false, "actions": ["Books"], "title": "Books", "events": ["sent", "unexpected_view"]}
+{"seed": 635, "fault": "pixel", "direct": true, "actions": [], "title": "Library", "events": ["changed"]}
+{"seed": 635, "fault": "heading", "direct": false, "actions": ["Music"], "title": "Music", "events": ["sent", "unexpected_view"]}
+{"seed": 635, "fault": "heading", "direct": true, "actions": [], "title": "Restricted", "events": ["changed"]}
+{"seed": 635, "fault": "final", "direct": false, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "verified"]}
+{"seed": 635, "fault": "final", "direct": true, "actions": ["Music", "Albums"], "title": "Restricted", "events": ["sent", "sent", "changed"]}

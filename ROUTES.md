@@ -12,7 +12,7 @@ swiftc -O Library.swift -o Library
 python library_demo.py --route --native ./Library
 ```
 
-At the terminal enter `I want to travel by train.` Use `stop` to withdraw an unfinished goal and `quit` to exit. Another line replaces the goal. Restart for a new session after reaching a leaf. Omit `--native ./Library` for Chrome. The visible native smoke test opened Travel and Rail with one request in 2.48 seconds. A separate Chrome smoke test took 3.08 seconds. Each is a single observation.
+At the terminal enter `I want to travel by train.` Use `stop` to withdraw an unfinished goal and `quit` to exit. Another line replaces the goal. The item screen now has Back. A new route may return to Library and open another item in the same session. See [spoken corrections](REDIRECT.md). Omit `--native ./Library` for Chrome. The visible native smoke test opened Travel and Rail with one request in 2.48 seconds. A separate Chrome smoke test took 3.08 seconds. Each is a single observation.
 
 The [AppKit fixture](Library.swift) makes a two-column grid with native buttons. It renders its own content view to a PNG. [Python](native.py) converts screenshot coordinates to normalized coordinates. The helper hit-tests the point and calls performClick on the button there. This does not inject system-wide mouse events and cannot control arbitrary applications. External occlusion is invisible in a view capture. Chrome uses a different layout and records trusted DOM clicks. Both fixtures share the same directory and the same upper heading band. An early native capture had transparent background and produced empty OCR. Drawing an opaque white background restored text recognition.
 

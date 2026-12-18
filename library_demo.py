@@ -36,7 +36,15 @@ async def run(page, stream):
                 backend.trace.clear()
                 begin = clock()
                 events = await navigate(
-                    stream, ocr, backend, line, MENU, items, epoch, checker=checker
+                    stream,
+                    ocr,
+                    backend,
+                    line,
+                    MENU,
+                    items,
+                    epoch,
+                    checker=checker,
+                    settle=0.16 if args.speech else 0.0,
                 )
                 # The screen confirms the model's selected item, not the user's intent.
                 if events[-1:] == ["verified"]:

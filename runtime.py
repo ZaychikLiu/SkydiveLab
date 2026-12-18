@@ -29,8 +29,11 @@ class Frame:
 
 
 class Stream:
+    drain_dispatch = True
+
     def __init__(self, page):
         self.page = page
+        self.observer = None
         self.latest = None
         self.seq = 0
         self.lock = asyncio.Lock()
@@ -39,9 +42,18 @@ class Stream:
         self.stopped = asyncio.Event()
 
     async def grab(self):
+        return await self._capture(self.observer or self.page)
+
+    async def confirm(self):
+        # A cached or remote observation must not also authorize its own click.
+        if self.observer is not None:
+            return await self._capture(self.page)
+        return await self.grab()
+
+    async def _capture(self, reader):
         async with self.lock:
             start = clock()
-            data = await self.page.screenshot(timeout=3000)
+            data = await reader.screenshot(timeout=3000)
             self.seq += 1
             previous = self.latest
             revision = (
@@ -82,14 +94,15 @@ class Stream:
             current = self.latest
             if (
                 whole
+                or self.observer is not None
                 or current is None
                 or current.started <= frame.started
                 or clock() - current.started > 0.06
             ):
-                current = await self.grab()
+                current = await self.confirm()
             if current.image.size != (w, h):
                 return "resize"
-            if whole and frame.differs(current):
+            if (whole or self.observer is not None) and frame.differs(current):
                 return "changed"
             area = (max(0, x - 70), max(0, y - 28), min(w, x + 70), min(h, y + 28))
             if frame.image.crop(area).tobytes() != current.image.crop(area).tobytes():
@@ -98,7 +111,35 @@ class Stream:
             return "expired"
         if self.stopped.is_set() or self.epoch != epoch:
             return "stopped"
-        return await self.dispatch(frame, x, y)
+        if not self.drain_dispatch:
+            return await self.dispatch(frame, x, y)
+        started = False
+
+        async def send():
+            nonlocal started
+            if self.stopped.is_set() or self.epoch != epoch:
+                return "stopped"
+            if clock() - frame.started > ttl:
+                return "expired"
+            started = True
+            return await self.dispatch(frame, x, y)
+
+        # An in-flight browser click may already have changed the page. Drain
+        # its receipt before the next planner can reuse this tab.
+        pending = asyncio.create_task(send())
+        try:
+            return await asyncio.shield(pending)
+        except asyncio.CancelledError:
+            if not started:
+                pending.cancel()
+            try:
+                await asyncio.wait_for(pending, 3)
+            except asyncio.CancelledError:
+                if started:
+                    self.stop()
+            except Exception:
+                self.stop()
+            raise
 
     async def dispatch(self, frame, x, y):
         await self.page.mouse.click(x, y)

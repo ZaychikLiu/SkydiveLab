@@ -11,7 +11,7 @@ python -m pip install aiohttp==3.13.5
 python library_demo.py --model deepseek-v4.1-flash
 ```
 
-At the prompt enter `Flights | Navigate to Flights inside Travel.` The left field specifies the expected completion line after the word Viewing. Only the right field goes to the model. While the folder is open enter `History | Navigate to History inside Books. Use Back if in the wrong folder.` You can also enter `stop` or `quit`. The leaf page has no further controls. Restart the demo for another session. Escape ends the session. The headless terminal smoke test with Hotel returned two dispatched clicks and a verified completion in 6.08 seconds.
+At the prompt enter `Flights | Navigate to Flights inside Travel.` The left field specifies the expected completion line after the word Viewing. Only the right field goes to the model. While the folder is open enter `History | Navigate to History inside Books. Use Back if in the wrong folder.` You can also enter `stop` or `quit`. The current demo adds Back on item pages. Use [route mode](ROUTES.md) for new goals after completion. Escape ends the session. The headless terminal smoke test with Hotel returned two dispatched clicks and a verified completion in 6.08 seconds.
 
 The [controller](workflow.py) sends a new screenshot for each decision, checks the proposed label against a fixed list of navigation controls, resolves it with local OCR and verifies the sampled page again. An exact OCR line confirms the end state. Each goal allows at most five clicks. A repeated screenshot normally stops the attempt. The caller can permit one repeat of the same folder choice after a different view has been observed. This exception is for reversible navigation.
 

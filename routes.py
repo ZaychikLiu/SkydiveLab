@@ -44,7 +44,17 @@ async def observe(model, stream, frame, goal, instruction):
 
 
 async def navigate(
-    stream, ocr, model, goal, folders, items, epoch, *, plan=True, checker=None
+    stream,
+    ocr,
+    model,
+    goal,
+    folders,
+    items,
+    epoch,
+    *,
+    plan=True,
+    checker=None,
+    settle=0.0,
 ):
     """Specific contract for the reversible Library demo. No ground truth target input."""
     if epoch != stream.epoch or stream.stopped.is_set():
@@ -54,7 +64,17 @@ async def navigate(
         review = asyncio.create_task(asyncio.to_thread(checker.inspect, goal))
     try:
         return await _navigate(
-            stream, ocr, model, goal, folders, items, epoch, plan, checker, review
+            stream,
+            ocr,
+            model,
+            goal,
+            folders,
+            items,
+            epoch,
+            plan,
+            checker,
+            review,
+            settle,
         )
     finally:
         if review is not None:
@@ -63,7 +83,7 @@ async def navigate(
 
 
 async def _navigate(
-    stream, ocr, model, goal, folders, items, epoch, plan, checker, review
+    stream, ocr, model, goal, folders, items, epoch, plan, checker, review, settle
 ):
     folders, items = set(folders), set(items)
     allowed = folders | items | {"Back"}
@@ -101,7 +121,7 @@ async def _navigate(
         if not screen or (expected and screen != expected):
             return events + ["unexpected_view"]
         if screen.startswith("Viewing ") and expected == screen and not path:
-            current = await stream.grab()
+            current = await stream.confirm()
             if (
                 current.differs(frame)
                 or epoch != stream.epoch
@@ -109,10 +129,14 @@ async def _navigate(
             ):
                 return events + ["changed"]
             return events + ["verified"]
-        if screen not in folders | {"Library"} or len(events) >= 3:
+        leaf = plan and not events and screen in {"Viewing " + v for v in items}
+        if (not leaf and screen not in folders | {"Library"}) or len(events) >= 3:
             return events + ["outside_scope"]
         if not path:
-            out = await observe(model, stream, frame, goal, instruction)
+            prompt = instruction
+            if leaf:
+                prompt += " This is an item page. Back returns directly to Library. To open an item use Back > folder > item, even when reopening it."
+            out = await observe(model, stream, frame, goal, prompt)
             if out.get("invalidated"):
                 return events + ["changed"]
             if out.get("status", 200) != 200:
@@ -120,6 +144,8 @@ async def _navigate(
             path = parse_path(out.get("label"), allowed, 3 - len(events) if plan else 1)
             if not path:
                 return events + ["abstained"]
+            if leaf and (len(path) != 3 or path[0] != "Back" or path[1] not in folders):
+                return events + ["invalid_route"]
             if plan and (path[-1] not in items or any(v in items for v in path[:-1])):
                 return events + ["invalid_route"]
             if checker is not None:
@@ -164,4 +190,6 @@ async def _navigate(
         events.append(status)
         if status != "sent":
             return events
+        if settle and label in folders and path:
+            await asyncio.sleep(settle)
     return events + ["limit"]

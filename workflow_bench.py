@@ -20,7 +20,7 @@ const title=document.querySelector('h1'), panel=document.querySelector('section'
 function draw(folder,item){
 title.textContent=item?'Viewing '+item:folder||'Library';
 panel.replaceChildren();
-const labels=item?[]:folder?[...menu[folder],'Back']:Object.keys(menu);
+const labels=item?['Back']:folder?[...menu[folder],'Back']:Object.keys(menu);
 for(const label of labels){
  const b=document.createElement('button'); b.textContent=label;
  b.onclick=()=>label==='Back'?draw():folder?draw(folder,label):draw(label);

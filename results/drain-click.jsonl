@@ -1,0 +1,12 @@
+{"index": 0, "drain": false, "actions": ["Travel"], "receipts": []}
+{"index": 0, "drain": true, "actions": ["Travel"], "receipts": ["sent"]}
+{"index": 1, "drain": false, "actions": ["Travel"], "receipts": []}
+{"index": 1, "drain": true, "actions": ["Travel"], "receipts": ["sent"]}
+{"index": 2, "drain": false, "actions": ["Travel"], "receipts": []}
+{"index": 2, "drain": true, "actions": ["Travel"], "receipts": ["sent"]}
+{"index": 3, "drain": false, "actions": ["Travel"], "receipts": []}
+{"index": 3, "drain": true, "actions": ["Travel"], "receipts": ["sent"]}
+{"index": 4, "drain": false, "actions": ["Travel"], "receipts": []}
+{"index": 4, "drain": true, "actions": ["Travel"], "receipts": ["sent"]}
+{"index": 5, "drain": false, "actions": ["Travel"], "receipts": []}
+{"index": 5, "drain": true, "actions": ["Travel"], "receipts": ["sent"]}

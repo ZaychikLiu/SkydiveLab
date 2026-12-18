@@ -61,6 +61,9 @@ class AppKit:
 
 
 class NativeStream(Stream):
+    # AppKit.send owns cancellation around its pipe write.
+    drain_dispatch = False
+
     async def dispatch(self, frame, x, y):
         # Stream.commit verifies its epoch immediately before calling dispatch.
         epoch = self.epoch

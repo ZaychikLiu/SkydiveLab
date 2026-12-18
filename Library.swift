@@ -60,7 +60,7 @@ final class Library: NSObject {
       folder = name
       draw(name, (menu[name] ?? []) + ["Back"])
     } else {
-      draw("Viewing " + name, [])
+      draw("Viewing " + name, ["Back"])
     }
   }
 

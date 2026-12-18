@@ -122,3 +122,58 @@ class Paths(unittest.IsolatedAsyncioTestCase):
             )
             checker.inspect = lambda goal: dict(choice="Rail", reason="match")
             self.assertEqual((await self.simulate(checker=checker))[1], 2)
+
+    async def test_reopen_only_from_known_item(self):
+        for name, buttons, label, expected in (
+            ("Viewing Rail", ["Back"], "Back > Travel > Rail", "verified"),
+            ("Viewing Unknown", ["Back"], "Back > Travel > Rail", "outside_scope"),
+            ("Viewing Rail", [], "Back > Travel > Rail", "missing_or_ambiguous"),
+            (
+                "Viewing Rail",
+                ["Back", "Back"],
+                "Back > Travel > Rail",
+                "missing_or_ambiguous",
+            ),
+            ("Viewing Rail", ["Back"], "Back > Rail", "invalid_route"),
+            ("Viewing Rail", ["Back"], "Travel > Rail", "invalid_route"),
+            ("Viewing Rail", ["Back"], "NONE", "abstained"),
+        ):
+            with self.subTest(name=name, label=label, buttons=buttons):
+                clicks = []
+                stream = Stream(
+                    SimpleNamespace(
+                        mouse=SimpleNamespace(
+                            click=AsyncMock(side_effect=lambda x, y: clicks.append(x))
+                        )
+                    )
+                )
+                images = [
+                    shot(i + 1, c)
+                    for i, c in enumerate(["red", "green", "blue", "purple"])
+                ]
+
+                async def grab():
+                    return images[len(clicks)]
+
+                stream.grab = grab
+
+                async def read(frame):
+                    title, controls = [
+                        (name, buttons),
+                        ("Library", ["Travel"]),
+                        ("Travel", ["Rail"]),
+                        ("Viewing Rail", ["Back"]),
+                    ][frame.seq - 1]
+                    return [hit(title, 0.1)] + [hit(k, 0.5) for k in controls]
+
+                events = await navigate(
+                    stream,
+                    SimpleNamespace(ask=read),
+                    SimpleNamespace(ask=AsyncMock(return_value={"label": label})),
+                    "train journeys",
+                    {"Travel"},
+                    {"Rail"},
+                    0,
+                )
+                self.assertEqual(events[-1], expected)
+                self.assertEqual(len(clicks), 3 if expected == "verified" else 0)

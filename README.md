@@ -2,6 +2,8 @@
 
 An independent experiment in interruptible computer use. The first release controls a disposable, offline Chromium page. A visual worker proposes **what** to click. Local OCR resolves **where**. A fresh pixel check can veto an old coordinate before dispatch.
 
+[Spoken corrections](REDIRECT.md) continue from an open folder or finished item. A separate browser experiment checks repeated screenshots against the live page.
+
 [Speech interruption](SPEECH.md) compares cancelling at sound detection with waiting for the transcript in 32 paired-policy runs.
 
 [OpenAI's Skydive](https://openai.com/index/meet-skydive/) motivates this work. This project has no affiliation with OpenAI. It does not reproduce a proprietary model, control the host desktop or claim latency parity. There are three separate questions here.

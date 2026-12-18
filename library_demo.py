@@ -70,11 +70,21 @@ async def run(page, stream):
             route=args.route,
             native=args.native,
         )
-        await interactive(page, stream, planner=planner, config=cfg)
+        source = None
+        if args.speech:
+            from speech import listen
+
+            async def source(commands):
+                await listen(commands, args.speech)
+
+        await interactive(page, stream, planner=planner, config=cfg, source=source)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--speech", help="Paced mono PCM16 16k WAV, or - for a live raw pipe"
+    )
     parser.add_argument("--model", default="deepseek-v4.1-flash")
     parser.add_argument("--ocr", default="./vision")
     parser.add_argument(
@@ -90,6 +100,8 @@ if __name__ == "__main__":
         "--review", help="Second OpenCode model to independently check the current goal"
     )
     args = parser.parse_args()
+    if args.speech and not args.route:
+        parser.error("--speech requires --route")
     if args.review and (not args.route or args.semantic or args.review == args.model):
         parser.error("--review requires --route, a distinct model and no --semantic")
     if args.semantic and not args.route:

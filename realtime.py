@@ -124,12 +124,21 @@ class CommandInput:
         self.stream = stream
         self.queue = asyncio.Queue(maxsize=1)
         self.interrupt = asyncio.Event()
+        self.busy = False
+        self.idle = asyncio.Event()
+        self.idle.set()
         self.pending = b""
 
     def clear(self):
         self.interrupt.set()
         if self.queue.full():
             self.queue.get_nowait()
+            if not self.busy:
+                self.idle.set()
+
+    def withdraw(self):
+        self.stream.epoch += 1
+        self.clear()
 
     def eof(self):
         self.clear()
@@ -151,15 +160,19 @@ class CommandInput:
                 return self.eof()
             if line.lower() == "quit":
                 return self.eof()
-            self.stream.epoch += 1
-            self.clear()
+            self.withdraw()
             if line.lower() not in ("stop", ""):
-                self.queue.put_nowait((self.stream.epoch, line))
+                self.publish(line)
         if len(self.pending) > 8192:
             self.eof()
 
+    def publish(self, line):
+        if not self.stream.stopped.is_set():
+            self.idle.clear()
+            self.queue.put_nowait((self.stream.epoch, line))
 
-async def interactive(page, stream, *, planner=None, config=None):
+
+async def interactive(page, stream, *, planner=None, config=None, source=None):
     args = config if config is not None else globals()["args"]
     from agent import DEMO
 
@@ -192,7 +205,11 @@ async def interactive(page, stream, *, planner=None, config=None):
     async def consume():
         nonlocal ocr, model
         while not stream.stopped.is_set():
+            commands.busy = False
+            if queue.empty():
+                commands.idle.set()
             epoch, goal = await queue.get()
+            commands.busy = True
             interrupt.clear()
             active_worker = (
                 WatchWorker(model, stream) if model and args.watch else model
@@ -224,11 +241,21 @@ async def interactive(page, stream, *, planner=None, config=None):
                 model = await Worker().open(*shlex.split(args.worker))
             print('{"events":["interrupted"]}', flush=True)
 
-    loop.add_reader(sys.stdin, receive)
+    async def drive():
+        await source(commands)
+        await commands.idle.wait()
+
+    if source is None:
+        loop.add_reader(sys.stdin, receive)
     consumer = asyncio.create_task(consume())
     stopped = asyncio.create_task(stream.stopped.wait())
+    tasks = [consumer, stopped, pump]
+    if source is not None:
+        tasks.append(asyncio.create_task(drive()))
     print(
-        "Ready. Describe what to find, or enter stop or quit."
+        "Ready. Playing speech input."
+        if source is not None
+        else "Ready. Describe what to find, or enter stop or quit."
         if getattr(args, "route", False)
         else "Ready. Enter ITEM | GOAL, stop, or quit."
         if planner
@@ -236,17 +263,16 @@ async def interactive(page, stream, *, planner=None, config=None):
         flush=True,
     )
     try:
-        done, _ = await asyncio.wait(
-            [consumer, stopped, pump], return_when=asyncio.FIRST_COMPLETED
-        )
+        done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
         for task in done:
             task.result()
     finally:
-        loop.remove_reader(sys.stdin)
+        if source is None:
+            loop.remove_reader(sys.stdin)
         stream.stop()
-        for t in [consumer, stopped, pump]:
+        for t in tasks:
             t.cancel()
-        await asyncio.gather(consumer, stopped, pump, return_exceptions=True)
+        await asyncio.gather(*tasks, return_exceptions=True)
         await ocr.close()
         if model:
             await model.close()

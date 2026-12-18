@@ -88,3 +88,80 @@ class TestPaired(unittest.TestCase):
         rows[0]["camera_sha256"] = rows[1]["camera_sha256"]
         with self.assertRaises(ValueError):
             audit(rows, *RUNS["focus8k"])
+
+    def test_column_totals(self):
+        from score_views import check_columns
+
+        o = dict(
+            failed_pixels=3,
+            top_columns=[[4, 2], [5, 1]],
+            examples=[[1, 4], [1, 5], [2, 4]],
+        )
+        check_columns(o, 6, 3)
+        for cols in (
+            [[4, 2]],
+            [[4, 2], [4, 1]],
+            [[5, 1], [4, 2]],
+            [[5, 2], [4, 1]],
+            [[6, 3]],
+            [[4, 0]],
+            [[4, 3], [5, 1]],
+        ):
+            with self.assertRaises(ValueError):
+                check_columns(dict(o, top_columns=cols), 6, 3)
+
+    def test_metadata(self):
+        for k, v in (
+            ("jax", "other"),
+            ("numpy", "other"),
+            ("local_devices", 0),
+            ("returncode", 1),
+        ):
+            rows = self.load()
+            rows[0]["stages"][0][k] = v
+            with self.assertRaises(ValueError):
+                audit(rows, False)
+
+    def test_column_prediction(self):
+        from score_views import RUNS
+        from test_compensated import collapsed_edges
+
+        folder = Path(__file__).parent
+        old, control, comp = [
+            json.loads((folder / (k + ".json")).read_text())
+            for k in ("focus8k", "ctrl8k", "comp8k")
+        ]
+        for a, b in zip(old, control):
+            for k, d in a["stages"][0]["conditions"].items():
+                self.assertEqual(d["sha256"], b["stages"][0]["conditions"][k]["sha256"])
+        audit(control, *RUNS["ctrl8k"])
+        o = control[1]["stages"][0]["conditions"]["low"]["oracle"]
+        predicted = sorted(
+            [[j, n] for j, _, n, _, _ in collapsed_edges()], key=lambda p: -p[1]
+        )
+        self.assertEqual(o["top_columns"], predicted + [[1759, 1]])
+        result = audit(comp, *RUNS["comp8k"])
+        self.assertEqual(
+            [result[v][0]["errors"] for v in ("high", "low", "edge")], [0, 0, 21]
+        )
+        self.assertTrue(
+            all(x["residual"] == 0 for pair in result.values() for x in pair)
+        )
+        o["top_columns"][0][1] -= 1
+        with self.assertRaises(ValueError):
+            audit(control, *RUNS["ctrl8k"])
+
+    def test_oblique_stress(self):
+        from score_views import RUNS
+
+        rows = json.loads((Path(__file__).parent / "compwide.json").read_text())
+        result = audit(rows, *RUNS["compwide"])
+        self.assertEqual(
+            [[v["errors"] for v in result[k]] for k in ("tilt", "rise", "wide")],
+            [[0, 0], [31, 0], [2, 1]],
+        )
+        self.assertTrue(
+            all(v["residual"] == 0 for pair in result.values() for v in pair)
+        )
+        with self.assertRaises(ValueError):
+            audit(rows, *RUNS["comp8k"])

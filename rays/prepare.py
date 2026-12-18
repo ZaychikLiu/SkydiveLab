@@ -31,6 +31,24 @@ def prepare(upstream, work, variant="base"):
         "combined": ["edges", "relative", "axis_tiles"],
         "slopes": ["edges", "relative", "axis_tiles", "slopes"],
         "focus": ["edges", "relative", "axis_tiles", "slopes", "focus"],
+        "control": ["edges", "relative", "axis_tiles", "slopes", "focus", "columns"],
+        "compensated": [
+            "edges",
+            "relative",
+            "axis_tiles",
+            "slopes",
+            "focus",
+            "compensated",
+            "columns",
+        ],
+        "intercept": [
+            "edges",
+            "relative",
+            "axis_tiles",
+            "slopes",
+            "focus",
+            "intercept",
+        ],
     }[variant]:
         subprocess.run(
             [sys.executable, "-B", here / (extra + ".py"), "variant"],
@@ -46,7 +64,18 @@ if __name__ == "__main__":
     p.add_argument("work", type=Path)
     p.add_argument(
         "--variant",
-        choices=("base", "edges", "tiled", "relative", "combined", "slopes", "focus"),
+        choices=(
+            "base",
+            "edges",
+            "tiled",
+            "relative",
+            "combined",
+            "slopes",
+            "focus",
+            "control",
+            "compensated",
+            "intercept",
+        ),
         default="base",
     )
     a = p.parse_args()

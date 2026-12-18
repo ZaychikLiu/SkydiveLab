@@ -24,7 +24,33 @@ ALT = (
     "de07e7197fd51f64002b6b9624779eb2f883819e4a7f422b927f06bd4338b88d",
     "157ad225248bf4a0d4bdda6d5001f0a0d7e0e6b8efc32edfd11a534052e733db",
 )
+INTERCEPT = "c40d2cabbd8b375a4a4b01f9b2d28fe6d9350493bde0c028561a590149641af9"
+COMPENSATED = "17c3610c99416892d3d18aec09be35440a2b0fed0afd58f93107ec99bcc79ba2"
+CONTROL_CAM = (
+    "c4af270f3bd1e0b8ee1e3ab2600dfb2e73b5855035b59c3455e6648935d8df5d",
+    "f491801b7a1c35f43ec87537513b3961136c9ba367d909903dcf0e61667a4120",
+)
+COMP_CAM = (
+    "697d701ca3a0c1d6c24618f8ebb485826ec1acbac23e31253053ad479bb3fb35",
+    "4251d06827a22888b298fd5eb3b3a73fde1bfeaa327e13d41d7e38a20e4a07d3",
+)
+WIDE_CAM = (
+    "aa7f90da4ee874f4d578d3e691196834da77ef9f300794841fca8dfbd2eef342",
+    "94b29a8a9a6f1b106dca22e73ace7b7ad536bb0a212fb4eb5ac657fd4896c044",
+)
 RUNS = {
+    "ctrl8k": (True, SLOPES, False, CONTROL_CAM),
+    "comp8k": (True, COMPENSATED, False, COMP_CAM),
+    "compwide": (True, COMPENSATED, False, WIDE_CAM, True),
+    "int8kb": (
+        True,
+        INTERCEPT,
+        False,
+        (
+            "460cf4a1a114f5fa3c5436335d3d0521f965f10ec4866900a8bccf42c2180535",
+            "3efa32835e542e2855f3918d199a2a2e659ce0282363d6fe991077d9dae7b792",
+        ),
+    ),
     "focus8k": (True, SLOPES, False, FOCUS),
     "focusalt": (True, SLOPES, True, ALT),
     "mix4k": (False, COMBINED, False),
@@ -39,7 +65,44 @@ RUNS = {
 }
 
 
-def audit(rows, large, pin=PIN, fresh=False, cameras=None):
+def check_columns(o, width, height):
+    columns = o["top_columns"]
+    n = o["failed_pixels"]
+    require(type(columns) is list and len(columns) <= 8)
+    require(
+        all(
+            type(j) is int and 0 <= j < width and type(v) is int and 0 < v <= height
+            for j, v in columns
+        )
+    )
+    require(columns == sorted(columns, key=lambda x: (-x[1], x[0])))
+    require(len(set(j for j, v in columns)) == len(columns))
+    total = sum(v for j, v in columns)
+    require(
+        total <= n
+        and (
+            total == n
+            or (len(columns) == 8 and n - total <= (width - 8) * columns[-1][1])
+        )
+    )
+    examples = o["examples"]
+    require(len(examples) == min(n, 8))
+    require(
+        examples == sorted(examples)
+        and len({tuple(x) for x in examples}) == len(examples)
+    )
+    require(
+        all(
+            type(i) is int and type(j) is int and 0 <= i < height and 0 <= j < width
+            for i, j in examples
+        )
+    )
+    for j in {x[1] for x in examples}:
+        limit = dict(columns).get(j, columns[-1][1] if total < n else 0)
+        require(sum(x[1] == j for x in examples) <= limit)
+
+
+def audit(rows, large, pin=PIN, fresh=False, cameras=None, stress=False):
     if cameras is not None:
         require(tuple(r.get("camera_sha256") for r in rows) == cameras)
     order = ["view", "near", "near_validation", "view_validation"]
@@ -53,7 +116,13 @@ def audit(rows, large, pin=PIN, fresh=False, cameras=None):
         require(
             stage["adapter_sha256"] == pin
             and stage["devices_used"] == 4
-            and stage["device_kind"].startswith("TPU")
+            and stage["device_kind"].startswith("TPU ")
+            and stage["jax"] == "0.10.2"
+            and stage["numpy"] == "2.5.5"
+            and stage["local_devices"] >= 4
+            and report["devices_requested"] == 4
+            and type(report["ok"]) is bool
+            and stage["returncode"] == (0 if report["ok"] else 1)
         )
         require(
             (
@@ -71,7 +140,13 @@ def audit(rows, large, pin=PIN, fresh=False, cameras=None):
         require(
             set(views)
             == (
-                ({"south", "north", "rim"} if fresh else {"high", "low", "edge"})
+                (
+                    {"tilt", "rise", "wide"}
+                    if stress
+                    else {"south", "north", "rim"}
+                    if fresh
+                    else {"high", "low", "edge"}
+                )
                 if name.endswith("validation")
                 else {"left", "right", "steep"}
             )
@@ -118,6 +193,14 @@ def audit(rows, large, pin=PIN, fresh=False, cameras=None):
                 0 <= o["direction_max_error"] < 1e-6
                 and (n <= pixels // 10000) == o["ok"]
             )
+            if cameras in (CONTROL_CAM, COMP_CAM, WIDE_CAM):
+                check_columns(o, stage["width"], stage["height"])
+            require(
+                type(o["ok"]) is bool
+                and math.isfinite(o["max_depth_error"])
+                and o["max_depth_error"] >= 0
+            )
+            require((o["max_depth_error"] > 2e-4) == (o["depth_errors"] > 0))
             passed &= o["ok"]
             table[name, key] = detail
         require(report["ok"] == passed == (stage["status"] == "passed"))

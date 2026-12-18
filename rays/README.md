@@ -70,6 +70,49 @@ The [additional angles](focusalt.json) on TPU v6e gave 0, 1 and 0 errors for nea
 
 Both focused runs record the generated camera program hashes in addition to the kernel digest. Slope correction changes the host program while leaving the accelerator kernel source unchanged.
 
+## When a material error spans a column
+
+The same camera can choose a different material even with the same emitted ray. For a ray with z direction −1, the x residual at a vertex is
+
+```text
+(origin_x − vertex_x) + (origin_z − vertex_z) × slope_x
+```
+
+A sign change can move the hit to the adjacent strip. Since every row in a column shares the horizontal slope, this can affect thousands of pixels. [The host test](test_compensated.py) traverses all 7,680 columns of low, solves for the front strip using FP64 and checks both endpoint residuals in FP32. It predicts two nonzero residuals rounded to zero. Indices start at zero.
+
+| Column | Vertex | FP64 residual of FP32 inputs | Rows inside extrusion |
+|---:|---:|---:|---:|
+| 3076 | 254 | +5.112 × 10⁻⁸ | 3,088 |
+| 3354 | 847 | +2.377 × 10⁻¹⁰ | 3,222 |
+
+[Intercept](intercept.py) first computes the x and y coordinates at z = 0. It keeps the original ray interval during traversal. This rearrangement recovers the first sign in NumPy. [Compensated](compensated.py) splits each factor into two parts, reconstructs the product remainder and adds the rounding errors of two sums. The same function runs in NumPy and is inserted into the Pallas kernel. Both axes use it for each projected vertex. It changes neither the reference nor the distance and visibility tests. The assumptions include FP32 arithmetic, moderate magnitudes, raw dz = −1 and origin z = 1 or 4. A different compiler can fuse or rearrange operations. This is a numerical experiment on a particular ray family.
+
+For a host stress test we sample origins, slopes and z coordinates, then round each ray's exact horizontal position to the nearest FP32 vertex. These cases deliberately concentrate on edges. With seed 92702, sign mismatches in 65,536 cases at z origin 1 were 17,834 for the original formula, 26,511 for intercept and zero for compensated. At z origin 4 the counts were 40,313, 23,454 and zero. These are scalar NumPy diagnostics. They do not estimate a per-pixel error probability.
+
+### Full-image verification on TPU v4
+
+[Repeating the baseline with column counts](ctrl8k.json) preserved all six earlier output hashes. The camera-origin low view recorded exactly the two predicted counts plus one miss in column 1759. The [compensated run](comp8k.json) eliminated all three. Errors are unions across all checks. Timing is the median in milliseconds for the full camera interval.
+
+| 8K view | Control errors | Intercept errors | Compensated errors | Control ms | Compensated ms |
+|---|---:|---:|---:|---:|---:|
+| High | 0 | 0 | 0 | 1779 | 2173 |
+| Low | 6311 | 3224 | 0 | 1391 | 1667 |
+| Edge | 26 | 21 | 21 | 1310 | 1558 |
+
+The two jobs ran on different workers of the same TPU v4 slice. Compensation cost about 19–22% in these trials. The near-plane errors went from 0, 0, 20 to 0, 0, 0. An initial intercept attempt failed during Pallas lowering of optimization_barrier. The [measured intercept variant](int8kb.json) omits that primitive. It took 1782, 1393 and 1313 ms at the camera. Its near-plane errors rose to 2919, 3223 and 22, even though all three counts remain within budget.
+
+The [three new oblique views](compwide.json) were selected before seeing the compensated device results. Both origins had to pass. No new threshold was introduced.
+
+| 8K view | Camera errors | Near errors | Camera ms | Near ms |
+|---|---:|---:|---:|---:|
+| Tilt | 0 | 0 | 2128 | 2128 |
+| Rise | 31 | 0 | 1886 | 1886 |
+| Wide | 2 | 1 | 1631 | 1631 |
+
+All 55 discrepant pixels across the twelve compensated images agree with FP64 replay using the emitted rays. This points to input rounding for those pixels. The ideal reference still counts them as failures. The wide near-plane view missed one hit and had one visibility error at the same pixel. These tests cover a single static folded surface. They establish neither real-time rendering nor general accuracy on arbitrary meshes.
+
+To reproduce, run the preparation and 8k-bvh commands below with separate work directories and variants control, intercept and compensated. For both compensated runs use --strict on pair_views.py. Add --stress for the second run. The control intentionally fails camera quality. Its default exit status covers near only. The optional --strict flag includes both paths.
+
 ## Reproduction
 
 Run from this directory on a single Linux TPU host with at least four devices. Use a new work directory for each variant. The preparation step checks the original kernel digest and makes a separate copy. No device work occurs during preparation. The scripts assume normal Python assertions are enabled. The upstream adapter is licensed under [Apache 2.0](LICENSE-TPU-RTX). The patch generators identify their modifications and require the pinned source.

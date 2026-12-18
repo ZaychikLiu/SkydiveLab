@@ -1,0 +1,3868 @@
+{
+  "archive": "07b62c91017a3deaf28b7f44339694b7e796f764f66f3889fce6e6a4f2e3df57",
+  "all": {
+    "n": 223,
+    "distinct_sequences": 138,
+    "rules": {
+      "same": {
+        "misses": 0,
+        "distinct_missed_sequences": 0,
+        "absolute_error": 0
+      },
+      "vertical": {
+        "misses": 14,
+        "distinct_missed_sequences": 12,
+        "absolute_error": 320
+      },
+      "horizontal": {
+        "misses": 7,
+        "distinct_missed_sequences": 5,
+        "absolute_error": 271
+      },
+      "cross": {
+        "misses": 14,
+        "distinct_missed_sequences": 12,
+        "absolute_error": 502
+      },
+      "fixed_pairs": {
+        "misses": 12,
+        "distinct_missed_sequences": 12,
+        "absolute_error": 788
+      },
+      "no_corners": {
+        "misses": 204,
+        "distinct_missed_sequences": 122,
+        "absolute_error": 750
+      }
+    }
+  },
+  "strict": {
+    "n": 142,
+    "distinct_sequences": 65,
+    "rules": {
+      "same": {
+        "misses": 0,
+        "distinct_missed_sequences": 0,
+        "absolute_error": 0
+      },
+      "vertical": {
+        "misses": 13,
+        "distinct_missed_sequences": 11,
+        "absolute_error": 315
+      },
+      "horizontal": {
+        "misses": 6,
+        "distinct_missed_sequences": 4,
+        "absolute_error": 266
+      },
+      "cross": {
+        "misses": 13,
+        "distinct_missed_sequences": 11,
+        "absolute_error": 497
+      },
+      "fixed_pairs": {
+        "misses": 9,
+        "distinct_missed_sequences": 9,
+        "absolute_error": 575
+      },
+      "no_corners": {
+        "misses": 131,
+        "distinct_missed_sequences": 57,
+        "absolute_error": 423
+      }
+    }
+  },
+  "cases": [
+    {
+      "label": "mosaic0_on",
+      "baseline": "mosaic0_off",
+      "q": 0.015,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "ead22fb8cd999791137ede87733268f61bc364b1e7b43c343ad17808d92cab52",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "mosaic1_on",
+      "baseline": "mosaic1_off",
+      "q": 0.025,
+      "observed": 2,
+      "predictions": {
+        "same": 2,
+        "vertical": 2,
+        "horizontal": 2,
+        "cross": 2,
+        "fixed_pairs": 2,
+        "no_corners": 2
+      },
+      "sequence": "c92377a220fc9336cbad4569868baaf50b70ca5ec08fc62b6bed322570dddb87",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "mosaic2_on",
+      "baseline": "mosaic2_off",
+      "q": 0.035,
+      "observed": 7,
+      "predictions": {
+        "same": 7,
+        "vertical": 7,
+        "horizontal": 7,
+        "cross": 7,
+        "fixed_pairs": 7,
+        "no_corners": 7
+      },
+      "sequence": "55c1fb8da2dd216d28ba73eb945effdd9447836f4e4dfda2b23e799e14225aaf",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "mosaic3_on",
+      "baseline": "mosaic3_off",
+      "q": 0.05,
+      "observed": 14,
+      "predictions": {
+        "same": 14,
+        "vertical": 14,
+        "horizontal": 14,
+        "cross": 14,
+        "fixed_pairs": 14,
+        "no_corners": 16
+      },
+      "sequence": "0ba0f74294adeafef4d467866ef328086ca5b0feff1a88839ed7e4fde0b43666",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "mosaic4_on",
+      "baseline": "mosaic4_off",
+      "q": 0.065,
+      "observed": 32,
+      "predictions": {
+        "same": 32,
+        "vertical": 32,
+        "horizontal": 32,
+        "cross": 32,
+        "fixed_pairs": 32,
+        "no_corners": 34
+      },
+      "sequence": "2613ba7d6de58dd1e6caf57a1df1f6341fab81176656bc1576f8b1625afb988e",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "mosaic5_on",
+      "baseline": "mosaic5_off",
+      "q": 0.08,
+      "observed": 36,
+      "predictions": {
+        "same": 36,
+        "vertical": 36,
+        "horizontal": 36,
+        "cross": 36,
+        "fixed_pairs": 36,
+        "no_corners": 37
+      },
+      "sequence": "a9cfe5dc6130b5a03fb2c4c19bc1de53179a6c8c9927041976d50411a2925dd4",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "mosaic6_on",
+      "baseline": "mosaic6_off",
+      "q": 0.1,
+      "observed": 48,
+      "predictions": {
+        "same": 48,
+        "vertical": 48,
+        "horizontal": 48,
+        "cross": 48,
+        "fixed_pairs": 48,
+        "no_corners": 50
+      },
+      "sequence": "378ba9c89d6f9ce81d44c053a6d1f626a66e5e9c1cda4aa43abb81d8eac22b3e",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "mosaic7_on",
+      "baseline": "mosaic7_off",
+      "q": 0.12,
+      "observed": 66,
+      "predictions": {
+        "same": 66,
+        "vertical": 66,
+        "horizontal": 66,
+        "cross": 66,
+        "fixed_pairs": 66,
+        "no_corners": 68
+      },
+      "sequence": "60add448d547146e80ee97a648e726178667f92c2ab39860803ae3068a1a7a18",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace0_on",
+      "baseline": "trace0_off",
+      "q": 0.05,
+      "observed": 222,
+      "predictions": {
+        "same": 222,
+        "vertical": 222,
+        "horizontal": 222,
+        "cross": 222,
+        "fixed_pairs": 0,
+        "no_corners": 228
+      },
+      "sequence": "283c0c817da523b139472fc483d7e5f9f093f8cf1e712e60d4dbe6ba8306b704",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace1_on",
+      "baseline": "trace1_off",
+      "q": 0.05,
+      "observed": 128,
+      "predictions": {
+        "same": 128,
+        "vertical": 146,
+        "horizontal": 128,
+        "cross": 146,
+        "fixed_pairs": 128,
+        "no_corners": 133
+      },
+      "sequence": "bc56225fa757ce2378ce577feddd06710a7c2eb463a0f9dfd68a1d882753220a",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace2_on",
+      "baseline": "trace2_off",
+      "q": 0.05,
+      "observed": 230,
+      "predictions": {
+        "same": 230,
+        "vertical": 230,
+        "horizontal": 230,
+        "cross": 230,
+        "fixed_pairs": 230,
+        "no_corners": 237
+      },
+      "sequence": "be9d5f170be8d9664fecceab59527e31117a3ae6d42dfb08812f71e76f500487",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace3_on",
+      "baseline": "trace3_off",
+      "q": 0.05,
+      "observed": 90,
+      "predictions": {
+        "same": 90,
+        "vertical": 100,
+        "horizontal": 90,
+        "cross": 100,
+        "fixed_pairs": 148,
+        "no_corners": 94
+      },
+      "sequence": "fac1b9724b6b1fdea719fae05b34ddaad5665e03babc8174b11e54604aa39e09",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace4_on",
+      "baseline": "trace4_off",
+      "q": 0.05,
+      "observed": 138,
+      "predictions": {
+        "same": 138,
+        "vertical": 147,
+        "horizontal": 138,
+        "cross": 147,
+        "fixed_pairs": 176,
+        "no_corners": 143
+      },
+      "sequence": "a04e369f5842ff0f61f5a766e747f3e4c92315aba41f19c4d779f6c06ba1630a",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace5_on",
+      "baseline": "trace5_off",
+      "q": 0.05,
+      "observed": 119,
+      "predictions": {
+        "same": 119,
+        "vertical": 138,
+        "horizontal": 119,
+        "cross": 138,
+        "fixed_pairs": 103,
+        "no_corners": 123
+      },
+      "sequence": "20d3c5df117d606be0207ffa3e26e063e96e2be62fbb5c59d9d859110e90fcfc",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace6_on",
+      "baseline": "trace6_off",
+      "q": 0.05,
+      "observed": 132,
+      "predictions": {
+        "same": 132,
+        "vertical": 140,
+        "horizontal": 132,
+        "cross": 140,
+        "fixed_pairs": 132,
+        "no_corners": 134
+      },
+      "sequence": "c3d221d7a25d2c5d51ae9b71037a1e7b319a7f028f73946258394727e762e981",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace7_on",
+      "baseline": "trace7_off",
+      "q": 0.05,
+      "observed": 194,
+      "predictions": {
+        "same": 194,
+        "vertical": 204,
+        "horizontal": 194,
+        "cross": 204,
+        "fixed_pairs": 194,
+        "no_corners": 200
+      },
+      "sequence": "4bdf42c7b1d474add0a96667a56ffa77e861744a9bd64bd8c643f6e23ddffb58",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace8_on",
+      "baseline": "trace8_off",
+      "q": 0.05,
+      "observed": 148,
+      "predictions": {
+        "same": 148,
+        "vertical": 148,
+        "horizontal": 148,
+        "cross": 148,
+        "fixed_pairs": 148,
+        "no_corners": 152
+      },
+      "sequence": "f3836ae8bd3e39b1d9fa8a9046397b144c40c321149af6c129977b0f54eba1ea",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace9_on",
+      "baseline": "trace9_off",
+      "q": 0.05,
+      "observed": 185,
+      "predictions": {
+        "same": 185,
+        "vertical": 185,
+        "horizontal": 185,
+        "cross": 185,
+        "fixed_pairs": 185,
+        "no_corners": 190
+      },
+      "sequence": "b9a05fc9731c9f26979bb53fd54415c4a9a34afa0d67511fe1c59ee34dde5456",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace10_on",
+      "baseline": "trace10_off",
+      "q": 0.05,
+      "observed": 110,
+      "predictions": {
+        "same": 110,
+        "vertical": 110,
+        "horizontal": 110,
+        "cross": 110,
+        "fixed_pairs": 148,
+        "no_corners": 114
+      },
+      "sequence": "61ea5656c635ab10206aef6ae3a73e6467361648a15e3e4a3b3fb13b7226be4a",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "trace11_on",
+      "baseline": "trace11_off",
+      "q": 0.05,
+      "observed": 167,
+      "predictions": {
+        "same": 167,
+        "vertical": 177,
+        "horizontal": 167,
+        "cross": 177,
+        "fixed_pairs": 129,
+        "no_corners": 171
+      },
+      "sequence": "508c9f05ba15e7f998afe77834622313824b76fd7e06cd278848ec75a5f03f85",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "one_TL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 75
+      },
+      "sequence": "5f92db01a8a8d8bcbd7de5081ed60ebb59845b2475b1b925b012b2a01098d1a2",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "gap_TL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 1
+      },
+      "sequence": "f258ad931450c2c9f35e222ce20df96350e10c1903b3a3470175758862929624",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "triple_TL",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 0,
+        "no_corners": 1
+      },
+      "sequence": "861bec287e4dcc24c8a930f545267cf6c2bc5992517dc116470dda463436632e",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "one_TR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predictions": {
+        "same": 73,
+        "vertical": 73,
+        "horizontal": 73,
+        "cross": 73,
+        "fixed_pairs": 73,
+        "no_corners": 75
+      },
+      "sequence": "abc519d52fb59539067e2f196b86b095c848a9073c86a533b86da8e527525c43",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "gap_TR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 1
+      },
+      "sequence": "41c61361be49a4653a70b39a8ed99b60c64ef84fc02c658e7e5896120cc96b9d",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "triple_TR",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 1
+      },
+      "sequence": "118248193e6db9a6d3e9479afa79ce9cff1b837375da3d111ad8e0f2b624b7b3",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "one_BL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predictions": {
+        "same": 73,
+        "vertical": 73,
+        "horizontal": 73,
+        "cross": 73,
+        "fixed_pairs": 73,
+        "no_corners": 75
+      },
+      "sequence": "b8d273ad7e558aa4018d9d0f5f9d7ab64a084554f143e1b3b5fc96eeb43fdb67",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "gap_BL",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 1
+      },
+      "sequence": "6b95df627942b132f6a22e88f2f583c3d6cd59f1f3ea7f5851c4501f430ef8dd",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "triple_BL",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 1
+      },
+      "sequence": "1302620c59f9e8853a162daad7fe6b7c8134130148337436127a39ac067f1ecf",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "one_BR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 75
+      },
+      "sequence": "8199ade13c0a3c232431fa86f8ca8da476f985a0124754b0126d0da977df3299",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "gap_BR",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 1
+      },
+      "sequence": "24752a1b33ae6444632dedec56fcc8f3afc3256dcd4fb0252cbbcb0f1ecdd4da",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "triple_BR",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 0,
+        "no_corners": 1
+      },
+      "sequence": "cf7a47f8f802593a6767c32a34149710ed89e736ffe0113f93bd4679ebd45fc6",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "one_mid",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predictions": {
+        "same": 73,
+        "vertical": 73,
+        "horizontal": 73,
+        "cross": 73,
+        "fixed_pairs": 73,
+        "no_corners": 75
+      },
+      "sequence": "2065f8c5d10ee34990a3cc5f499cfae1f465746ac57fe498f550a2b49ba58aea",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "gap_mid",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 1
+      },
+      "sequence": "cc575ed89c18afffe40d3dc30c4808ad056d2de81d19e72847b6d05ee67fd530",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "triple_mid",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 1
+      },
+      "sequence": "9bbb68f22f000a0963caeaf76e7ccaeab769c0f5c9063c0e0a7ca9cae3fff808",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "gap_two",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 2
+      },
+      "sequence": "74e94c572bc6e99788de2544930beeeef675b355cbff87b12f2aac3c28f951c3",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "triple_two",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 2
+      },
+      "sequence": "6d517d274b57f735171b374031c56b4c40e23b7cee0677d92331eb6e6dccd0fd",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "triple_null",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "5d03abcc0a1f9153adca523ec43e5307dd9ae31943bdd8beb4e77e9082015baf",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "one_diag",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 74
+      },
+      "sequence": "0abd21cb280cbf9baa5063bd07e19e1ae889de8568cea4f2e3f471dbeef7db6e",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "one_otherdiag",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 72,
+      "predictions": {
+        "same": 72,
+        "vertical": 72,
+        "horizontal": 72,
+        "cross": 72,
+        "fixed_pairs": 72,
+        "no_corners": 74
+      },
+      "sequence": "5912aad19de00758edcf66b4d0f2312373f9eac7734de0c34bfa58874b9e219f",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_1",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 73,
+      "predictions": {
+        "same": 73,
+        "vertical": 73,
+        "horizontal": 73,
+        "cross": 73,
+        "fixed_pairs": 73,
+        "no_corners": 75
+      },
+      "sequence": "ca46a683be54c02e2c978642f6f042b70ce8554937ebcf3c39bd8402577822b1",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_2",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 72,
+      "predictions": {
+        "same": 72,
+        "vertical": 72,
+        "horizontal": 72,
+        "cross": 72,
+        "fixed_pairs": 72,
+        "no_corners": 74
+      },
+      "sequence": "e241b320d7d9f97fd2dad600427d149976157f0fe96b9231a448b7ab4f29b2ab",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_3",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 70,
+      "predictions": {
+        "same": 70,
+        "vertical": 70,
+        "horizontal": 70,
+        "cross": 70,
+        "fixed_pairs": 70,
+        "no_corners": 73
+      },
+      "sequence": "defe3607916456b3f13e70b93165657f5fb642af388cd8a5b62f7eebf5d2d5a3",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_4",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 69,
+      "predictions": {
+        "same": 69,
+        "vertical": 69,
+        "horizontal": 69,
+        "cross": 69,
+        "fixed_pairs": 69,
+        "no_corners": 72
+      },
+      "sequence": "1dfe6ea775d7851c08b767009bb56938001074fddc1f8ccf6f985a9bf51269d9",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_5",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 68,
+      "predictions": {
+        "same": 68,
+        "vertical": 68,
+        "horizontal": 68,
+        "cross": 68,
+        "fixed_pairs": 68,
+        "no_corners": 70
+      },
+      "sequence": "e0ece6cca37232711c509d0a58f3defddfe7f2dc3abf1e8484ee1f3cba2359d7",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_6",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 67,
+      "predictions": {
+        "same": 67,
+        "vertical": 67,
+        "horizontal": 67,
+        "cross": 67,
+        "fixed_pairs": 67,
+        "no_corners": 69
+      },
+      "sequence": "aeeed77b732f3beda5be511762dd7d526f1e6febd3e1ae5419fabe5c9f664fa2",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_7",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 66,
+      "predictions": {
+        "same": 66,
+        "vertical": 66,
+        "horizontal": 66,
+        "cross": 66,
+        "fixed_pairs": 66,
+        "no_corners": 68
+      },
+      "sequence": "d66245ddce49761e9e3d1b298d680db74dc7f9e331546a2deaf9f3a70e8514b1",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_8",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 64,
+      "predictions": {
+        "same": 64,
+        "vertical": 64,
+        "horizontal": 64,
+        "cross": 64,
+        "fixed_pairs": 64,
+        "no_corners": 67
+      },
+      "sequence": "ab4cdcb4d431195057c16b8ba169a7796297ac2e045e29c9bb3e6f6d0e08f519",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_9",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 63,
+      "predictions": {
+        "same": 63,
+        "vertical": 63,
+        "horizontal": 63,
+        "cross": 63,
+        "fixed_pairs": 63,
+        "no_corners": 66
+      },
+      "sequence": "e926298fa6e33f876473fdbc0ec420fcd65f85d32f7398fd597f8111143a2678",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_10",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 62,
+      "predictions": {
+        "same": 62,
+        "vertical": 62,
+        "horizontal": 62,
+        "cross": 62,
+        "fixed_pairs": 62,
+        "no_corners": 64
+      },
+      "sequence": "aac2c5fe1b45210c845f3376d784b2b9a08ff00adf14bd25e2306544f148e035",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_11",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 61,
+      "predictions": {
+        "same": 61,
+        "vertical": 61,
+        "horizontal": 61,
+        "cross": 61,
+        "fixed_pairs": 61,
+        "no_corners": 63
+      },
+      "sequence": "3ebe0cdefe015eb95ce723bcd66ff881158da6991ee0bde3de504d153b22b156",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_12",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 60,
+      "predictions": {
+        "same": 60,
+        "vertical": 60,
+        "horizontal": 60,
+        "cross": 60,
+        "fixed_pairs": 60,
+        "no_corners": 62
+      },
+      "sequence": "67ad9ab27616c9a509c42e95ca40b85b73b6ec0e60dcd763a424db88a89d84b1",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_13",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 58,
+      "predictions": {
+        "same": 58,
+        "vertical": 58,
+        "horizontal": 58,
+        "cross": 58,
+        "fixed_pairs": 58,
+        "no_corners": 61
+      },
+      "sequence": "4e87c0f776aeddd4b60ff148d8fcf67f795095e3d356c4c15ade77b965c0ed2d",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_14",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 57,
+      "predictions": {
+        "same": 57,
+        "vertical": 57,
+        "horizontal": 57,
+        "cross": 57,
+        "fixed_pairs": 57,
+        "no_corners": 60
+      },
+      "sequence": "0eb1e6b6ddfb213cf2aacb3a949b8b297fd2d3d46e4f7ac516a5ad451e4c0f20",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_15",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 56,
+      "predictions": {
+        "same": 56,
+        "vertical": 56,
+        "horizontal": 56,
+        "cross": 56,
+        "fixed_pairs": 56,
+        "no_corners": 58
+      },
+      "sequence": "ec7a8ceaee770ada45061143250f0d6ee2e0806a4411a52f5ea5e6eca4c9a701",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_16",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 55,
+      "predictions": {
+        "same": 55,
+        "vertical": 55,
+        "horizontal": 55,
+        "cross": 55,
+        "fixed_pairs": 55,
+        "no_corners": 57
+      },
+      "sequence": "e3cca811938ebe775c488d887d753986473bd3ed134e0c3037eff35644a18c33",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_20",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 50,
+      "predictions": {
+        "same": 50,
+        "vertical": 50,
+        "horizontal": 50,
+        "cross": 50,
+        "fixed_pairs": 50,
+        "no_corners": 52
+      },
+      "sequence": "d1afcb0b0cec4d3939fe34c9af19bf09b097887384ec8f37fad3aa6e01dadfea",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_25",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 44,
+      "predictions": {
+        "same": 44,
+        "vertical": 44,
+        "horizontal": 44,
+        "cross": 44,
+        "fixed_pairs": 44,
+        "no_corners": 46
+      },
+      "sequence": "b83334fd004b63a078e3d0a8bacc1d57188c12734aa144f8866fd6787ef95403",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_28",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 40,
+      "predictions": {
+        "same": 40,
+        "vertical": 40,
+        "horizontal": 40,
+        "cross": 40,
+        "fixed_pairs": 40,
+        "no_corners": 43
+      },
+      "sequence": "4c3a772f54cfd49cee23c3e6a7f994886a25cdbdc3bc562c5b8b44519e436a97",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_32",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 36,
+      "predictions": {
+        "same": 36,
+        "vertical": 36,
+        "horizontal": 36,
+        "cross": 36,
+        "fixed_pairs": 36,
+        "no_corners": 38
+      },
+      "sequence": "977a6f298b0abb8fade252f55a109d60830dfa3a7c86ccca987828626ed7a4bb",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_39",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 27,
+      "predictions": {
+        "same": 27,
+        "vertical": 27,
+        "horizontal": 27,
+        "cross": 27,
+        "fixed_pairs": 27,
+        "no_corners": 30
+      },
+      "sequence": "7500d71b31a34c265f5daa1d3e936feba51036d545e31797d1a0baeded3fa2de",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_40",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 26,
+      "predictions": {
+        "same": 26,
+        "vertical": 26,
+        "horizontal": 26,
+        "cross": 26,
+        "fixed_pairs": 26,
+        "no_corners": 28
+      },
+      "sequence": "6b16cc206031833ea1b460c1efcdfb0de5830fafda8b9dfcb755a7d47356dfb8",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_49",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 15,
+      "predictions": {
+        "same": 15,
+        "vertical": 15,
+        "horizontal": 15,
+        "cross": 15,
+        "fixed_pairs": 15,
+        "no_corners": 18
+      },
+      "sequence": "2a4abce54c374735ac6f0ec982cddc4f31232244510810cda720eace3b574e1e",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_59",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 3,
+      "predictions": {
+        "same": 3,
+        "vertical": 3,
+        "horizontal": 3,
+        "cross": 3,
+        "fixed_pairs": 3,
+        "no_corners": 6
+      },
+      "sequence": "58147052928bc126f5b77034e4356ff17182172598be04409b6b5e18e089e070",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_60",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 2,
+      "predictions": {
+        "same": 2,
+        "vertical": 2,
+        "horizontal": 2,
+        "cross": 2,
+        "fixed_pairs": 2,
+        "no_corners": 4
+      },
+      "sequence": "d31f27e38c691f83616ec7828d8c38136892ef5c4cdd7653bc6e8b4de043d24a",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_61",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 1,
+      "predictions": {
+        "same": 1,
+        "vertical": 1,
+        "horizontal": 1,
+        "cross": 1,
+        "fixed_pairs": 1,
+        "no_corners": 3
+      },
+      "sequence": "688ebd6d48b5d260b4ae882eee5ad08d17e2c55cd8116eba27dedaa33c26cc4b",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "sweep_62",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 2
+      },
+      "sequence": "3bbe35f0d53b094e7afcd8a10db725ee10d62f0d7910073da92b70fd7b9314e3",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "static_32x32_on",
+      "baseline": "static_32x32_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 1
+      },
+      "sequence": "89fecc4df0635ecd9b1287cc02d9ae69e3fdbe976c985ef1d633866dbe34dd21",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "static_64x64_on",
+      "baseline": "static_64x64_off",
+      "q": 0.05,
+      "observed": 2,
+      "predictions": {
+        "same": 2,
+        "vertical": 2,
+        "horizontal": 2,
+        "cross": 2,
+        "fixed_pairs": 2,
+        "no_corners": 4
+      },
+      "sequence": "79bf151b61486f047c8b9f7f8447435bc697994a6dad1726395862ed915d22ba",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "static_128x128_on",
+      "baseline": "static_128x128_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "18644b89fb437b103bab2ec1fe43405a5c902285eeee5ddcd2ebfc5b664a1f86",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "static_256x256_on",
+      "baseline": "static_256x256_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "24de49510d148ea3ebd2ae9bc622d16acf93babca781f17dde257fba4cb1a8d8",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "static_512x512_on",
+      "baseline": "static_512x512_off",
+      "q": 0.05,
+      "observed": 305,
+      "predictions": {
+        "same": 305,
+        "vertical": 305,
+        "horizontal": 305,
+        "cross": 305,
+        "fixed_pairs": 305,
+        "no_corners": 307
+      },
+      "sequence": "5bef1e2ab866293ce93e099eb1b484081a0c8842c8a2952b69bbba0bbd96d1b4",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "static_768x432_on",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "bf5428ff0dca4c62c05684fda4b3169c21e8204abbccde0f4ecc1d8c6c041241",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "static_1920x1080_on",
+      "baseline": "static_1920x1080_off",
+      "q": 0.05,
+      "observed": 2446,
+      "predictions": {
+        "same": 2446,
+        "vertical": 2446,
+        "horizontal": 2446,
+        "cross": 2446,
+        "fixed_pairs": 2446,
+        "no_corners": 2448
+      },
+      "sequence": "2a3413a2f79388307257fc430df3c92009e1789308b74d8b390066b82b7904ad",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "static_2048x2048_on",
+      "baseline": "static_2048x2048_off",
+      "q": 0.05,
+      "observed": 4913,
+      "predictions": {
+        "same": 4913,
+        "vertical": 4913,
+        "horizontal": 4913,
+        "cross": 4913,
+        "fixed_pairs": 4913,
+        "no_corners": 4915
+      },
+      "sequence": "0e509b8283a502d086b1433c14e51feefa982c0f85a172c9f63eedba85a8ad07",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_3_on",
+      "baseline": "repeat_3_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "d9d3f47046ab6a499f656885d88c2b4e15c64ea6698d5cd86e8e9cf7a7f70aeb",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_4_on",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 148,
+      "predictions": {
+        "same": 148,
+        "vertical": 148,
+        "horizontal": 148,
+        "cross": 148,
+        "fixed_pairs": 148,
+        "no_corners": 152
+      },
+      "sequence": "6fcd963b83adfb9617d8d392cd134baec14419d00612c9a2d51a0dbdc88e65d7",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_5_on",
+      "baseline": "repeat_5_off",
+      "q": 0.05,
+      "observed": 148,
+      "predictions": {
+        "same": 148,
+        "vertical": 148,
+        "horizontal": 148,
+        "cross": 148,
+        "fixed_pairs": 148,
+        "no_corners": 152
+      },
+      "sequence": "64575b6cf388efa0a768eca8471719ae87cc6e8e2f4d85387e65de1bdbdfffed",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_6_on",
+      "baseline": "repeat_6_off",
+      "q": 0.05,
+      "observed": 222,
+      "predictions": {
+        "same": 222,
+        "vertical": 222,
+        "horizontal": 222,
+        "cross": 222,
+        "fixed_pairs": 222,
+        "no_corners": 228
+      },
+      "sequence": "bb468f5361ecb099ebe2bc1030870d0f15d5ec25faaf96c2452afc20c7b7430e",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_7_on",
+      "baseline": "repeat_7_off",
+      "q": 0.05,
+      "observed": 222,
+      "predictions": {
+        "same": 222,
+        "vertical": 222,
+        "horizontal": 222,
+        "cross": 222,
+        "fixed_pairs": 222,
+        "no_corners": 228
+      },
+      "sequence": "be572808bdf7cd4d6d57c535c6a9f319f91f289f6223df3c79711828b1c1171d",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_8_on",
+      "baseline": "repeat_8_off",
+      "q": 0.05,
+      "observed": 296,
+      "predictions": {
+        "same": 296,
+        "vertical": 296,
+        "horizontal": 296,
+        "cross": 296,
+        "fixed_pairs": 296,
+        "no_corners": 304
+      },
+      "sequence": "753633b8cbf94a5c4642694efc82cf229974bf0638d4a6bcaa8102db0521d9e8",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_9_on",
+      "baseline": "repeat_9_off",
+      "q": 0.05,
+      "observed": 296,
+      "predictions": {
+        "same": 296,
+        "vertical": 296,
+        "horizontal": 296,
+        "cross": 296,
+        "fixed_pairs": 296,
+        "no_corners": 304
+      },
+      "sequence": "a08059456743feae23a582bcc15fcbb8f11992c90b0dddd1af73bac4a074806c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_10_on",
+      "baseline": "repeat_10_off",
+      "q": 0.05,
+      "observed": 370,
+      "predictions": {
+        "same": 370,
+        "vertical": 370,
+        "horizontal": 370,
+        "cross": 370,
+        "fixed_pairs": 370,
+        "no_corners": 380
+      },
+      "sequence": "edc39044b5ada9541dc028add62571ebdec688bd6d21c5f3ff02e244138aad3c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "repeat_16_on",
+      "baseline": "repeat_16_off",
+      "q": 0.05,
+      "observed": 592,
+      "predictions": {
+        "same": 592,
+        "vertical": 592,
+        "horizontal": 592,
+        "cross": 592,
+        "fixed_pairs": 592,
+        "no_corners": 608
+      },
+      "sequence": "d1600688c3e47773f5df06786b3e377cc375a088a95d1a8ce832f7e24bae44d2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "local_ABA",
+      "baseline": "triple_off",
+      "q": 0.05,
+      "observed": 69,
+      "predictions": {
+        "same": 69,
+        "vertical": 69,
+        "horizontal": 69,
+        "cross": 69,
+        "fixed_pairs": 69,
+        "no_corners": 72
+      },
+      "sequence": "f71b18b33a435392a52f78d84abe9e3bb118cb08e2b830462b96f1288de8d4e6",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "local_ABAB",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 138,
+      "predictions": {
+        "same": 138,
+        "vertical": 138,
+        "horizontal": 138,
+        "cross": 138,
+        "fixed_pairs": 138,
+        "no_corners": 144
+      },
+      "sequence": "3bb278259509db09df59a084b9dceaec8576e76e509848a7d2a8be577557e7fc",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "local_ABBA",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 138,
+      "predictions": {
+        "same": 138,
+        "vertical": 143,
+        "horizontal": 143,
+        "cross": 143,
+        "fixed_pairs": 138,
+        "no_corners": 144
+      },
+      "sequence": "41bc1398ef913fcaeb49f11fd0873842e71529ce0977147c297fbcc07a686b87",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "local_ABBB",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 143,
+      "predictions": {
+        "same": 143,
+        "vertical": 143,
+        "horizontal": 143,
+        "cross": 143,
+        "fixed_pairs": 143,
+        "no_corners": 148
+      },
+      "sequence": "c93fc23b3b756bfe2e95c7313f5a0acfd7ae525d8010abf90aede5a85382c8ce",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "local_AABB",
+      "baseline": "repeat_4_off",
+      "q": 0.05,
+      "observed": 148,
+      "predictions": {
+        "same": 148,
+        "vertical": 148,
+        "horizontal": 148,
+        "cross": 148,
+        "fixed_pairs": 148,
+        "no_corners": 152
+      },
+      "sequence": "9a58f13e58f1a73e00d4348efee7176c9301649900023c836adaf96acb0fefe6",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "local_ABCABC",
+      "baseline": "local_6_off",
+      "q": 0.05,
+      "observed": 138,
+      "predictions": {
+        "same": 138,
+        "vertical": 138,
+        "horizontal": 138,
+        "cross": 138,
+        "fixed_pairs": 73,
+        "no_corners": 144
+      },
+      "sequence": "9c2ebbb3366bcac29caaed41c7ea0b4bfd8f0e4973062317f8b54d46652ffdb7",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_last_120",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "fa01195f3b41f28043364b7edd22427fb7bcd8ecdaf32a45f864561624c770a5",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_last_121",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "10cacf3964413d433acc2239683f2f081d80ae15657e68f7362fb6992b4e77b7",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_last_132",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "49a5a498b40620d87f4479c32fb97de762b7e013f92a5afdaead02779b2e0137",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_last_133",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "c5828dc5e10d89281e85af33f73f16a5c8e4d6db0a0824bc59c382b25bb13e7c",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_full_120",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "21bb644358489ba22e19ef111392ff7cc1eb4350f8fdf858aa3f6dd9a07a5d52",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_full_121",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "614397363389872aa4c73b8866946911c40425756bc9366dbc271c051adb1cbb",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_full_132",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "561b3e7ab9fa8d86eb0724cd6b1036f37d6e2cb9196f85455f292dd1ba2e38ef",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_full_133",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "a5c27b61e7eb6fecba88fcced56196fd3b1403f25a57ac8f288503566a986cbb",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_spot_408",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "2cbc00b0345551e8e480286c6f7b788d2571f3ccd5639357b9ef63e8eb3bdc13",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_spot_415",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "c954219d3843e8fad0490e7d73583c977b4241dd393782390b6f78982b3215f9",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_spot_420",
+      "baseline": "static_768x432_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "392d16cfacc659a1649570ba65d204fa004ed039dcb3aac49e9d3272ada22427",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_explicit0_120",
+      "baseline": "edge_explicit0_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "f329e547045f7cfaa3e5003140ac1fc5c06f8bb98ad82bad9bbf09a5c3c3bf61",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_explicit0_121",
+      "baseline": "edge_explicit0_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "dcfc38049c0201763defb7b2b81c4715bb643b35defbf8168634deb3d5c0b6cb",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_col432_120",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "600c7792c927d1e5b0d2cccc692e86f79e4c42e206df3865c94b85387685b02f",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_col432_121",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "9f350643aaf834632d11db9cffdde6d08b9336dad5e37372e1eaeedfd3641a75",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_col432_132",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 400,
+      "predictions": {
+        "same": 400,
+        "vertical": 400,
+        "horizontal": 400,
+        "cross": 400,
+        "fixed_pairs": 400,
+        "no_corners": 402
+      },
+      "sequence": "0f6e69dfadd4078ac2dee4cfb34723070cafaad47a0054fd8c85f32090a31847",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_col432_same_on",
+      "baseline": "edge_col432_same_off",
+      "q": 0.05,
+      "observed": 401,
+      "predictions": {
+        "same": 401,
+        "vertical": 401,
+        "horizontal": 401,
+        "cross": 401,
+        "fixed_pairs": 401,
+        "no_corners": 403
+      },
+      "sequence": "bef6168b81f67b3b77d3570cd89584f04948c744b48f9619f1c51b7808135afd",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "edge_col251_120",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "e051f36235eb61c8ab11d35d98619cc3d76fa4d811f16ec4ef80a571fbcc9514",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_col251_121",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 73,
+      "predictions": {
+        "same": 73,
+        "vertical": 73,
+        "horizontal": 73,
+        "cross": 73,
+        "fixed_pairs": 73,
+        "no_corners": 75
+      },
+      "sequence": "b2fca92a05f2cab12a45e64081237d7acd26bc3753d4966ff12ad0bb52b6c5df",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_col251_132",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 73,
+      "predictions": {
+        "same": 73,
+        "vertical": 73,
+        "horizontal": 73,
+        "cross": 73,
+        "fixed_pairs": 73,
+        "no_corners": 75
+      },
+      "sequence": "355f38c69e6dab0cd67ec5d23e63223e1453e00e6bec8a99550919c662db2d58",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "edge_col251_same_on",
+      "baseline": "edge_col251_same_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "edeef39a98b3dc60ad892676efda0600755a285c3ab52d2f84e64d8851e68f2a",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AA_1_next_on",
+      "baseline": "split_AA_1_next_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "24de49510d148ea3ebd2ae9bc622d16acf93babca781f17dde257fba4cb1a8d8",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AA_1_chat_on",
+      "baseline": "split_AA_1_chat_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "24de49510d148ea3ebd2ae9bc622d16acf93babca781f17dde257fba4cb1a8d8",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AB_1_next_on",
+      "baseline": "split_AB_1_next_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "0bdbe2bb31528cf3de0de311ec83618e8a19dabe5b75db54b98bf7f627a8bcbc",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AB_1_chat_on",
+      "baseline": "split_AB_1_chat_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "0bdbe2bb31528cf3de0de311ec83618e8a19dabe5b75db54b98bf7f627a8bcbc",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AAA_2_next_on",
+      "baseline": "split_AAA_2_next_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "d9d3f47046ab6a499f656885d88c2b4e15c64ea6698d5cd86e8e9cf7a7f70aeb",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AAA_2_chat_on",
+      "baseline": "split_AAA_2_chat_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "d9d3f47046ab6a499f656885d88c2b4e15c64ea6698d5cd86e8e9cf7a7f70aeb",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_ABB_2_next_on",
+      "baseline": "split_ABB_2_next_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 0,
+        "no_corners": 76
+      },
+      "sequence": "1bd45e279f88513fcf69b5fff9fbe33584b62fd593546e5e6c3df39b3d770f02",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_ABB_2_chat_on",
+      "baseline": "split_ABB_2_chat_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "1bd45e279f88513fcf69b5fff9fbe33584b62fd593546e5e6c3df39b3d770f02",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AAAA_1_next_on",
+      "baseline": "split_AAAA_1_next_off",
+      "q": 0.05,
+      "observed": 148,
+      "predictions": {
+        "same": 148,
+        "vertical": 148,
+        "horizontal": 148,
+        "cross": 148,
+        "fixed_pairs": 148,
+        "no_corners": 152
+      },
+      "sequence": "6fcd963b83adfb9617d8d392cd134baec14419d00612c9a2d51a0dbdc88e65d7",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "split_AAAA_1_chat_on",
+      "baseline": "split_AAAA_1_chat_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "6fcd963b83adfb9617d8d392cd134baec14419d00612c9a2d51a0dbdc88e65d7",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dims_same_on",
+      "baseline": "dims_same_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "24de49510d148ea3ebd2ae9bc622d16acf93babca781f17dde257fba4cb1a8d8",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dims_down_on",
+      "baseline": "dims_down_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "23e2acc74077ad346d56ef4f090756c64678bb7b848ebf6ea2d567f6eeed2179",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dims_width_on",
+      "baseline": "dims_width_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "a79f8e4b703181955ce923f2bd9c784ee960515329aea84e0ad6e210b290490e",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dims_height_on",
+      "baseline": "dims_height_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "7dec1d2fc375ca2823048b77e2856c4ce48e58e242ac6eee49e6f08c5d1dd0a0",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dims_same_grid_on",
+      "baseline": "dims_same_grid_off",
+      "q": 0.05,
+      "observed": 0,
+      "predictions": {
+        "same": 0,
+        "vertical": 0,
+        "horizontal": 0,
+        "cross": 0,
+        "fixed_pairs": 0,
+        "no_corners": 0
+      },
+      "sequence": "14965e3f8c277fa036dd383bc5810605d42bfb4f044f18c18078a1d1ed6445ef",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dims_down_repeat_on",
+      "baseline": "dims_down_repeat_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 0,
+        "no_corners": 19
+      },
+      "sequence": "924c8ac9ee97593d42222d7fbb548e75027f9ec7629cda7edae06bcd5d90a6e1",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dims_up_repeat_on",
+      "baseline": "dims_up_repeat_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 0,
+        "no_corners": 76
+      },
+      "sequence": "eab4b7b3d16b29167380babc01c4c9677c22bde1e0823a08c3a32779beaf89ce",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_TL_on",
+      "baseline": "yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_TR_on",
+      "baseline": "yellow_TR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_BL_on",
+      "baseline": "yellow_BL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_BR_on",
+      "baseline": "yellow_BR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_blank",
+      "baseline": "yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "2ef0265d01edd050fb2338e924d8ac826ab2c3e1316d5e312830db40d91c55de",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "flash3_on",
+      "baseline": "flash3_off",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "flash2_on",
+      "baseline": "flash2_off",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "ad07e761fe9796d2797a909c9175d907da16ea72ea1bd261ed5daba10abe6bc3",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "flash3_low",
+      "baseline": "flash3_off",
+      "q": 0.03,
+      "observed": 533,
+      "predictions": {
+        "same": 533,
+        "vertical": 552,
+        "horizontal": 552,
+        "cross": 567,
+        "fixed_pairs": 533,
+        "no_corners": 538
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "flash_persist",
+      "baseline": "flash3_off",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "flash_blank",
+      "baseline": "flash3_off",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "91b5faaa6f0a917b5753cc9e79ddc556808bd7fb965c9600e50229b431c04490",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "dots_stripe_on",
+      "baseline": "dots_stripe_off",
+      "q": 0.05,
+      "observed": 305,
+      "predictions": {
+        "same": 305,
+        "vertical": 305,
+        "horizontal": 305,
+        "cross": 305,
+        "fixed_pairs": 305,
+        "no_corners": 307
+      },
+      "sequence": "703a05b9bad117433eee1602a0dee6f7068753c889888c41027374ff17c06547",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_stripe_low",
+      "baseline": "dots_stripe_off",
+      "q": 0.01,
+      "observed": 294,
+      "predictions": {
+        "same": 294,
+        "vertical": 294,
+        "horizontal": 294,
+        "cross": 294,
+        "fixed_pairs": 294,
+        "no_corners": 297
+      },
+      "sequence": "703a05b9bad117433eee1602a0dee6f7068753c889888c41027374ff17c06547",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_stripe_blank",
+      "baseline": "dots_stripe_off",
+      "q": 0.05,
+      "observed": 305,
+      "predictions": {
+        "same": 305,
+        "vertical": 305,
+        "horizontal": 305,
+        "cross": 305,
+        "fixed_pairs": 305,
+        "no_corners": 307
+      },
+      "sequence": "fb86a66b5f8bf8d21f9993b107ad81fa87f7c0ea7dabf9f70263473c4df2e084",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "dots_white_on",
+      "baseline": "dots_white_off",
+      "q": 0.05,
+      "observed": 294,
+      "predictions": {
+        "same": 294,
+        "vertical": 294,
+        "horizontal": 294,
+        "cross": 294,
+        "fixed_pairs": 294,
+        "no_corners": 297
+      },
+      "sequence": "88d9dc07b56f23e9911aa465a3f5d84e32ec693ec9014a84ba271065ea05bb08",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "flash3_on_2",
+      "baseline": "flash3_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "flash3_on_3",
+      "baseline": "flash3_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_stripe_on_2",
+      "baseline": "dots_stripe_off_2",
+      "q": 0.05,
+      "observed": 305,
+      "predictions": {
+        "same": 305,
+        "vertical": 305,
+        "horizontal": 305,
+        "cross": 305,
+        "fixed_pairs": 305,
+        "no_corners": 307
+      },
+      "sequence": "703a05b9bad117433eee1602a0dee6f7068753c889888c41027374ff17c06547",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_stripe_on_3",
+      "baseline": "dots_stripe_off_3",
+      "q": 0.05,
+      "observed": 305,
+      "predictions": {
+        "same": 305,
+        "vertical": 305,
+        "horizontal": 305,
+        "cross": 305,
+        "fixed_pairs": 305,
+        "no_corners": 307
+      },
+      "sequence": "703a05b9bad117433eee1602a0dee6f7068753c889888c41027374ff17c06547",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_TL_on",
+      "baseline": "full_yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_TR_on",
+      "baseline": "full_yellow_TR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_BL_on",
+      "baseline": "full_yellow_BL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_BR_on",
+      "baseline": "full_yellow_BR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_1",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "digits_flash3_on_1",
+      "baseline": "digits_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_2",
+      "baseline": "full_flash3_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "digits_flash3_on_2",
+      "baseline": "digits_flash3_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_3",
+      "baseline": "full_flash3_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "digits_flash3_on_3",
+      "baseline": "digits_flash3_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash2_on_1",
+      "baseline": "full_flash2_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "ad07e761fe9796d2797a909c9175d907da16ea72ea1bd261ed5daba10abe6bc3",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "digits_flash2_on_1",
+      "baseline": "digits_flash2_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "ad07e761fe9796d2797a909c9175d907da16ea72ea1bd261ed5daba10abe6bc3",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_low_1",
+      "baseline": "full_flash3_off_1",
+      "q": 0.03,
+      "observed": 533,
+      "predictions": {
+        "same": 533,
+        "vertical": 552,
+        "horizontal": 552,
+        "cross": 567,
+        "fixed_pairs": 533,
+        "no_corners": 538
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "digits_flash3_low_1",
+      "baseline": "digits_flash3_off_1",
+      "q": 0.03,
+      "observed": 533,
+      "predictions": {
+        "same": 533,
+        "vertical": 552,
+        "horizontal": 552,
+        "cross": 567,
+        "fixed_pairs": 533,
+        "no_corners": 538
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash_persist_1",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "digits_flash_persist_1",
+      "baseline": "digits_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "full_yellow_TL_on_2",
+      "baseline": "full_yellow_TL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_TL_on_2",
+      "baseline": "yellow_TL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_TL_on_3",
+      "baseline": "full_yellow_TL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_TL_on_3",
+      "baseline": "yellow_TL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_TR_on_2",
+      "baseline": "full_yellow_TR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_TR_on_2",
+      "baseline": "yellow_TR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_TR_on_3",
+      "baseline": "full_yellow_TR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_TR_on_3",
+      "baseline": "yellow_TR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_BL_on_2",
+      "baseline": "full_yellow_BL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_BL_on_2",
+      "baseline": "yellow_BL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_BL_on_3",
+      "baseline": "full_yellow_BL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_BL_on_3",
+      "baseline": "yellow_BL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_BR_on_2",
+      "baseline": "full_yellow_BR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_BR_on_2",
+      "baseline": "yellow_BR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_yellow_BR_on_3",
+      "baseline": "full_yellow_BR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "yellow_BR_on_3",
+      "baseline": "yellow_BR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_TL_on",
+      "baseline": "visible_yellow_TL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_TR_on",
+      "baseline": "visible_yellow_TR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_BL_on",
+      "baseline": "visible_yellow_BL_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_BR_on",
+      "baseline": "visible_yellow_BR_off",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_4",
+      "baseline": "full_flash3_off_4",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_5",
+      "baseline": "full_flash3_off_5",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_6",
+      "baseline": "full_flash3_off_6",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_7",
+      "baseline": "full_flash3_off_7",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_8",
+      "baseline": "full_flash3_off_8",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_9",
+      "baseline": "full_flash3_off_9",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash3_on_10",
+      "baseline": "full_flash3_off_10",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "full_flash_persist_2",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "full_flash_persist_3",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "full_flash_persist_4",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "full_flash_persist_5",
+      "baseline": "full_flash3_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": false,
+      "matched_except_compression": false
+    },
+    {
+      "label": "dynamic_320x192_on",
+      "baseline": "dynamic_320x192_off",
+      "q": 0.05,
+      "observed": 140,
+      "predictions": {
+        "same": 140,
+        "vertical": 157,
+        "horizontal": 163,
+        "cross": 174,
+        "fixed_pairs": 140,
+        "no_corners": 144
+      },
+      "sequence": "8c4cc5e9f574787bc0f4d4e4459f943a5683c17e7f284b0e6005bd1b1e145e9d",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dynamic_608x341_on",
+      "baseline": "dynamic_608x341_off",
+      "q": 0.05,
+      "observed": 496,
+      "predictions": {
+        "same": 496,
+        "vertical": 564,
+        "horizontal": 585,
+        "cross": 624,
+        "fixed_pairs": 496,
+        "no_corners": 500
+      },
+      "sequence": "3d107bca62461752a86a398e342c12e2fbe63725809788f76b79cf4b4fe8cf71",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dynamic_512x512_on",
+      "baseline": "dynamic_512x512_off",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 699,
+        "horizontal": 707,
+        "cross": 759,
+        "fixed_pairs": 610,
+        "no_corners": 615
+      },
+      "sequence": "a5ab84b367940eb4a921eb9c09e43789ce078a1a458783355e58cfc741bac76b",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "seq_ABC_on",
+      "baseline": "seq_ABC_off",
+      "q": 0.05,
+      "observed": 73,
+      "predictions": {
+        "same": 73,
+        "vertical": 73,
+        "horizontal": 73,
+        "cross": 73,
+        "fixed_pairs": 73,
+        "no_corners": 75
+      },
+      "sequence": "c001d16e6906ad0ac24d3fec9deb17390553ed78d68208245fc69549c6699b62",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "seq_ABCD_on",
+      "baseline": "seq_ABCD_off",
+      "q": 0.05,
+      "observed": 146,
+      "predictions": {
+        "same": 146,
+        "vertical": 146,
+        "horizontal": 146,
+        "cross": 146,
+        "fixed_pairs": 146,
+        "no_corners": 150
+      },
+      "sequence": "170190433f0a02db4a5b66cc2b8c9e1f178c7e0e1a2879f8b28b72ce7b59e46e",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_TL_on_2",
+      "baseline": "visible_yellow_TL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_TL_on_3",
+      "baseline": "visible_yellow_TL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "d4146aa029737198a5db8929389a441c8e97058916ddcfc0e27ffaf47218cda6",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_TR_on_2",
+      "baseline": "visible_yellow_TR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_TR_on_3",
+      "baseline": "visible_yellow_TR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "815581feb7410e31c1c0279d5f65ddd7065520e14386bb48940752b53f5426e2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_BL_on_2",
+      "baseline": "visible_yellow_BL_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_BL_on_3",
+      "baseline": "visible_yellow_BL_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "c8d2e3d78c7db1adb286479ea4d52b69590f4d44a00c60bdfa62fd85d174effe",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_BR_on_2",
+      "baseline": "visible_yellow_BR_off_2",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "visible_yellow_BR_on_3",
+      "baseline": "visible_yellow_BR_off_3",
+      "q": 0.05,
+      "observed": 17,
+      "predictions": {
+        "same": 17,
+        "vertical": 17,
+        "horizontal": 17,
+        "cross": 17,
+        "fixed_pairs": 17,
+        "no_corners": 19
+      },
+      "sequence": "401f80926b0238dcad348e2606d7d740b1c15efd826f1019c2e7f29ccbcf70a2",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_stripe_low_2",
+      "baseline": "dots_stripe_off",
+      "q": 0.01,
+      "observed": 294,
+      "predictions": {
+        "same": 294,
+        "vertical": 294,
+        "horizontal": 294,
+        "cross": 294,
+        "fixed_pairs": 294,
+        "no_corners": 297
+      },
+      "sequence": "703a05b9bad117433eee1602a0dee6f7068753c889888c41027374ff17c06547",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_stripe_low_3",
+      "baseline": "dots_stripe_off",
+      "q": 0.01,
+      "observed": 294,
+      "predictions": {
+        "same": 294,
+        "vertical": 294,
+        "horizontal": 294,
+        "cross": 294,
+        "fixed_pairs": 294,
+        "no_corners": 297
+      },
+      "sequence": "703a05b9bad117433eee1602a0dee6f7068753c889888c41027374ff17c06547",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_white_on_2",
+      "baseline": "dots_white_off_2",
+      "q": 0.05,
+      "observed": 294,
+      "predictions": {
+        "same": 294,
+        "vertical": 294,
+        "horizontal": 294,
+        "cross": 294,
+        "fixed_pairs": 294,
+        "no_corners": 297
+      },
+      "sequence": "88d9dc07b56f23e9911aa465a3f5d84e32ec693ec9014a84ba271065ea05bb08",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "dots_white_on_3",
+      "baseline": "dots_white_off_3",
+      "q": 0.05,
+      "observed": 294,
+      "predictions": {
+        "same": 294,
+        "vertical": 294,
+        "horizontal": 294,
+        "cross": 294,
+        "fixed_pairs": 294,
+        "no_corners": 297
+      },
+      "sequence": "88d9dc07b56f23e9911aa465a3f5d84e32ec693ec9014a84ba271065ea05bb08",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_removed_on_1",
+      "baseline": "last_removed_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_remains_on_1",
+      "baseline": "last_remains_off_1",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_removed_on_2",
+      "baseline": "last_removed_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_remains_on_2",
+      "baseline": "last_remains_off_2",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_removed_on_3",
+      "baseline": "last_removed_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_remains_on_3",
+      "baseline": "last_remains_off_3",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_removed_on_4",
+      "baseline": "last_removed_off_4",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_remains_on_4",
+      "baseline": "last_remains_off_4",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_removed_on_5",
+      "baseline": "last_removed_off_5",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "a62fa727e4a28a12557b7d0a944c124919a1cff503c2caf55d13037c48b1237c",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_remains_on_5",
+      "baseline": "last_remains_off_5",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "abcecd9232e98cfb185198c7f98719dd0c221e64e56d66a8289557aa11a0ec80",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "last_absent_on",
+      "baseline": "last_absent_off",
+      "q": 0.05,
+      "observed": 610,
+      "predictions": {
+        "same": 610,
+        "vertical": 610,
+        "horizontal": 610,
+        "cross": 610,
+        "fixed_pairs": 610,
+        "no_corners": 614
+      },
+      "sequence": "91b5faaa6f0a917b5753cc9e79ddc556808bd7fb965c9600e50229b431c04490",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "zoom_aligned_on",
+      "baseline": "zoom_aligned_off",
+      "q": 0.05,
+      "observed": 74,
+      "predictions": {
+        "same": 74,
+        "vertical": 74,
+        "horizontal": 74,
+        "cross": 74,
+        "fixed_pairs": 74,
+        "no_corners": 76
+      },
+      "sequence": "b3fd2486836d1c1297e2b0efeb3d093734f6b11b44fe49d8371b14d3839698d3",
+      "same_pixels": true,
+      "matched_except_compression": true
+    },
+    {
+      "label": "zoom_shift_on",
+      "baseline": "zoom_shift_off",
+      "q": 0.05,
+      "observed": 66,
+      "predictions": {
+        "same": 66,
+        "vertical": 66,
+        "horizontal": 66,
+        "cross": 66,
+        "fixed_pairs": 66,
+        "no_corners": 68
+      },
+      "sequence": "9ea478ac57475d015f7c059046bb1444dc7c4cbb516530118cb553b5f71c0584",
+      "same_pixels": true,
+      "matched_except_compression": true
+    }
+  ]
+}

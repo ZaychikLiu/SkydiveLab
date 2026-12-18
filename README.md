@@ -73,9 +73,10 @@ git clone https://github.com/Purshow/astra-video-probe ../astra-probe
 git -C ../astra-probe checkout 584435a5f0582b1810b93ef6df6ebbdd0eb60ec7
 python probe.py ../astra-probe/downloads/astra-reproduce.zip
 python extended.py ../astra-probe/downloads/astra-reproduce.zip
+python competitors.py ../astra-probe/downloads/astra-reproduce.zip
 ```
 
-Each prediction uses a measured uncompressed baseline. With Pillow 11.3.0 all 369 reconstructed video request hashes matched the published normalization. Other PNG encoders can differ. Check unmatched_hashes even when mismatches is zero. No live Astra call was made. This does not identify the Skydive encoder.
+Each prediction uses a measured uncompressed baseline. With Pillow 11.3.0 all 369 reconstructed video request hashes matched the published normalization. Other PNG encoders can differ. Check unmatched_hashes even when mismatches is zero. The replay made no live Astra calls. This does not identify the Skydive encoder.
 
 ### Model tests
 
@@ -109,6 +110,21 @@ Run `python realtime.py` from an interactive terminal. Type `click Archive`, `cl
 ## Falsifying fixed-coordinate compression
 
 [Wenhao Chai's reply](https://x.com/wenhaocha1/status/2133638322123944185) points to [Gated Residual Tokenization](https://arxiv.org/abs/2509.14199) and [OneVision-Encoder](https://arxiv.org/abs/2602.08683). Inspired by this distinction, `python motion_probe.py` builds two images with the same tile inventory, one shifted and one shuffled. The [offline predictions](results/motion.json) differ. Fixed-coordinate matching predicts zero savings for both, while a vertical search of one tile in either direction with no motion-vector charge predicts 66 versus 6. These are predictions for a future blinded measurement. Neither the existence nor the cost of provider-side motion compensation has been established.
+
+The [archived comparison](results/competitors.json) checks the ordered RGB sequence and the entire regenerated request after removing only the video call compression field. Of 223 deltas, 81 use a different uncompressed pixel sequence. The 142 strict pairs contain 65 distinct ordered sequences, including repeats with different thresholds or prompts. These are retrospective comparisons. The model predicts a usage difference given an observed baseline.
+
+| Rule | Misses in 142 strict pairs | Distinct sequences with a miss | Sum of absolute token errors |
+|---|---:|---:|---:|
+| Same coordinates | 0 | 0 | 0 |
+| Free vertical search | 13 | 11 | 315 |
+| Free horizontal search | 6 | 4 | 266 |
+| Free search in both axes | 13 | 11 | 497 |
+| Always advance two frames | 9 | 9 | 575 |
+| Remove corner protection | 131 | 57 | 423 |
+
+Each search includes the center and immediate 32-pixel neighbors along the listed axes, excluding diagonals and wraparound. On trace1 the vertical rule predicts 146 saved tokens and the record shows 128. Motion costs, conditional matching and internal encoders separate from usage accounting remain open questions.
+
+A separate [live two-image control](results/astra-images.json) used the same synthetic pixels as motion_probe.py with two PNG attachments per Codex CLI turn. Each turn ran in an empty work folder except for the same two filenames. All four turns reported 18,204 total input tokens including agent context. The static repeat changed the answer. These images contain random noise within each tile. This tiny control measures neither video compression nor robust visual reasoning.
 
 ### What changed after the pilot
 

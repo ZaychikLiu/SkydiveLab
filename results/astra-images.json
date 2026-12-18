@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "path": "codex exec --ephemeral --ignore-user-config --json -s read-only -i a.png -i b.png",
+  "stimuli": "results/motion.json",
+  "prompt": "Without tools, classify the relation of the two synthetic grids. Reply only IDENTICAL, SCROLL, SHUFFLE or OTHER.",
+  "turns": [
+    {
+      "case": "permutation",
+      "reply": "IDENTICAL",
+      "usage": {
+        "input_tokens": 18204,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 116,
+        "reasoning_output_tokens": 108
+      }
+    },
+    {
+      "case": "static",
+      "reply": "SCROLL",
+      "usage": {
+        "input_tokens": 18204,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 258,
+        "reasoning_output_tokens": 250
+      }
+    },
+    {
+      "case": "scroll",
+      "reply": "IDENTICAL",
+      "usage": {
+        "input_tokens": 18204,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 137,
+        "reasoning_output_tokens": 129
+      }
+    },
+    {
+      "case": "static",
+      "reply": "IDENTICAL",
+      "usage": {
+        "input_tokens": 18204,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 103
+      }
+    }
+  ]
+}

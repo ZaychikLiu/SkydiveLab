@@ -18,7 +18,7 @@ import zipfile
 PIN = "07b62c91017a3deaf28b7f44339694b7e796f764f66f3889fce6e6a4f2e3df57"
 
 
-def measure(savings, assets):
+def measure(savings, assets, observer=None):
     import bounds, controls2, count, followup, replicate_controls
     import robustness, study, vision
 
@@ -71,7 +71,8 @@ def measure(savings, assets):
         for job in generate():
             label, mode, images, params = job
             row = records[label]
-            digest = study.bodyhash(study.req(job))
+            request = study.req(job)
+            digest = study.bodyhash(request)
             if digest != row.get("normalized_sha256", row["request_sha256"]):
                 # PNG bytes can depend on the Pillow and zlib versions.
                 # Keep the numerical comparison and flag unverified inputs.
@@ -86,6 +87,8 @@ def measure(savings, assets):
             ):
                 raise ValueError(f"Input metadata mismatch: {label}")
             q = params["compression"]
+            if observer:
+                observer.record(label, request, images)
             if not q:
                 continue
             control = records[controls[label]]
@@ -100,6 +103,8 @@ def measure(savings, assets):
                 cut = int(label.split("_")[2])
                 groups = [images[:cut], images[cut:]]
             predicted = sum(savings(segment, q) for segment in groups)
+            if observer:
+                observer.compare(label, controls[label], groups, q, observed)
             cases.append(
                 dict(
                     label=label,
@@ -136,24 +141,29 @@ def offline_only(event, args):
         raise PermissionError(event)
 
 
-if __name__ == "__main__":
+def replay(archive, observer=None):
     from probe import savings
 
     # Upstream uses a module with the same name. Isolate it to this CLI.
     del sys.modules["probe"]
     sys.addaudithook(offline_only)
-    assets = Path(sys.argv[1]).resolve().parents[1] / "assets" / "frames"
+    assets = Path(archive).resolve().parents[1] / "assets" / "frames"
     before = Path.cwd()
-    with tempfile.TemporaryDirectory() as folder, zipfile.ZipFile(sys.argv[1]) as z:
-        if hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest() != PIN:
+    with tempfile.TemporaryDirectory() as folder, zipfile.ZipFile(archive) as z:
+        if hashlib.sha256(Path(archive).read_bytes()).hexdigest() != PIN:
             raise ValueError("Only the reviewed archive is supported")
         root = "astra-reproduce/retest/"
         z.extractall(folder, [name for name in z.namelist() if name.startswith(root)])
         os.chdir(Path(folder) / root)
         sys.path.insert(0, str(Path.cwd()))
         try:
-            result = measure(savings, assets)
+            result = measure(savings, assets, observer)
         finally:
             os.chdir(before)
-        print(json.dumps(result, indent=2))
-        sys.exit(int(result["mismatches"] > 0))
+        return result
+
+
+if __name__ == "__main__":
+    result = replay(sys.argv[1])
+    print(json.dumps(result, indent=2))
+    sys.exit(int(result["mismatches"] > 0))

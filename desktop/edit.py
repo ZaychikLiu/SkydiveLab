@@ -33,7 +33,7 @@ def locate(lines, old, new):
     return hits[0]
 
 
-def edit(ui, plan):
+def edit(ui, plan, *, checkpoint=None, baseline=None):
     check_plan(plan)
     epoch = ui.epoch
 
@@ -45,12 +45,16 @@ def edit(ui, plan):
 
     guard()
     lines = ui.read()
+    if baseline is not None and [r.text for r in lines] != baseline:
+        raise Refused("destination changed")
     for old, new in plan:
         guard()
         i = locate(lines, old, new)
         target = lines[i]
         expected = [r.text for r in lines]
         expected[i] = new
+        if checkpoint:
+            checkpoint([r.text for r in lines])
         if not ui.unchanged():
             raise Refused("screen changed")
         guard()
@@ -70,6 +74,8 @@ def edit(ui, plan):
         lines = ui.read()
         if [r.text for r in lines] != expected:
             raise Refused("readback mismatch")
+    if checkpoint:
+        checkpoint([r.text for r in lines])
     if not ui.unchanged():
         raise Refused("screen changed")
     guard()

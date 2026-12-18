@@ -22,7 +22,7 @@ from edit import Line, Refused, edit, capitals, request
 
 
 @contextmanager
-def server():
+def server(width=1120):
     with tempfile.TemporaryDirectory() as folder:
         home = Path(folder)
         display_name = f":{5000 + secrets.randbelow(20000)}"
@@ -44,7 +44,7 @@ def server():
                 str(auth),
                 "-screen",
                 "0",
-                "1120x800x24",
+                f"{width}x800x24",
                 "-nolisten",
                 "tcp",
             ],

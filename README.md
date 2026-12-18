@@ -16,6 +16,8 @@ An independent experiment in interruptible computer use. The first release contr
 
 ## Edit a document in an isolated Linux desktop
 
+[Transfer a changing record from xterm to IDLE](desktop/TRANSFER.md). Six late updates produced six correct files with source rechecks and six obsolete files when the check was ignored.
+
 [Run the IDLE editor experiment](desktop/README.md) to replace several visible lines in a disposable document. A fresh Xvfb session hosts the real editor. The final run saved 36/36 correct files and declined 72/72 negative cases, including focus loss and cancellation. The task uses literal replacements in short title-case documents with fixed typography.
 
 ## Try a native macOS window or Chrome

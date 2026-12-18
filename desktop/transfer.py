@@ -2,7 +2,7 @@
 
 import argparse, hashlib, json
 from edit import Refused
-from transfer_plan import fixture, MODES, transfer, parse_packet
+from transfer_plan import fixture, MODES, transfer, parse_packet, full_fixture
 
 
 import os, sys, subprocess, time
@@ -93,7 +93,7 @@ class Source:
         self.checks = []
 
     def snap(self):
-        return source_image(self.ui.root).crop((6, 6, 452, 230))
+        return source_image(self.ui.root).crop((6, 6, 452, 295))
 
     def same(self):
         same = self.snap().tobytes() == self.saved
@@ -129,8 +129,15 @@ def version(file):
     )
 
 
-def trial(d, env, home, ocr, seed, mode):
+def trial(d, env, home, ocr, seed, mode, scopes=None):
     rows, orders = fixture(seed)
+    if scopes is not None:
+        rows, packet = full_fixture(seed)
+        orders = [packet]
+        if mode == "instruction":
+            orders[0][-2] = "Save All"
+        if mode == "repeated":
+            orders[0][-2] = orders[0][1]
     if mode == "duplicate":
         orders[0][1] = orders[0][2]
     if mode == "unknown":
@@ -184,6 +191,15 @@ def trial(d, env, home, ocr, seed, mode):
             if (k, mod) != ("End", "Control_L"):
                 return
             staged += 1
+            if scopes is not None:
+                if staged == 1 and mode in ("correct", "withdraw", "outside", "lost"):
+                    injections.append(len(ui.actions))
+                    if mode == "outside":
+                        file.write_text("External Update\n")
+                    if mode == "lost":
+                        ui.viewer.set_input_focus(X.RevertToParent, X.CurrentTime)
+                        d.sync()
+                return
             if (
                 (mode in ("revise", "churn") and staged == 1)
                 or (mode == "churn" and staged == 2)
@@ -207,7 +223,17 @@ def trial(d, env, home, ocr, seed, mode):
         ui.key = key
         start_t = time.monotonic()
         try:
-            transfer(ui, src, lambda: version(file) == ident)
+
+            def authorize():
+                index = int(bool(injections) and mode in ("correct", "withdraw"))
+                return scopes[index]
+
+            transfer(
+                ui,
+                src,
+                lambda: version(file) == ident,
+                authorize=authorize if scopes is not None else None,
+            )
             status = "save"
         except Refused as error:
             status = str(error)
@@ -238,7 +264,28 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--seed", type=int, default=701)
     p.add_argument("--count", type=int, default=1)
+    p.add_argument("--goals", help="JSONL response pairs, or - for standard input")
+    p.add_argument(
+        "--stress",
+        action="store_true",
+        help="Include nine interventions on a 32-request development replay",
+    )
     args = p.parse_args()
+    if args.stress and not args.goals:
+        p.error("--stress requires --goals")
+    if args.goals:
+        from scope import authorized
+        from pathlib import Path
+
+        lines = (
+            sys.stdin
+            if args.goals == "-"
+            else Path(args.goals).read_text().splitlines()
+        )
+        pairs = [json.loads(line) for line in lines]
+        if args.stress and len(pairs) != 32:
+            p.error("expected 32 response pairs")
+        selected = [authorized(pair) for pair in pairs]
     with (
         server(1840) as (d, env, home),
         PyTessBaseAPI(
@@ -251,6 +298,17 @@ def main():
         (cfg / "config-main.cfg").write_text(
             "[EditorWindow]\nwidth=54\nheight=18\nfont=liberation mono\nfont-size=18\nfont-bold=0\n"
         )
+        if args.goals:
+            from scope_cases import scenarios
+
+            for seed, mode, indices in scenarios(args.seed, len(pairs)):
+                if mode != "single" and not args.stress:
+                    continue
+                result = trial(
+                    d, env, home, ocr, seed, mode, [selected[i] for i in indices]
+                )
+                print(json.dumps(dict(result, indices=indices)), flush=True)
+            return
         for seed in range(args.seed, args.seed + args.count):
             for mode in MODES:
                 print(json.dumps(trial(d, env, home, ocr, seed, mode)), flush=True)

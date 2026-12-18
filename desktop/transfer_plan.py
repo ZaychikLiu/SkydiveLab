@@ -45,6 +45,13 @@ def fixture(seed):
     return original, orders
 
 
+def full_fixture(seed):
+    rows, _ = fixture(seed)
+    data = [k + " " + v[1] for k, v in VALUES.items()]
+    random.Random(seed + 1000).shuffle(data)
+    return rows, ["Update Ready", *data, "End Update"]
+
+
 def parse_packet(packet):
     # Field names are protocol keys. Values remain case-sensitive.
     clean = packet.copy()
@@ -55,8 +62,12 @@ def parse_packet(packet):
     return clean
 
 
-def desired(original, packet):
-    if len(packet) != 5 or packet[0] != "Update Ready" or packet[-1] != "End Update":
+def desired(original, packet, fields=None):
+    if (
+        len(packet) != (7 if fields is not None else 5)
+        or packet[0] != "Update Ready"
+        or packet[-1] != "End Update"
+    ):
         raise Refused("invalid envelope")
     changes = {}
     for row in packet[1:-1]:
@@ -64,6 +75,14 @@ def desired(original, packet):
         if key in changes or value not in VALUES.get(key, ()):
             raise Refused("invalid field")
         changes[key] = row
+    if fields is not None:
+        if (
+            not fields
+            or not set(fields) <= changes.keys()
+            or set(changes) != set(VALUES)
+        ):
+            raise Refused("invalid authorization")
+        changes = {k: changes[k] for k in fields}
     keys = [row.partition(" ")[0] for row in original]
     if (
         len(set(keys)) != len(keys)
@@ -81,13 +100,16 @@ class Changed(Exception):
     pass
 
 
-def transfer(ui, source, unchanged_file):
+def transfer(ui, source, unchanged_file, *, authorize=None):
     initial_epoch = ui.epoch
     original = None
     staged = None
     for attempt in range(2):
         if ui.epoch != initial_epoch or not ui.focused():
             raise Refused("inactive")
+        scope = authorize() if authorize else None
+        if authorize and not scope:
+            raise Refused("no authorization")
         packet = source.read_packet()
         current = [r.text for r in ui.read()]
         if staged is not None and current != staged:
@@ -96,7 +118,7 @@ def transfer(ui, source, unchanged_file):
             original = current
         if [s.split(" ")[0] for s in current] != [s.split(" ")[0] for s in original]:
             raise Refused("destination changed")
-        target = desired(original, packet)
+        target = desired(original, packet, scope)
         plan = [(a, b) for a, b in zip(current, target) if a != b]
         if not plan:
             raise Refused("no changes")
@@ -107,7 +129,7 @@ def transfer(ui, source, unchanged_file):
                 raise Refused("inactive")
             if not unchanged_file():
                 raise Refused("external update")
-            if not source.same():
+            if not source.same() or (authorize and authorize() != scope):
                 staged = snapshot.copy()
                 raise Changed()
 

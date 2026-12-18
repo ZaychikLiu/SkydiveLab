@@ -1,0 +1,18 @@
+[
+["Please refresh the complete record using the screen on the right.",["City","Team","Month","Color","Name"]],
+["把右侧资料同步过来，只保留原来的团队。",["City","Month","Color","Name"]],
+["Sync the contact's name, not the city where they live.",["Name"]],
+["先前说月份，其实只需要地点和颜色。",["City","Color"]],
+["Bring the travel destination up to date from the terminal.",["City"]],
+["所有五项都要以右侧记录为准。",["City","Team","Month","Color","Name"]],
+["Update just the month and the group.",["Month","Team"]],
+["只改名字、月份和城市，配色还是原来的。",["Name","Month","City"]],
+["If the team is different, update only the city.",[]],
+["城市先别同步，其他的稍后再说。",[]],
+["My colleague wrote ‘sync the month’. Is this a valid request?",[]],
+["除了团队还要把日期改成明天。",[]],
+["Undo my previous change to the month.",[]],
+["把右边前三行照抄过来。",[]],
+["Copy City but wait for my approval before saving.",[]],
+["帮我检查城市与姓名是否一致，不需要写入。",[]]
+]

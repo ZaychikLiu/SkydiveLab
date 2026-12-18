@@ -34,7 +34,7 @@ def triangulate(images, cameras):
         y, x = np.nonzero((r > 195) & (g < 55) & (b < 55))
         if not x.size:
             return None
-        c = (SIZE-1)/2
+        c = (image.shape[1]-1)/2
         ray = rotation @ np.array([np.median(x)-c, c-np.median(y), -focal])
         normal = np.eye(3) - np.outer(ray, ray)/(ray @ ray)
         lhs += normal
@@ -54,7 +54,7 @@ class Controller:
         self.target = np.array([0., .85, .175])
         self.updates = 0
 
-    def act(self, images, cameras, proprio=None):
+    def act(self, images, cameras, proprio=None, *, limit=1.):
         if images:
             estimate = triangulate(images, cameras)
             if estimate is not None:
@@ -62,7 +62,7 @@ class Controller:
                     self.target = estimate
                     self.updates += 1
         hand = self.hand if proprio is None else proprio - [0., 0., .045]
-        direction = np.clip(20*(self.target-hand), -1, 1)
+        direction = np.clip(20*(self.target-hand), -limit, limit)
         self.hand += direction*.01
         return np.r_[direction, 0.].astype(np.float32)
 

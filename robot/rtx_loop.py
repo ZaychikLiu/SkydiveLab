@@ -28,18 +28,18 @@ def calibration(env, size=SIZE):
     return tuple(result)
 
 
-def estimate(frame, cameras, rescue):
+def estimate(frame, cameras, rescue, limits=(12, 2, 2)):
     # Albedo only. The red puck is brighter than the marker.
     pixels = np.rint(np.clip(frame, 0, 1) * 255).astype(np.uint8)
     pixels[pixels[..., 0] > 214] = 0
     rays = []
-    for im, (origin, rotation, focal), limit in zip(pixels, cameras, (12, 2, 2)):
+    for im, (origin, rotation, focal), limit in zip(pixels, cameras, limits):
         r, g, b = im.transpose(2, 0, 1)
         y, x = np.where((r > 195) & (g < 55) & (b < 55))
         if len(x) < limit:
             rays.append(None)
             continue
-        c = (SIZE - 1) / 2
+        c = (im.shape[1] - 1) / 2
         ray = rotation @ np.array([np.median(x) - c, c - np.median(y), -focal])
         rays.append(ray / np.linalg.norm(ray))
     reason = None

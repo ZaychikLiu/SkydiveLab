@@ -56,6 +56,7 @@ class TestPaired(unittest.TestCase):
         first = digests("edgepair.json")
         self.assertEqual(len(first), 12)
         self.assertEqual(first, digests("tilepair.json"))
+        self.assertEqual(first, digests("mix4k.json"))
 
     def test_scaled_threshold(self):
         from score_views import RUNS
@@ -73,3 +74,17 @@ class TestPaired(unittest.TestCase):
         self.assertEqual(list(excluded), [1214])
         self.assertEqual(excluded[1214]["count"], 3073)
         self.assertEqual(before["high"][1]["miss"] - after["high"][1]["miss"], 3073)
+
+    def test_focus_records(self):
+        from score_views import RUNS
+
+        rows = json.loads((Path(__file__).parent / "focus8k.json").read_text())
+        result = audit(rows, *RUNS["focus8k"])
+        self.assertEqual(
+            [result[k][1]["errors"] for k in ("high", "low", "edge")], [0, 0, 20]
+        )
+        self.assertEqual(result["low"][0]["residual"], 6311)
+        self.assertFalse(rows[1]["ok"])
+        rows[0]["camera_sha256"] = rows[1]["camera_sha256"]
+        with self.assertRaises(ValueError):
+            audit(rows, *RUNS["focus8k"])

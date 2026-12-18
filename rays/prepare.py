@@ -28,6 +28,9 @@ def prepare(upstream, work, variant="base"):
         "edges": ["edges"],
         "tiled": ["edges", "axis_tiles"],
         "relative": ["relative"],
+        "combined": ["edges", "relative", "axis_tiles"],
+        "slopes": ["edges", "relative", "axis_tiles", "slopes"],
+        "focus": ["edges", "relative", "axis_tiles", "slopes", "focus"],
     }[variant]:
         subprocess.run(
             [sys.executable, "-B", here / (extra + ".py"), "variant"],
@@ -42,7 +45,9 @@ if __name__ == "__main__":
     p.add_argument("upstream", type=Path)
     p.add_argument("work", type=Path)
     p.add_argument(
-        "--variant", choices=("base", "edges", "tiled", "relative"), default="base"
+        "--variant",
+        choices=("base", "edges", "tiled", "relative", "combined", "slopes", "focus"),
+        default="base",
     )
     a = p.parse_args()
     print(prepare(a.upstream.resolve(), a.work.resolve(), a.variant))

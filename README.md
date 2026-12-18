@@ -140,4 +140,4 @@ The optional [visibility experiment](moss/READ.md#visibility-experiment) raised 
 
 ## TPU ray tracing under occlusion
 
-[4K and 8K perspective ray tests](rays/README.md) compare camera precision, triangle boundaries and intersection thresholds on folded meshes. At 8K, scaling the determinant cutoff reduced missing geometry on one near-plane view from 3,075 pixels to 2. One camera-origin control still exceeded the quality limit. The renderer experiments use isolated copies of the pinned TPU-RTX adapter.
+[4K and 8K perspective ray tests](rays/README.md) compare camera precision, triangle boundaries and intersection thresholds on folded meshes. At 8K, scaling the determinant cutoff reduced missing geometry on one near-plane view from 3,075 pixels to 2. Correcting camera rounding in the combined kernel left 0, 0 and 20 errors across three near-plane views. The low camera-origin control still failed with 6,311 errors. The renderer experiments use isolated copies of the pinned TPU-RTX adapter.

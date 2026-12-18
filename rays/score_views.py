@@ -14,7 +14,22 @@ def require(condition):
 
 PROJECTED = "3d0356687b09757f7230a807cd3d94dfeaf46b5ba8592f4d2b07a2d99b75748b"
 SCALED = "80bd89e9bc37b4cae72caa50529785740d3f25224fe29c0ed966667f0dcdd3a6"
+COMBINED = "9656ab76cf384e37afe2e7dd42105479f347eec46c411a41615196b5be8059e6"
+SLOPES = "29cfc115689976f6419820c27ac00278fd9668b8e1d88eb06ad77e4f47d9a959"
+FOCUS = (
+    "15574bf7a0f040348ec38e6a11ea8a19104ff631c364a9db3d0177bc1f7ef3c5",
+    "b7c709b6da92575ed62adc00c4f2333db6e59730d7ec5c8d45a0e547fdab3392",
+)
+ALT = (
+    "de07e7197fd51f64002b6b9624779eb2f883819e4a7f422b927f06bd4338b88d",
+    "157ad225248bf4a0d4bdda6d5001f0a0d7e0e6b8efc32edfd11a534052e733db",
+)
 RUNS = {
+    "focus8k": (True, SLOPES, False, FOCUS),
+    "focusalt": (True, SLOPES, True, ALT),
+    "mix4k": (False, COMBINED, False),
+    "mix8k": (True, COMBINED, False),
+    "slope8k": (True, SLOPES, False),
     "pinpair": (False, PIN, False),
     "edgepair": (False, PROJECTED, False),
     "tilepair": (False, PROJECTED, False),
@@ -24,7 +39,9 @@ RUNS = {
 }
 
 
-def audit(rows, large, pin=PIN, fresh=False):
+def audit(rows, large, pin=PIN, fresh=False, cameras=None):
+    if cameras is not None:
+        require(tuple(r.get("camera_sha256") for r in rows) == cameras)
     order = ["view", "near", "near_validation", "view_validation"]
     require([r["trial"] for r in rows] == (order[2:] if large else order))
     size = 2 if large else 1

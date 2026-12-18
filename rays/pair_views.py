@@ -1,7 +1,7 @@
 """Rerun both projection paths on one host, including held-out pinholes."""
 
 from pathlib import Path
-import sys, subprocess, json
+import sys, subprocess, json, hashlib
 
 
 def run(root, case, fresh=False):
@@ -48,6 +48,9 @@ def run(root, case, fresh=False):
         )
         report = json.loads(p.stdout)
         report["trial"] = name
+        report["camera_sha256"] = hashlib.sha256(
+            (root / (name + ".py")).read_bytes()
+        ).hexdigest()
         print(json.dumps(report, allow_nan=False), flush=True)
         if report["stages"][0]["status"] not in ("passed", "failed"):
             raise RuntimeError("invalid trial")

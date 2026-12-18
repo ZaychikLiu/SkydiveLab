@@ -6,10 +6,14 @@ import sys, hashlib
 PIN = "97b2cd53f7706a6436fd3a4ff3b5f43b7ce37b4a8636c8f3a01560117f9fb207"
 
 
+PROJECTED = "3d0356687b09757f7230a807cd3d94dfeaf46b5ba8592f4d2b07a2d99b75748b"
+
+
 def build(root):
     path = root / "tpu_mjx_render/adapters/tpu_optix.py"
     src = path.read_text()
-    if hashlib.sha256(src.encode()).hexdigest() != PIN:
+    source = hashlib.sha256(src.encode()).hexdigest()
+    if source not in (PIN, PROJECTED):
         raise ValueError("unknown kernel")
     old = "          ok_a = tv & (jnp.abs(a) > 1e-8)"
     new = """          # Unit rays. Use a dimensionless cutoff scaled by triangle edges.
@@ -23,7 +27,10 @@ def build(root):
     pin = hashlib.sha256(src.encode()).hexdigest()
     for name in ("near", "view"):
         p = root / (name + ".py")
-        p.write_text(p.read_text().replace(PIN, pin))
+        text = p.read_text()
+        if text.count(source) != 1:
+            raise ValueError("unexpected script digest")
+        p.write_text(text.replace(source, pin))
     print(pin, flush=True)
 
 

@@ -10,6 +10,10 @@ An independent experiment in interruptible computer use. The first release contr
 | Can a small visual change disappear? | [TPU tile stress](results/stress.json) | SSIM alone missed 2,048/2,048 clean single-pixel changes of magnitude 24 |
 | Can we prevent stale clicks? | [Color](results/beacon.json) and [OCR](results/ocr.json) | Local retry recovered 120/120 scripted relocations |
 
+## Edit a document in an isolated Linux desktop
+
+[Run the IDLE editor experiment](desktop/README.md) to replace several visible lines in a disposable document. A fresh Xvfb session hosts the real editor. The final run saved 36/36 correct files and declined 72/72 negative cases, including focus loss and cancellation. The task uses literal replacements in short title-case documents with fixed typography.
+
 ## Try a native macOS window or Chrome
 
 [Run the route demo](ROUTES.md) and enter `Find train journeys.` A model can plan multiple labels from the first image. The controller locates each new button on the current screen and checks the heading before clicking. The native helper controls only its own AppKit view. On six Chrome layouts DeepSeek reduced median two-click time from 3.95 to 2.15 seconds. MiniMax made a semantic error that all pixel checks missed.

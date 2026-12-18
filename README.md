@@ -10,7 +10,7 @@ An independent experiment in interruptible computer use. The first release contr
 
 | Question | Test | Observation |
 |---|---|---|
-| Can we predict a visual token delta? | [Astra differential replay](results/extended.json) | 223/223 matched saved records |
+| Can we predict a visual token delta? | [Astra differential replay](results/extended.json) | 223/223 saved deltas, including 142 matched controls |
 | Can a small visual change disappear? | [TPU tile stress](results/stress.json) | SSIM alone missed 2,048/2,048 clean single-pixel changes of magnitude 24 |
 | Can we prevent stale clicks? | [Color](results/beacon.json) and [OCR](results/ocr.json) | Local retry recovered 120/120 scripted relocations |
 
@@ -78,6 +78,19 @@ python competitors.py ../astra-probe/downloads/astra-reproduce.zip
 
 Each prediction uses a measured uncompressed baseline. With Pillow 11.3.0 all 369 reconstructed video request hashes matched the published normalization. Other PNG encoders can differ. Check unmatched_hashes even when mismatches is zero. The replay made no live Astra calls. This does not identify the Skydive encoder.
 
+### A one-pixel shift and the model response
+
+Run `python alignment.py ../astra-probe` for an [offline audit](results/alignment.json) of [Yuwei Niu’s quadrant task](https://github.com/Purshow/astra-video-probe/tree/584435a5f0582b1810b93ef6df6ebbdd0eb60ec7). Each trial adds 36 to a 64×64 square on a gray background of 96. We regenerated the pixels, verified both PNGs against the public manifest and joined the archived responses by request digest and label. There were 48 successful records including one retry. These observations come from the original study.
+
+| Position | Compression | Correct | Input tokens |
+|---|---:|---:|---:|
+| Aligned | 0 | 11/12 | 695 |
+| Aligned | 0.05 | 0/12 | 621 |
+| Right and down one pixel | 0 | 12/12 | 695 |
+| Right and down one pixel | 0.05 | 12/12 | 629 |
+
+A uniformly changed tile falls just below the threshold. Straddling the boundary changes the variance in neighboring tiles. For the top-left example at position (32, 0), the rule retains zero additional tiles at offset 0 and seven at offset 1. The full 32-offset sweep is a local prediction. A matching periodic failure in a desktop experiment would support shared preprocessing, though scaling, frame timing, cropping and model behavior could all change the effect.
+
 ### Model tests
 
 [SmolVLM-256M](results/vlm.json) picked the right label on 1/6 screenshots, or 2/6 with OCR candidates. Use a separate worker environment with torch 2.7.1, transformers 4.56.2 and local safetensors. Run `python vlm.py /path/to/model --bench` with Playwright installed. These are choices only.
@@ -92,6 +105,8 @@ python loop_eval.py --worker 'python provider.py --worker deepseek-v4.1-flash --
 The [two-frame test](results/pairs.jsonl) checks exact labels in the last image. GLM-5.3 uses a text control. [DeepSeek](results/deepseek-valid.jsonl) and [MiniMax](results/minimax-valid.jsonl) each passed four folder choices, one missing target and one client-side cancellation. The final state is read by the scorer only. Model calls here take snapshots. The controller can cancel during generation, but does not feed new frames into the same decode.
 
 ### Accelerator and robotics tracks
+
+New ray tracing and robot simulation work lives in [TPU-RTX](https://github.com/ZaychikLiu/tpu-rtx/tree/main/experiments/visibility). This checkout keeps the earlier fixtures for replay. In the [paired shutter experiment](https://github.com/ZaychikLiu/tpu-rtx/blob/59500802e7aef7f40b8395cc7ae3889657a642e6/experiments/visibility/robot/SHUTTER.md), a hidden target change led to 576 stale commands across 36 two-camera outages. Invalidating a lost estimate suppressed all 576. With a single cover the same rule lost two successful endpoints at 192 pixels.
 
 - [SigLIP](results/siglip.json) on TPU v4 used pre-cropped icons. Forced choice got 24/24 positives and made 24/24 false accepts on absent targets. A calibration threshold reduced false accepts to 0/24 at the cost of six rejected positives. See [ScreenSpot-v2](benchmarks/README.md) for the full screenshot protocol.
 - [Cross-attention](moss/README.md) tests frame visibility within a decoder layer. The target behavior is a changed action during one ongoing generation.

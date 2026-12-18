@@ -1,0 +1,501 @@
+{
+  "archive": "07b62c91017a3deaf28b7f44339694b7e796f764f66f3889fce6e6a4f2e3df57",
+  "summary": {
+    "off": {
+      "correct": 11,
+      "none": 1,
+      "tokens": [
+        695
+      ]
+    },
+    "aligned": {
+      "correct": 0,
+      "none": 12,
+      "tokens": [
+        621
+      ]
+    },
+    "shiftoff": {
+      "correct": 12,
+      "none": 0,
+      "tokens": [
+        695
+      ]
+    },
+    "shift": {
+      "correct": 12,
+      "none": 0,
+      "tokens": [
+        629
+      ]
+    }
+  },
+  "cases": [
+    {
+      "i": 0,
+      "truth": "BR",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 0,
+      "truth": "BR",
+      "condition": "off",
+      "answer": "BR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 0,
+      "truth": "BR",
+      "condition": "shift",
+      "answer": "BR",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 0,
+      "truth": "BR",
+      "condition": "shiftoff",
+      "answer": "BR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 1,
+      "truth": "TL",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 1,
+      "truth": "TL",
+      "condition": "off",
+      "answer": "TL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 1,
+      "truth": "TL",
+      "condition": "shift",
+      "answer": "TL",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 1,
+      "truth": "TL",
+      "condition": "shiftoff",
+      "answer": "TL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 2,
+      "truth": "BL",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 2,
+      "truth": "BL",
+      "condition": "off",
+      "answer": "BL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 2,
+      "truth": "BL",
+      "condition": "shift",
+      "answer": "BL",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 2,
+      "truth": "BL",
+      "condition": "shiftoff",
+      "answer": "BL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 3,
+      "truth": "TR",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 3,
+      "truth": "TR",
+      "condition": "off",
+      "answer": "NONE",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 3,
+      "truth": "TR",
+      "condition": "shift",
+      "answer": "TR",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 3,
+      "truth": "TR",
+      "condition": "shiftoff",
+      "answer": "TR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 4,
+      "truth": "BR",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 4,
+      "truth": "BR",
+      "condition": "off",
+      "answer": "BR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 4,
+      "truth": "BR",
+      "condition": "shift",
+      "answer": "BR",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 4,
+      "truth": "BR",
+      "condition": "shiftoff",
+      "answer": "BR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 5,
+      "truth": "TL",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 5,
+      "truth": "TL",
+      "condition": "off",
+      "answer": "TL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 5,
+      "truth": "TL",
+      "condition": "shift",
+      "answer": "TL",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 5,
+      "truth": "TL",
+      "condition": "shiftoff",
+      "answer": "TL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 6,
+      "truth": "BL",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 6,
+      "truth": "BL",
+      "condition": "off",
+      "answer": "BL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 6,
+      "truth": "BL",
+      "condition": "shift",
+      "answer": "BL",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 6,
+      "truth": "BL",
+      "condition": "shiftoff",
+      "answer": "BL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 7,
+      "truth": "TR",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 7,
+      "truth": "TR",
+      "condition": "off",
+      "answer": "TR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 7,
+      "truth": "TR",
+      "condition": "shift",
+      "answer": "TR",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 7,
+      "truth": "TR",
+      "condition": "shiftoff",
+      "answer": "TR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 8,
+      "truth": "BR",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 8,
+      "truth": "BR",
+      "condition": "off",
+      "answer": "BR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 8,
+      "truth": "BR",
+      "condition": "shift",
+      "answer": "BR",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 8,
+      "truth": "BR",
+      "condition": "shiftoff",
+      "answer": "BR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 9,
+      "truth": "TL",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 9,
+      "truth": "TL",
+      "condition": "off",
+      "answer": "TL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 9,
+      "truth": "TL",
+      "condition": "shift",
+      "answer": "TL",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 9,
+      "truth": "TL",
+      "condition": "shiftoff",
+      "answer": "TL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 10,
+      "truth": "BL",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 10,
+      "truth": "BL",
+      "condition": "off",
+      "answer": "BL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 10,
+      "truth": "BL",
+      "condition": "shift",
+      "answer": "BL",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 10,
+      "truth": "BL",
+      "condition": "shiftoff",
+      "answer": "BL",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 11,
+      "truth": "TR",
+      "condition": "aligned",
+      "answer": "NONE",
+      "tokens": 621,
+      "predicted_saving": 74,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 11,
+      "truth": "TR",
+      "condition": "off",
+      "answer": "TR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 11,
+      "truth": "TR",
+      "condition": "shift",
+      "answer": "TR",
+      "tokens": 629,
+      "predicted_saving": 66,
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "i": 11,
+      "truth": "TR",
+      "condition": "shiftoff",
+      "answer": "TR",
+      "tokens": 695,
+      "predicted_saving": 0,
+      "model": "openai/gpt-6.3-astra"
+    }
+  ],
+  "offline_changed_tiles": [
+    0,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7
+  ]
+}
